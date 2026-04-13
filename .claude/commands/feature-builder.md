@@ -10,7 +10,45 @@ You MUST use the specialized skills for each phase while building the feature.
 
 - Database Schema: `postgres-supabase-expert`
 - Server Layer: `server-action-builder`
-- Forms: `forms-builder`
+- Forms: `react-form-builder`
+
+## Non-Negotiable Gates
+
+Apply these gates in every phase:
+
+1. Lock scope before editing. Restate the intended behavior and the files/modules expected to change.
+2. Establish a failure signal first. Prefer a failing test or a targeted check before implementation.
+3. Implement the minimum coherent change. Do not silently widen scope because the codebase makes it tempting.
+4. Treat failing tests as signals. Do not rewrite assertions, fixtures, or snapshots before classifying the failure.
+5. Any test diff requires a `Test Diff Justification` note tied to the intended behavior change.
+6. For refactors or migrations, run residual searches with `rg` for the old pattern. Unexpected hits mean the phase is not done.
+7. End each phase with `Done`, `Not done`, `Blocked`, and `Evidence`.
+
+## Execution Loop For Every Phase
+
+Use this loop inside each implementation phase below:
+
+1. Restate scope and file boundaries.
+2. Write or identify the failing test/check.
+3. Make the minimal change that satisfies the scoped behavior.
+4. Run narrow verification for the phase.
+5. Run residual search when replacing an old pattern or API.
+6. Run the code quality reviewer before considering the phase complete.
+7. Record the closeout using:
+
+```text
+Done:
+- ...
+
+Not done:
+- ...
+
+Blocked:
+- ...
+
+Evidence:
+- ...
+```
 
 ## Implementation Phases
 
@@ -68,7 +106,7 @@ Create in route's `_lib/server/` directory:
 
 ### Phase 3: UI Components
 
-Use `form-builder` skill for form patterns.
+Use `react-form-builder` skill for form patterns.
 
 Create in route's `_components/` directory:
 
@@ -192,6 +230,14 @@ apps/web/app/home/[account]/projects/
 - [ ] Basic CRUD operations tested
 - [ ] Error states tested
 - [ ] `data-test` selectors used in tests
+- [ ] Test diffs, if any, are explicitly justified against the intended behavior
+
+### Completeness
+
+- [ ] Scope stayed aligned with the agreed feature or phase
+- [ ] Residual search executed for migrations/refactors
+- [ ] No unexpected old/new pattern coexistence remains
+- [ ] Any intentionally deferred work is called out explicitly
 
 ### Final Verification
 
@@ -209,4 +255,6 @@ pnpm format:fix
 pnpm --filter web-e2e exec playwright test feature-name --workers=1
 ```
 
-When you are done, run the code quality reviewer agent to verify the code quality.
+If tests fail unexpectedly after implementation, stop and classify the failure before editing tests.
+
+When you are done, run the code quality reviewer agent to verify both code quality and workflow completeness.

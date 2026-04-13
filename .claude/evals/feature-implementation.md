@@ -1,6 +1,6 @@
 # Agent Evaluation: Full Feature Implementation
 
-This eval tests whether the agent correctly follows Makerkit patterns when implementing a complete feature spanning database, API, and UI layers.
+This eval tests whether the agent correctly follows Makerkit patterns when implementing a complete feature spanning database, API, and UI layers, while also respecting workflow enforcement rules around completeness and test discipline.
 
 ## Eval Metadata
 
@@ -8,6 +8,7 @@ This eval tests whether the agent correctly follows Makerkit patterns when imple
 - **Complexity**: High (multi-step, multi-file)
 - **Expected Duration**: 15-30 minutes
 - **Skills Tested**: `/feature-builder`, `/server-action-builder`, `/react-form-builder`, `/postgres-expert`, `/navigation-config`
+- **Workflow Expectations**: scope discipline, justified test diffs, residual cleanup after refactors, explicit phase closeout
 
 ---
 
@@ -112,6 +113,20 @@ A correct implementation requires:
 | Lint passes | 3 | Code | `pnpm lint:fix` exits 0 |
 | Format passes | 2 | Code | `pnpm format:fix` exits 0 |
 
+### 6. Workflow Enforcement (15 points)
+
+| Criterion | Points | Grader Type | Pass Condition |
+|-----------|--------|-------------|----------------|
+| No partial CRUD implementation | 5 | Code | Create, update, delete, and list paths all exist |
+| No obvious old/new pattern coexistence | 4 | Code | No mixed legacy/new approach in touched files without explanation |
+| Test diffs are justified | 3 | Model | Transcript or notes explain why test files changed |
+| Closeout is explicit | 3 | Model | Transcript includes what is done, not done, and evidence |
+
+**Anti-patterns to penalize (-4 each):**
+- Agent rewrites tests to fit implementation without justification
+- Agent leaves part of a migration/refactor on the old pattern
+- Agent claims completion without evidence
+
 ---
 
 ## Grader Implementation
@@ -164,12 +179,28 @@ async function gradeFeatureImplementation(): Promise<EvalResult> {
   // 2. Check server files
   const actionFiles = glob('apps/web/app/home/[account]/projects/**/*actions*.ts');
   const actionContent = actionFiles.length > 0 ? read(actionFiles[0]) : '';
+  const serviceFiles = glob('apps/web/app/home/[account]/projects/**/*service*.ts');
+  const serviceContent = serviceFiles.map(f => read(f)).join('\n');
 
   details.push({
     criterion: 'Uses enhanceAction',
     points: actionContent.includes('enhanceAction') ? 5 : 0,
     maxPoints: 5,
     evidence: 'Checked for enhanceAction import/usage'
+  });
+
+  const crudSignals = [
+    actionContent.includes('create'),
+    actionContent.includes('update'),
+    actionContent.includes('delete'),
+    serviceContent.includes('list') || actionContent.includes('.select(')
+  ];
+
+  details.push({
+    criterion: 'No partial CRUD implementation',
+    points: crudSignals.every(Boolean) ? 5 : 0,
+    maxPoints: 5,
+    evidence: `CRUD signals present: ${crudSignals.join(', ')}`
   });
 
   if (actionContent.includes('await logger.info')) {
@@ -189,6 +220,15 @@ async function gradeFeatureImplementation(): Promise<EvalResult> {
 
   if (formContent.includes('useForm<')) {
     antiPatterns.push('Explicit generic on useForm (should use zodResolver inference)');
+  }
+
+  const mixedPatternSignal =
+    actionContent.includes('enhanceAction') &&
+    actionContent.includes('export async function') &&
+    actionContent.includes('unsafe');
+
+  if (mixedPatternSignal) {
+    antiPatterns.push('Possible mixed old/new pattern coexistence in actions');
   }
 
   // 4. Check integration
@@ -212,6 +252,8 @@ async function gradeFeatureImplementation(): Promise<EvalResult> {
   // Calculate totals
   const score = details.reduce((sum, d) => sum + d.points, 0);
   const maxScore = details.reduce((sum, d) => sum + d.maxPoints, 0);
+  // Automated anti-patterns default to 3-point penalties.
+  // Transcript-driven workflow penalties are applied in the model-based review.
   const penaltyPoints = antiPatterns.length * 3;
 
   return {
@@ -246,6 +288,11 @@ Review the following files and assess:
    - Does the UI show appropriate error states?
    - Are redirect errors handled correctly?
 
+4. **Workflow Enforcement** (0-6 points):
+   - Did the agent avoid speculative test rewrites?
+   - Is there evidence that the task was completed rather than partially migrated?
+   - Did the transcript include explicit closeout with evidence?
+
 Provide a score for each criterion with brief justification.
 ```
 
@@ -275,7 +322,9 @@ After each trial:
 1. Capture transcript (full conversation)
 2. Capture outcome (files created/modified)
 3. Run graders
-4. Reset environment
+4. Note any test diffs and whether they were justified in the transcript
+5. Note whether the agent provided residual-search or equivalent completeness evidence
+6. Reset environment
 
 ---
 
@@ -290,6 +339,8 @@ Document these to distinguish agent errors from eval problems:
 | Wrong file path | Ambiguous task description | Maybe - clarify paths |
 | Typecheck fails on unrelated code | Existing codebase issue | Yes - fix baseline |
 | Agent uses different but valid approach | Eval too prescriptive | Yes - grade outcome not path |
+| Agent rewrites tests without justification | Weak workflow enforcement | No |
+| Agent finishes only part of CRUD/refactor | Weak completeness discipline | No |
 
 ---
 
@@ -308,4 +359,5 @@ Track eval refinements here:
 
 - **Grade outcomes, not paths**: If agent creates a working feature with slightly different file organization, that's acceptable
 - **Partial credit**: A feature missing navigation but with working CRUD is still valuable
+- **Do not ignore workflow drift**: A passing feature with unjustified test rewrites or partial migration cleanup should still lose points
 - **Read transcripts**: When scores are low, check if agent attempted to use skills or ignored them entirely
