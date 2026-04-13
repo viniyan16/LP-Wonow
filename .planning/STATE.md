@@ -41,8 +41,20 @@
 
 ### Pending user inputs
 
-- Canonical host for `wonow.company` (apex `wonow.company` vs `www.wonow.company`) — needs decision before Phase 3 (DNS + Vercel custom domain + Supabase Site URL).
 - Error-tracking split between PostHog and Sentry — PostHog confirmed; Sentry only if PostHog error capture proves insufficient.
+- Resend: add `wonow.company` in the Resend Dashboard before Phase 3 closure so DKIM values can be retrieved and written via `vercel dns add` (domain currently uses Vercel nameservers, so DNS is edited at Vercel, not at an external registrar).
+
+### Resolved user inputs
+
+- **2026-04-13 — Canonical host for `wonow.company` = apex (`wonow.company`)**. Rationale: shorter URL, modern SaaS B2B convention, better cross-subdomain cookie posture for later `app.wonow.company` / `api.wonow.company`. `www.wonow.company` will serve a 308 redirect to apex. This decision binds AUTH-01, DEPLOY-04, DEPLOY-05, and the value of `NEXT_PUBLIC_SITE_URL` (`https://wonow.company`, no trailing slash).
+
+### Verified Vercel state (2026-04-13, via CLI 48.9.0)
+
+- Authenticated user: `luizaffonso-6549`.
+- Active team scope: `Cube's Projects` (`spheres-projects-6c59afd1`, also known via API as `team_J4TSYrBcNDAVxwarp3E5KgEg`).
+- Domains in team: `wonow.company` (registrar Vercel, nameservers Vercel, expires 2027-04-13) and `hi-cube.company` (unrelated).
+- Projects in team: 0. `vercel link` still pending until Phase 2.
+- Because the domain uses Vercel nameservers, attaching it to a Vercel project in Phase 3 will auto-configure the A / CNAME records. Only SPF / DKIM / DMARC (Resend) need manual `vercel dns add` entries.
 
 ## Milestone Progress
 
