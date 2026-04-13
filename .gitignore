@@ -52,5 +52,9 @@ node-compile-cache/
 # prds
 .prds/
 
+# gstack runtime logs and state
+.gstack/*.log
+.gstack/cookies.json
+
 docs/benchmarks/
 docs/customers/
