@@ -14,7 +14,7 @@ Derived from `.planning/config.json`:
 - `workflow.plan_check=true`: plans should be checked goal-backward before execution
 - `workflow.verifier=true`: post-execution verification is mandatory
 - `workflow.discuss_mode=discuss`: new phases should start with discussion/assumptions, not direct plan
-- `workflow.parallelization=true`: use parallel subagents only when tasks are independent and the user’s tooling allows it
+- `workflow.parallelization=true`: use parallel subagents only when tasks are independent and the user's tooling allows it
 - `workflow.ui_phase=true` + `ui_safety_gate=true`: frontend work should not skip UI specification and review
 - `commit_docs=true`: planning-doc commits are legitimate after explicit user approval
 - `git.branching_strategy=none`: do not invent parallel branch workflows that fight the configured process
@@ -44,7 +44,7 @@ Minimum mapping:
 | Claiming completion | `superpowers:verification-before-completion` |
 | Finishing a development branch | `superpowers:finishing-a-development-branch` |
 
-Do not treat “I already know the skill” as a substitute for the workflow.
+Do not treat "I already know the skill" as a substitute for the workflow.
 
 ## Execution Gates
 
@@ -84,9 +84,37 @@ Investigate unexpected repo state before overwriting anything.
 - Keep progress updates short and factual.
 - If something the user named does not exist, say so plainly.
 
-## Browser Automation
+## Browser Tooling Canon
 
-Use the project-approved browser workflow. Do not call Chrome-control internals directly when a higher-level skill or approved route exists.
+| Scenario | Tool | When |
+|----------|------|------|
+| Programmatic automation, headless, CI, accessibility-tree | `agent-browser` | Default for any automation; QA via skill |
+| Interactive human QA workflow | `/browse` (gstack) | Dogfooding, manual exploration, visual debug |
+| Visual design review | `/design-review` (gstack) | UI QA with iterative screenshots |
+| Direct Chrome MCP (`mcp__claude-in-chrome__*`) | **forbidden** | Always route via `agent-browser` or `/browse` |
+
+Before using `agent-browser`, always run `agent-browser skills get <name>` for the target skill. See `docs/reference/browser-tooling.md` for the decision matrix.
+
+## Skills Canon
+
+Mandatory skills by work type:
+
+| Work type | Skill |
+|-----------|-------|
+| React/Next.js code (new or review) | `.agents/skills/vercel-react-best-practices/` (consult applicable rules) |
+| UI review / visual audit | `web-design-guidelines` (Vercel) |
+| Library docs (Makerkit, Supabase, Drizzle, Next.js, React, Resend) | Context7 MCP before assuming — your training data may be stale |
+| Multi-step planning | `superpowers:writing-plans` |
+| Implementation with tests | `superpowers:test-driven-development` |
+| Bug / failing test | `superpowers:systematic-debugging` |
+| Brainstorming before implementation | `superpowers:brainstorming` |
+
+## Traceability Protocol
+
+- Every PR references a Linear issue via `Closes WON-XYZ` in the description
+- Every commit carries `[WON-XYZ] - ` prefix (enforced by commitlint)
+- Every architectural decision that diverges from a canonical pattern becomes an ADR in `docs/adr/` and is linked from the PR
+- When planning is out of sync with engineering docs (`linked_planning` frontmatter), the PR must update or explicitly defer both
 
 ## Quick Checklist
 
