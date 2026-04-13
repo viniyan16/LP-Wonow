@@ -1,0 +1,195 @@
+# Project Research Summary
+
+**Project:** Wonow -- Brazilian B2B Supplier and Procurement Intelligence SaaS
+**Domain:** 3-layer product for Brazilian mid-market procurement
+**Researched:** 2026-04-06
+**Updated:** 2026-04-12
+**Confidence:** MEDIUM-HIGH
+
+## Executive Summary
+
+Wonow should now be read as a product with three layers:
+
+1. **Layer 1: I2P + Compliance**
+2. **Layer 2: P2P**
+3. **Layer 3: S2P**
+
+The immediate implementation target is a **supplier-first slice inside Layer 1**, not a full buyer-side intake rollout. For the first customer, the current value loop is:
+
+1. Import or create supplier
+2. Enrich supplier with BigDataCorp and official/public sources
+3. Run compliance checks and produce findings, score, and status
+4. Execute internal homologation review
+5. Collect and track required documents
+6. Approve, block, review, or keep supplier incomplete
+7. Track linked supplier contract expiry and surface block visibility where relevant
+8. Monitor status and document expiry over time
+
+This keeps Wonow aligned with the actual customer pain while preserving the broader thesis that compliance should eventually live inside procurement workflows rather than as a standalone report.
+
+The benchmark hierarchy is now clear:
+
+- **Linkana** is the primary benchmark for the current build: supplier management, homologation, document control, and supplier monitoring.
+- **Pivot** is the strongest benchmark for vendor information architecture, settings patterns, and later workflow-builder behavior.
+- **Zip** is the strongest benchmark for later buyer-side intake/orchestration patterns and task-driven onboarding depth.
+
+The stack remains validated: Next.js + Makerkit + Supabase + Drizzle on a Vercel-native execution model for the current build is still sound. The key risks are unchanged, but their framing is now cleaner: data reliability, LGPD-safe storage, and safe external integrations matter more than any single framework choice.
+
+## Key Findings
+
+### Product Framing
+
+The canonical framing is no longer a dated roadmap. It is a layered product model with a current build priority:
+
+- **Current build priority:** supplier-first Layer 1
+- **Next expansion inside Layer 1:** buyer-side intake and approval
+- **Later expansion:** P2P execution and then broader S2P coverage
+
+This resolves the previous confusion where some research docs treated intake as the immediate wedge while customer context now clearly centers supplier management + compliance + homologation.
+
+### Current Build Scope
+
+The research supports the following current-scope package:
+
+- Supplier database and import
+- BigDataCorp-backed enrichment
+- Deterministic compliance rules engine
+- Risk score and structured decision output
+- Internal homologation workflow
+- Required-document collection and expiry tracking
+- Slim contract expiry control tied to supplier status
+- Supplier detail view with history and alerts
+- Review queue, audit trail, and monitoring
+
+This is the first-client value loop and the correct current reading of `.planning`.
+
+### Benchmark Posture
+
+The benchmark posture is now role-based instead of product-name-based:
+
+| Benchmark | Primary use in planning |
+|------|------|
+| Linkana | Supplier management, homologation, document lifecycle, supplier monitoring |
+| Pivot | Vendor IA, settings design, sync-status UI, later workflow-builder patterns |
+| Zip | Later intake/orchestration UX, onboarding task orchestration, audit visibility |
+
+The important correction is that Wonow should not use Zip or Pivot procurement workflows to redefine the current build scope. Those are later references inside Layer 1 and beyond.
+
+### Stack Recommendation
+
+The stack research still stands:
+
+- **Next.js + Makerkit** for product shell, auth, and multi-tenancy
+- **Supabase + Drizzle** for transactional data, RLS, and auditability
+- **Vercel Cron + Vercel Queues + Fluid Compute** for current-build background execution and reviewer resumption
+- **Upstash Redis** for cache, rate limiting, and idempotency
+- **PostHog + Vercel Observability** for the current observability split
+- **Mastra** later for RAG/AI workflows, not for the deterministic rules core
+
+What changes is the product emphasis, not the technology recommendation.
+
+### Risk Posture
+
+The main risks remain:
+
+1. **False-clearing a risky supplier** because a data source silently fails
+2. **LGPD over-collection** by storing raw third-party payloads unnecessarily
+3. **BigDataCorp concentration risk** without a provider abstraction
+4. **TOTVS integration underestimation** if treated as full bidirectional parity too early
+5. **Scope drift** into buyer-side procurement before the supplier-first slice is proven
+
+## Cross-Research Agreements
+
+| Topic | Current aligned position |
+|------|------|
+| Product structure | Wonow is organized in 3 layers: Layer 1 I2P + Compliance, Layer 2 P2P, Layer 3 S2P |
+| Current implementation target | Supplier-first slice inside Layer 1 |
+| Benchmark priority | Linkana now leads the current-scope benchmark set |
+| Compliance engine | Deterministic rules remain the moat and architectural core |
+| HITL | Default policy should cover low-confidence decisions and REJECT decisions |
+| TOTVS | Start with supplier sync / read-only or CSV-backed motion before deeper operational parity |
+| Supplier onboarding | Internal homologation and document control are current priority; full supplier self-service depth is later |
+
+## Open Tensions and Resolutions
+
+| Topic | Prior tension | Current resolution |
+|------|------|------|
+| Intake as immediate wedge | Older research elevated intake/approval into MVP framing | Intake remains part of Layer 1, but the immediate build is supplier-first |
+| Supplier portal scope | Some docs deferred onboarding too aggressively; others pulled portal depth too early | Internal homologation is current; supplier self-service portal depth is later |
+| TOTVS scope | Canon and research mixed early parity language with conservative implementation notes | Treat early TOTVS motion as supplier-sync-first; reserve deeper bidirectional flows for later |
+| HITL scope | Some docs only paused on low confidence | Canon now supports pause on low confidence and REJECT decisions |
+| Benchmark canon | Linkana was missing from canonical parity framing | Linkana is now a first-class benchmark in `.planning` |
+
+## Priority-Ordered Implications
+
+### Current Build Priority
+
+Build and document these first:
+
+1. Supplier registry and CSV import
+2. BigDataCorp and compliance data acquisition
+3. Rules engine, risk score, and compliance decision
+4. Supplier detail view, statuses, and alerts
+5. Internal homologation review workflow
+6. Document collection, validity tracking, and expiry alerts
+7. Review queue, audit trail, and monitoring
+
+### Next Expansion Inside Layer 1
+
+Expand only after the supplier-first slice is coherent:
+
+1. Limited buyer-side purchase intake
+2. Approval routing and approval groups
+3. Risk-aware blocking inside purchase flow
+4. Budget-aware routing
+5. Workflow-builder patterns informed by Pivot and Zip
+
+### Later Expansion
+
+These remain valid but later:
+
+- ERP-connected P2P execution
+- PO, receipt, and invoice flows
+- NF-e matching
+- Spend analytics built from transaction flow
+- Sourcing and broader S2P suite capabilities
+
+## Confidence Assessment
+
+| Area | Confidence | Notes |
+|------|------------|-------|
+| Product framing | **HIGH** | Customer context, canon, and benchmark evidence now point to the same supplier-first reading |
+| Benchmarks | **HIGH** | Linkana, Zip, and Pivot now have clearer roles instead of being blended into one wedge story |
+| Stack | **HIGH** | Core technical choices remain sound |
+| Risk analysis | **MEDIUM-HIGH** | Legal and integration risks are real but have pragmatic mitigations |
+
+**Overall confidence:** MEDIUM-HIGH
+
+## Gaps to Address
+
+1. **BigDataCorp operational constraints:** validate rate limits and expected batch behavior early.
+2. **Portal da Transparencia source strategy:** confirm current reliable paths for CEIS/CNEP evidence collection.
+3. **TOTVS client variability:** validate actual supplier-sync surface against real client environments before promising anything broader.
+4. **Document policy per vertical:** define the minimum homologation checklist by vertical and tenant.
+5. **HITL governance:** decide whether tenants can override REJECT-review defaults or whether that remains a platform policy.
+
+## Sources
+
+### Primary
+- `.planning/PROJECT.md`
+- `.planning/REQUIREMENTS.md`
+- `.planning/research/BENCHMARK_PARITY.md`
+- `.planning/research/FEATURES.md`
+- `.planning/research/ARCHITECTURE.md`
+- `docs/customers/SCHULZ-CONTROLADORIA-PROCESS-ANALYSIS.md`
+- `docs/benchmarks/Linkana/LINKANA-SRM-WORKFLOW-ANALYSIS.md`
+- `docs/benchmarks/Zip/ZIP-WORKFLOW-ANALYSIS.md`
+- `docs/benchmarks/Pivot/PIVOT-S2P-WORKFLOW-ANALYSIS.md`
+
+### Supporting
+- `docs/research/mid-market-procurement-brazil.md`
+- `docs/benchmarks/competitive-landscape.md`
+- existing stack validation notes and package-version verification
+
+---
+*Summary synced to current canonical planning direction on 2026-04-12*

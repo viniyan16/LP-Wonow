@@ -1,0 +1,361 @@
+# Wonow
+
+## What This Is
+
+Wonow is a modular supplier and procurement intelligence platform for Brazilian mid-market and enterprise companies (500-2000+ employees, R$200M-R$2B+ revenue). The product is organized in three layers:
+
+1. **Layer 1: I2P + Compliance** — supplier intelligence, supplier management, homologation, document control, and later buyer-side intake/approval with compliance embedded.
+2. **Layer 2: P2P** — PO, receiving, invoice, contract, ERP-connected operational execution.
+3. **Layer 3: S2P** — sourcing, broader spend intelligence, supplier discovery, and suite-level orchestration.
+
+For the first customer, the current build priority inside Layer 1 is a **supplier-first slice**: Supplier Management + Compliance Intelligence + BigDataCorp data layer + homologation workflow + Contract Expiry Control (slim). Buyer-side purchase intake remains part of Layer 1, but it is not the immediate implementation focus.
+
+## Core Value
+
+Mid-market companies lose money on weak supplier qualification, expired compliance documents, preventable fiscal errors, and unstructured purchasing. Wonow starts by centralizing supplier intelligence, homologation, and compliance review, then expands that foundation into structured intake and procurement workflows.
+
+## Documentation Governance
+
+- `.planning/PROJECT.md` is the canonical source for thesis, wedge, ICP, pricing hypotheses, product layers, and current build priority.
+- `.planning/REQUIREMENTS.md` is the canonical source for modules, scope boundaries, and what is current vs later inside each layer.
+- `.planning/research/BENCHMARK_PARITY.md` is the canonical source for Linkana/Zip/Pivot feature parity, evidence links, and Wonow gap tracking.
+- Any file under `docs/` is derived material unless explicitly promoted into `.planning`.
+- When benchmark evidence is ambiguous, use conservative wording. Example: if a site lists `Sao Paulo`, that supports `site signals Brazil presence`; it does not support `has deep Brazil operation` without independent evidence.
+
+## Requirements
+
+### Validated
+
+(None yet -- ship to validate)
+
+### Active
+
+---
+
+#### MODULE 1: Compliance Intelligence (MVP) — Bounded Context: `Compliance`
+_"Esse fornecedor tem risco regulatorio?"_
+
+- [ ] Batch supplier compliance scan via CSV upload
+- [ ] Compliance Rules Engine with 4 REJECT + 7 FLAG deterministic rules
+- [ ] Risk scoring (0-100) with configurable thresholds per tenant
+- [ ] ComplianceDecision structured output (APPROVED/REJECTED/REVIEW_REQUIRED)
+- [ ] BigDataCorp integration (CNPJ, KYC, processos judiciais)
+- [ ] CEIS/CNEP scraper (Portal da Transparencia)
+- [ ] Receita Federal situacao cadastral check
+- [ ] TST processos trabalhistas check
+- [ ] SERPRO integration (audit trail for regulated clients)
+- [ ] OFAC/SDN international sanctions check
+- [ ] Risk Report PDF/HTML generation (portfolio-level risk summary)
+- [ ] Audit trail INSERT-only with 7-year retention
+- [ ] Human-in-the-loop for confidence < 0.7 and REJECT decisions (review queue + durable resumption)
+- [ ] QSA cross-reference against existing suppliers (detect CNPJ-swap fraud — Schulz pain point)
+- [ ] Error registry with explicit exception classes per data source (no silent fallback to PASSED)
+
+#### MODULE 2: Supplier Management (Current build priority) — Bounded Context: `Supplier`
+_"Qual o status de cada fornecedor?"_
+
+- [ ] Supplier database with CNPJ, risk score, status, findings
+- [ ] Import suppliers via CSV upload
+- [ ] Supplier detail view with compliance history
+- [ ] Search and filter by risk level, status, industry
+- [ ] Supplier status lifecycle (active/blocked/review/archived)
+- [ ] Alerts on supplier status changes (email)
+- [ ] Source transparency badges ("Consulta automática" per data point, Linkana-style)
+- [ ] Batch "Baixar informações públicas" (ZIP with all fetched certidões)
+
+#### MODULE 3: Supplier Onboarding & Homologation (Current build priority) — Bounded Context: `Onboarding`
+_"Como qualificar e homologar um fornecedor novo?"_
+
+- [ ] Internal homologation workflow (review required docs, findings, and supplier status)
+- [ ] Supplier qualification checklist configurable por tenant
+- [ ] Document tracking with expiry alerts (certidoes, seguros, licencas)
+- [ ] Continuous monitoring post-onboarding (re-check periodico)
+- [ ] Later: supplier self-service portal (upload docs, fill qualification form)
+
+#### MODULE 4: Spend Insights (Later visibility layer) — Bounded Context: `Spend`
+_"Onde estamos gastando e quanto podemos economizar?"_
+
+- [ ] Spend visibility by category, supplier, and cost center (via ERP data import)
+- [ ] Spend dashboard with trends and anomalies
+- [ ] Supplier switching simulation (compare alternatives by price, risk, location, delivery time)
+- [ ] Basic price benchmarking from aggregated data
+
+#### MODULE 5: Intake & Approval (Later inside Layer 1) — Bounded Context: `Procurement`
+_"Como estruturar e aprovar uma compra?"_
+
+- [ ] Purchase requisition creation and submission
+- [ ] Approval workflow engine (multi-level, configurable per tenant)
+- [ ] Intake-first flow (a la Zip) with compliance checks embedded
+- [ ] Budget control per cost center _(later, after supplier-first scope)_
+- [ ] Block purchases from non-compliant suppliers automatically
+
+#### MODULE 6: Sourcing (V2) — Bounded Context: `Sourcing`
+_"Quem pode fornecer e a que preco?"_
+
+- [ ] RFQ (Request for Quotation) creation and distribution
+- [ ] Supplier response collection and comparison
+- [ ] Scoring matrix (price, risk, delivery, location, compliance status)
+- [ ] Supplier discovery from enriched database
+
+#### MODULE 7 (slim): Contract Expiry Control (Current build priority — added 2026-04-12) — Bounded Context: `Contract`
+_"O contrato com esse fornecedor está vencido?"_
+
+Slim slice pulled to current build after CEO review on 2026-04-12 to close Schulz pain point 6 (notas fiscais historicamente pagas em contratos vencidos). Full CLM remains Layer 2.
+
+- [ ] Contract upload with manual field entry (PDF + vigência start/end + valor + supplier link)
+- [ ] Contract expiry alert via daily cron (configurable defaults: 30/14/7 days before expiry)
+- [ ] Contract status badge in supplier detail (active/expiring/expired) with block flag visibility
+
+#### MODULE 7 (full): Contract Management (Layer 2 expansion) — Bounded Context: `Contract`
+_"O que foi acordado esta sendo cumprido?"_
+
+- [ ] Contract upload with AI extraction (vigencia, entregaveis, valores, clausulas)
+- [ ] Contract lifecycle monitoring (renewal tracking, amendments — builds on slim expiry alerts)
+- [ ] Compliance cross-check (contract terms vs supplier status)
+- [ ] Integration with PO/NF-e for delivery verification
+
+#### MODULE 8: AP Automation (V3) — Bounded Context: `AccountsPayable`
+_"A nota bate com o pedido e o recebimento?"_
+
+- [ ] NF-e XML ingestion and parsing (per-state schemas)
+- [ ] 3-way match: PO vs NF-e vs goods receipt
+- [ ] Tax calculation verification (ICMS/ISS/PIS/COFINS, IBS/CBS)
+- [ ] Payment approval workflow
+- [ ] PIX/Boleto payment integration
+
+#### MODULE 9: Integration Ecosystem (Phased) — Bounded Context: `Integration`
+_"Como conecta com os sistemas que ja usamos?"_
+
+- [ ] ERPAdapter interface for clean integration boundaries
+- [ ] TOTVS Protheus supplier sync (initial target: read-only or CSV-backed)
+- [ ] Later: TOTVS Protheus bidirectional sync for deeper operational flows
+- [ ] SAP Business One connector (later ERP expansion)
+- [ ] SEFAZ NF-e XML feed for later fiscal and AP flows
+- [ ] REST API for third-party integrations
+- [ ] Webhooks for event-driven automation
+- [ ] Future: open connector framework for customer-built integrations
+
+#### MODULE 10: AI Agents (Later cross-module intelligence) — Bounded Context: `Intelligence`
+_"Decisoes inteligentes alem das regras deterministicas"_
+
+- [ ] Mastra AI framework integration (routing, agents, RAG, evals, guardrails)
+- [ ] RAG with regulatory documents (pgvector)
+- [ ] DOU/Receita crawler for regulatory updates
+- [ ] Supplier fiscal health scoring (Reforma Tributaria IBS/CBS)
+- [ ] OCR for scanned certificates and contracts (Mistral OCR 3)
+- [ ] Future: marketplace of specialized agents per vertical/use case
+
+#### Platform (foundation, not a sellable module) — Shared Kernel
+
+- [ ] Multi-tenant with RLS (organization_id on all tables)
+- [ ] Auth + RBAC (admin/reviewer/viewer roles)
+- [ ] Organization onboarding flow
+- [ ] Dashboard with portfolio risk overview
+- [ ] Cache layer with TTL per data source (2h-24h)
+- [ ] LGPD retention policy enforced at ingestion (raw payloads 30d, findings/decisions 7y, docs 7y post-archive)
+- [ ] Observability baseline from day 1 (structured logs + metrics + alerts + runbooks)
+
+---
+
+### Product Layers
+
+```
+Layer 1 — I2P + Compliance
+  Current build priority:
+    1. Compliance Intelligence
+    2. Supplier Management
+    3. Supplier Onboarding & Homologation
+    7. Contract Expiry Control (slim) — added 2026-04-12
+    Platform
+  Later inside the same layer:
+    5. Intake & Approval
+
+Layer 2 — P2P
+    4. Spend Insights
+    7. Contract Management (full)
+    8. AP Automation
+    9. Integration Ecosystem
+
+Layer 3 — S2P
+    6. Sourcing
+   10. AI Agents / Intelligence layer
+```
+
+Produto modular: clientes podem contratar a camada atual de supplier management + compliance sem adotar as camadas operacionais seguintes. Buyer-side intake, P2P, and broader S2P expansion remain available as later expansion paths.
+
+---
+
+### Out of Scope
+
+- Mobile app -- web-first, responsive dashboard sufficient for procurement workflows
+- Custom ML model training -- using LLM APIs via Mastra, not training models
+- Multi-country compliance -- Brazil-only for seed stage
+- Real-time supplier monitoring -- batch/scheduled checks sufficient for MVP
+- Marketplace/supplier network -- Wonow is a buyer tool, not a marketplace
+- Vendor Cards / Virtual Cards -- Brazil uses PIX/Boleto, not applicable
+- Global Payments -- Brazil-only payment rails for seed stage
+
+## Context
+
+### Team (confirmed April 2026)
+- Rhauane: Founder & CEO. 7 years compliance consultancy, domain expert, investor relations. Built Vigie Editais (42 features, public sector). Direct network with CFOs and procurement directors.
+- Luiz: CPTO. Architecture, Product(UX/UI), Full Stack, Business Logic. Technical Architecture, Product Decisions, Integrations and Implementation.
+- Vinicius Yan: Head of Engineering & DevOps. Platform Architecture, Infrastructure, Security, Compliance.
+- Thiago: Business & Marketing / GTM Engineering. Client Relationships, Growth, Marketing, Sales. Note: CNPJ still pending.
+
+Roles discussion (meeting 2026-04-06): team agreed on high-level responsibilities but formalization (contract, equity, vesting) still pending. Investor will ask about this structure. Priority: formalize before investor pitch.
+
+### Funding
+- Seed round: R$2.5M (target). Instrument TBD (SAFE / Conversivel / Priced round).
+- Runway: ~18 months
+- Equity/vesting: Rhauane majority, 4-year vesting with 1-year cliff (standard). 3-5% employee pool reserved. Distribution proportional among 4 cofounders. Details in progress.
+- Lead investor: financial sector background, has regulatory companies in portfolio, values governance. Could enter as Angel (R$100-400K for MVP) or via Fund (full seed). Smart money — not just capital but network and guidance.
+- Investor contact: responding very fast (accepted meeting invite same weekend). Meeting scheduled after 2026-04-10.
+- Other investors: roadshow planned after first investor meeting. Vinicius has contacts (accelerators + individuals). Luiz has Brazilian investor map spreadsheet. Looking for smart money, avoiding high-equity-demand profiles.
+
+### Product principles (from team alignment meeting 2026-04-06)
+- Zero friction: don't require manual input from users. Aggregate existing data (ERP, spreadsheets) + public data sources to generate intelligence. Unlike Vigie Editais (public sector) which needed manual input.
+- Intelligence layer: sit ON TOP of existing tools (TOTVS, SAP, spreadsheets). Don't try to replace ERPs. Nobody this size is switching ERP.
+- Modular product: clients can buy individual layers, not forced to buy the full bundle. Pricing changes per layer. Architecture must support building independent products per vertical.
+- Corporate purchases first: administrative/operational purchases (office supplies, cleaning, maintenance, services) before industrial/production purchases. Easier entry, more data access, faster case studies. Industrial purchases (tooling, steel, raw materials) are complex and specialized -- phase 2.
+
+### Financial impact analysis (from Thiago, meeting 2026-04-07)
+Mid-market company losing ~R$2M/year across 9 pain categories. Conservative estimates used in SPIN selling conversations to justify ticket:
+
+| Pain point | Annual loss (est.) | Persona who feels it |
+|------------|-------------------|---------------------|
+| Compra fora de contrato (maverick spend) | R$624K | Compras |
+| Pagamento em duplicidade | R$518K | Contas a Pagar |
+| Interrupcao operacional por atraso | R$504K | Gerente de Producao |
+| Erro fiscal/contabil | R$216K | Fiscal/Controller |
+| Perda de desconto por atraso | R$192K | Financeiro |
+| Fornecedor embutindo risco no preco | R$120K | Compras |
+| Retrabalho operacional | R$106K | Operacional |
+| Multas e juros por atraso | R$98K | Contas a Pagar |
+| Excesso de capital empatado (estoque) | R$72K | CFO/Tesoureiro |
+| **Total** | **~R$2M** | |
+
+Sales methodology: SPIN Selling (situacao, problema, implicacao, necessidade). Each persona gets questions tailored to their specific pain — not a generic pitch of all modules. Thiago building per-persona pitch decks.
+
+Key sales insight (Rhauane): "o operacional nao vai acusar esse erro. O diretor nao vai descobrir porque nao tem dado centralizado." The product surfaces losses that are invisible without data integration.
+
+### First prospect (from meetings 2026-04-06 and 2026-04-07)
+- **Schulz S.A.** (Joinville/SC) — compressor and automotive casting manufacturer. B3: SHUL4. ~R$2.5B revenue, 3,500+ employees. Centralized purchasing across divisions.
+- Above our ICP ceiling (enterprise, not mid-market) but good design partner: structured procurement, high supplier volume, industrial complexity.
+- Contact: supervisor in technology area, knows all departments, previously admin, now leading digital transformation. Also involving a financial consultant (business consultant focused on finance).
+- Current tools: ERP (centralized) + parallel spreadsheets + satellite systems for requisitions/POs
+- Rhauane has existing relationship
+- Goal: understand their process, validate pain points, not sell (Mom Test). Not a sales meeting.
+- Meeting expected before investor meeting (after 3pm, Luiz availability). Rhauane sent email with material, awaiting date confirmation.
+
+### Market
+- **TAM (Brazil, combined):** US$542M (2024) — RegTech US$270M (CAGR 22.1%) + Procurement software US$272M (CAGR 9.6%). Projection US$1.14B+ by 2029-2032. Sources: Itau BBA, 6Wresearch, GlobeNewswire.
+- **SAM:** Tens of thousands of companies with 100+ employees (IBGE). 70-80% have zero compliance tooling (FGV + competitive gap).
+- **SOM:** 15,000 companies x R$96K/yr ACV = R$1.4B/yr addressable.
+- Gap between local tools (R$5-15K/mo) and global tools (Zip $40K+/mo, Pivot EUR 50-200K/yr)
+- Reforma Tributaria 2026-2033: IBS+CBS replace ICMS+ISS, split payment forces supplier fiscal health verification
+- No mid-market tool in Brazil combines compliance + P2P workflow
+- Pivot (France) officially signals Brazil presence on its site by listing `Sao Paulo, Brazil`, but local team depth, Brazil customer base, and true localization remain unverified in our current evidence set
+- TOTVS Protheus = 33% mid-market, integration is existential
+- Exit comp: Neoway acquired by B3 for R$1.8B (2021) — same space (compliance + data), Wonow adds procurement workflow
+
+### ICP (Ideal Customer Profile)
+- **Company size:** 500-2,000 employees, R$200M-R$2B revenue
+- **Supplier base:** 200-2,000 active suppliers
+- **ERP:** TOTVS Protheus (33% of mid-market) or SAP B1
+- **Compliance team:** 0-2 dedicated people (usually shared with procurement/legal)
+- **Decision maker:** CFO or Diretor de Compras
+- **Priority verticals** (ranked by compliance urgency): (1) Construcao, (2) Pharma/Saude, (3) Alimentos, (4) Fornecedores de governo, (5) Industrial PE-backed
+
+### GTM (go-to-market)
+- Sales model: custom proposals per client, no public tiers. Cycle is 3-6 months B2B.
+- Lead magnet: Diagnostico de Risco in two layers:
+  - Product (MVP): automated Risk Report from supplier CSV. Costs ~R$25-50 per prospect.
+  - Consultancy: manual spend analysis by Rhauane. Slower to scale but builds trust and proves savings.
+- Channels by priority: P0 is Rhauane's network (7 years of CFO/procurement contacts) + referrals. P1 is INBRASC/Forum COMPRAR events + LinkedIn inbound. P2 is TOTVS ecosystem partnership after first-customer proof.
+- Positioning depends on who is in the room: risk angle for CFO/Legal ("R$96K/yr contra multa de R$100M"), savings angle for Diretor de Compras ("40% do tempo de compras em burocracia").
+
+### Competitive moats
+1. **Domain Rules Engine** — Rhauane's 7 years of practice produced the rules: which certidoes to check per sector, how to read QSA structures, which tribunals matter, how to weight risk by vertical. A competitor starting from scratch needs 3-5 years and a domain expert to get here.
+2. **Data gravity** — Every supplier check feeds the database. Over time, historical scores and cross-client patterns make the product harder to leave.
+3. **ERP lock-in** — Once supplier data flows both ways between Wonow and TOTVS/SAP, switching means months of re-integration. Nobody does that voluntarily.
+4. **Reforma Tributaria timing** — The IBS/CBS framework is being written now. Whoever builds compliance tooling during the 2026-2033 transition window owns the installed base when the new system goes permanent.
+
+### Data Providers
+- BigDataCorp: PRIMARY (R$0.02/CNPJ query, 300x cheaper than Kronoos)
+- SERPRO: SECONDARY (official audit trail for regulated clients)
+- CEIS/CNEP: Scraping (free)
+- Kronoos/CIAL: Competitors, not suppliers
+
+### Tech Stack (Decided 2026-04-12)
+- **Frontend + deploy:** Makerkit + Next.js (App Router) + shadcn/ui + Tailwind + Vercel Pro
+- **Database + auth + storage:** Supabase (PostgreSQL + RLS + Storage + Vault + pgvector), region `sa-east-1` for LGPD compliance
+- **ORM:** Drizzle
+- **Background infra (V1 — Vercel-native):** Vercel Cron (scheduled jobs: contract expiry, retention, scheduled re-check), Vercel Queues (emails, PDFs, batch public data ZIP), Fluid Compute (14min function limit for batch scans + scrapers), workflow state machine via Supabase tables (HITL reviewer resumption)
+- **Background infra (planned migration target):** Inngest when HITL queue >100 concurrent or batch scans exceed Vercel function limits. Temporal remains fallback only if multi-service/enterprise SLA requires (unlikely at seed stage)
+- **Cache + ephemeral state:** Upstash Redis (cache-aside for external providers + rate limiting + idempotency keys)
+- **Email:** Resend (React Email templates)
+- **Secrets:** Supabase Vault (consumed by API routes + cron functions + Vercel env injection)
+- **Observability split:** PostHog (product analytics, feature flags source-of-truth, error tracking, session replay) + Vercel Observability (runtime logs, function metrics, cron history). `feature_flags_cache` in Supabase mirrors PostHog with 10min sync for resilience
+- **AI layer (later):** Mastra for routing, agents, RAG, evals, guardrails; Mistral primary + Anthropic fallback
+- **External data:** BigDataCorp (primary, pending SLA validation) + CEIS/CNEP scrapers + Receita/TST/OFAC
+- **Testing:** Vitest (unit + integration) + Playwright (E2E) + MSW (external API mocks) + Supabase local stack (CI)
+
+## Constraints
+
+- **Execution model**: current customer pain first, then expand by validated pull instead of a dated roadmap
+- **Team size**: 2 people (Luiz + Rhauane) -- architecture must be buildable by a small team
+- **Budget**: R$2.5M seed, infra must stay under $500/mo for first 15 clients
+- **Compliance**: LGPD compliance required, SOC 2 prep for later scale
+- **Data**: NF-e is XML (not PDF), OCR deferred to later AP scope
+- **Stack**: TypeScript end-to-end (decided), Makerkit boilerplate (decided)
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| Product organized in 3 layers: I2P + Compliance, P2P, S2P | Keeps long-term suite structure explicit without forcing date-based roadmap language into every planning decision. | Decided |
+| First client build is supplier-first inside Layer 1 | Immediate value comes from supplier management, compliance intelligence, BigDataCorp enrichment, homologation, and document workflows. Buyer-side intake stays in Layer 1 but later. | Decided |
+| Intake-to-Procure + Compliance Gate remains Layer 1 direction | Compliance without workflow = report, not platform. But the current entry slice for the first client starts on the supplier side of the same layer. | Decided |
+| ~~Compliance-first MVP~~ | ~~60-70% of decisions are deterministic rules, fastest path to value~~ | Superseded 2026-04-10 by Intake-to-Procure decision |
+| BigDataCorp as primary data source | 300x cheaper than Kronoos, pay-per-use, no contract | -- Pending |
+| ~~Temporal for all compliance workflows~~ | ~~Durable execution, retry per supplier, fan-out for batch scans~~ | Superseded 2026-04-12 by Vercel-native background infra decision; retained only as fallback context if current build outgrows Vercel-native execution |
+| ~~BullMQ for non-critical jobs only~~ | ~~Clean separation: Temporal = compliance, BullMQ = emails/webhooks~~ | Superseded 2026-04-12 by Vercel-native background infra decision |
+| OCR deferred to later AP scope | NF-e is XML structured, compliance-first doesn't need scanned docs | -- Pending |
+| RAG deferred to later intelligence layer | Rules Engine handles 60-70% of decisions, RAG for ambiguous cases later | -- Pending |
+| TOTVS starts with supplier-sync pragmatism | 33% of mid-market, but first implementation should not assume full bidirectional parity. Read-only / CSV-backed sync is acceptable first motion. | Decided |
+| Risk Report as sales entry point | Current build: sales-generated PDF. Later: self-serve trial with supplier cap | -- Pending |
+| Pricing: proposta comercial por cliente (sem tiers publicos). Range interno R$5-35K/mo + Setup R$30-100K. ACV target R$96K (mid-market R$8K/mo). | 20-30% do preco global (Zip $34-185K/yr avg $84K, Pivot EUR 50-200K/yr). Cada deal customizado por fornecedores, modulos, ERP, prazo. Ciclo B2B 3-6 meses. Platform fee (nao per-seat). BRL pricing = vantagem vs USD/EUR. Substituicao de custo: cliente ja gasta R$300-600K/ano em consultoria + ferramentas fragmentadas. | Working hypothesis (team meeting 2026-04-07: "nao fechamos o ticket ainda"). Ranges are directional. SPIN discovery + first clients will validate. |
+| New CNPJ for Wonow (not reusing Rhauane's consultancy CNPJ) | Clean governance for investor. Existing Wonow trademark registered, transfers to new entity. Consultancy CNPJ has mixed service history. Investor values transparency. | Leaning yes (team meeting 2026-04-07). Final confirmation with investor. |
+| Module 7 slim (Contract Expiry Control) added to current build | Schulz pain point 6 (notas pagas em contrato vencido) cannot be closed with supplier-only scope. Adding CNTR-SLIM-01/02/03 (manual contract upload + expiry cron + status badge) closes the loop without pulling full Module 7 from Layer 2. CEO review 2026-04-12. | Decided |
+| Cherry-picks added to current build (QSA cross-ref, source transparency badge, batch public-data download) | QSA cross-reference (COMP-DATA-12) resolves Schulz pain point 3 and is a diferentiator vs Linkana/Pivot/Zip. SUPP-07/08 are low-effort UX wins aligned with Linkana transparency patterns. CEO review 2026-04-12. | Decided |
+| Critical infrastructure added to current build (COMP-ERR-01, PLAT-06, PLAT-07) | Error registry prevents silent false negatives (PITFALL #1). LGPD retention policy prevents over-retention (PITFALL #2). Observability baseline prevents "discovered at prod" operational debt. CEO review 2026-04-12. | Decided |
+| Schulz is first paid client despite enterprise profile above ICP | Rhauane has existing relationship; Schulz provides design partner depth. Governance rule: enterprise-only features (SERPRO deeper, multi-entity, DDI vertical-specific) only enter via customer-pull from mid-market, not Schulz pull. CEO review 2026-04-12. | Decided |
+| Supabase region = `sa-east-1` (São Paulo) | LGPD defense is simpler with data-at-rest in Brazil. Latency 8x better vs us-east-1. Same Pro plan cost. Enterprise audit posture (Schulz is B3-listed) benefits. Eng review 2026-04-12. | Decided |
+| Background infra = Vercel-native (Cron + Queues + Fluid Compute) with Inngest as planned migration target | Simplifies deploy to a single vendor for 2-person team at seed. Eliminates ECS + Temporal Cloud + BullMQ operational overhead (~$250-400/mo saving). Vercel ecosystem handles current build scope comfortably; migration triggers are concrete (HITL queue >100 concurrent, batch >14min, retry complexity). Inngest chosen over Temporal for eventual migration due to TS-native DX, smaller team fit, `step.waitForEvent` HITL ergonomics, and lower cost at current scale. Temporal remains fallback only for enterprise SLA / multi-language workers. Eng review 2026-04-12. | Decided |
+| Observability split: PostHog (product) + Vercel Observability (infra) | PostHog is best-in-class for product analytics, feature flags, error tracking, session replay. Vercel Observability covers infra-layer logs + function metrics natively. Division keeps each tool in its lane. Log drain Vercel → PostHog optional for unified search. Eng review 2026-04-12. | Decided |
+| Feature flags = PostHog source of truth + Supabase backup cache (10min sync) | Resilience against PostHog outage on critical flags (rule_version_override, provider_enable_disable). Runtime reads cache first for latency. PLAT-08. Eng review 2026-04-12. | Decided |
+| Email provider = Resend with React Email templates | TS-native DX, templates as TSX components, deliverability sufficient at current volume (~15k emails/mo), trivial cost. Postmark is upgrade path if deliverability becomes an issue. Eng review 2026-04-12. | Decided |
+| Secret storage = Supabase Vault | Simpler than hybrid SM+Vault; all secrets accessible via Supabase client; fits single-vendor posture. Eng review 2026-04-12. | Decided |
+| Test framework = Vitest + Playwright + MSW + Supabase local in CI | TS-native, fast, industry standard 2026. No Jest legacy. Eng review 2026-04-12. | Decided |
+| BigDataCorp SLA validation blocks provider implementation start | Retry policies, concurrency, Zod schemas depend on real numbers. Rhauane to create dev account and run 50-100 calls before `packages/providers/bigdatacorp/` implementation lands. Eng review 2026-04-12. | Decided |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd-transition`):
+1. Requirements invalidated? -> Move to Out of Scope with reason
+2. Requirements validated? -> Move to Validated with phase reference
+3. New requirements emerged? -> Add to Active
+4. Decisions to log? -> Add to Key Decisions
+5. "What This Is" still accurate? -> Update if drifted
+
+**After each milestone** (via `/gsd-complete-milestone`):
+1. Full review of all sections
+2. Core Value check -- still the right priority?
+3. Audit Out of Scope -- reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-04-12 — Eng review outcome: Vercel-native background infra (Cron + Queues + Fluid Compute) with Inngest as planned migration target; Supabase region `sa-east-1`; PostHog + Vercel Observability split; Resend + React Email; Supabase Vault; Vitest + Playwright; BigDataCorp SLA validation gates provider implementation. PLAT-08 feature flag hybrid added. Current build = 53 reqs; total = 90.*
