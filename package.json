@@ -9,6 +9,7 @@
   "sideEffects": false,
   "scripts": {
     "turbo": "turbo",
+    "prepare": "husky",
     "preinstall": "pnpm run --filter scripts requirements",
     "postinstall": "manypkg fix",
     "build": "turbo build --cache-dir=.turbo",
@@ -35,15 +36,29 @@
     "env:validate": "turbo gen validate-env"
   },
   "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@commitlint/types": "catalog:",
     "@manypkg/cli": "catalog:",
     "@turbo/gen": "catalog:",
     "@types/node": "catalog:",
     "cross-env": "catalog:",
+    "husky": "catalog:",
+    "lint-staged": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "server-only": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,cjs,mjs}": [
+      "oxlint --fix",
+      "oxfmt"
+    ],
+    "*.{md,mdx,mdoc,json,yml,yaml}": [
+      "oxfmt"
+    ]
   },
   "engines": {
     "node": ">=20.10.0"

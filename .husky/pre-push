@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+
+if [ "$branch" = "main" ]; then
+  exit 0
+fi
+
+pattern='^(feat|fix|refactor|chore|docs|test|perf)/won-[0-9]+-[a-z0-9-]+$'
+
+if ! [[ "$branch" =~ $pattern ]]; then
+  echo "ERROR: branch name '$branch' does not match required pattern."
+  echo "Required: <type>/won-<number>-<kebab-description>"
+  echo "See docs/engineering/branch-strategy.md"
+  exit 1
+fi
+
+pnpm turbo run test --affected --cache-dir=.turbo
