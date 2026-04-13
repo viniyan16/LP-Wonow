@@ -14,6 +14,44 @@ For the first customer, the current build priority inside Layer 1 is a **supplie
 
 Mid-market companies lose money on weak supplier qualification, expired compliance documents, preventable fiscal errors, and unstructured purchasing. Wonow starts by centralizing supplier intelligence, homologation, and compliance review, then expands that foundation into structured intake and procurement workflows.
 
+## Current Milestone: v1.0 Go-Live Foundation
+
+**Status:** defining (started 2026-04-13)
+
+**Goal:** Make the supplier-first slice deployable to production on Vercel + Supabase Cloud, with reliable authentication emails, Zod-validated environment variables, custom domain `wonow.company`, and baseline observability — following the canonical Makerkit checklist in `docs/going-to-production/`.
+
+**Scope (6 categories, scoped for this milestone only):**
+
+- **SUPA — Supabase Production**: validate the GitHub-integrated branch-based migration sync to project `oohqeuvglzsslflzkchr` (`sa-east-1`, Postgres 17.6), push the 10 existing migrations, confirm RLS policies land as expected, configure the `subscriptions DELETE` database webhook with a signed secret.
+- **AUTH — Authentication & Emails**: set Site URL and Redirect URLs with the `**` wildcard, install the 6 `token_hash` email templates from `apps/web/supabase/templates/` into the Supabase Dashboard, wire Resend SMTP into Supabase Auth, configure SPF/DKIM/DMARC for `wonow.company`, restrict login to email+password for this milestone.
+- **ENV — Environment Variables**: run `pnpm turbo gen env`, ensure every Zod-validated variable is present across Production and Preview environments in Vercel, mark secrets as sensitive, generate `SUPABASE_DB_WEBHOOK_SECRET`.
+- **DEPLOY — Vercel Deploy**: create a Vercel project under team `Cube's Projects` (`team_J4TSYrBcNDAVxwarp3E5KgEg`) with root `apps/web`, pin region close to `sa-east-1` (`gru1`), enable preview deployments, connect `wonow.company` with DNS + SSL, pick and enforce canonical host (apex vs `www`).
+- **LEGAL — Legal & Branding**: Privacy Policy and Terms of Service with Brazilian LGPD flavor under `apps/web/app/[locale]/(marketing)/(legal)/`, Wonow favicon and logo in `apps/web/public/`, replace or remove Makerkit placeholder blog/docs content, update FAQ.
+- **OBS — Observability**: enable Vercel Observability dashboards, wire PostHog for product events and error tracking using `@kit/analytics`, configure alerts for build failures, 5xx spikes, and webhook signature errors.
+
+**Explicitly out of scope for this milestone:**
+
+- Billing / Stripe — deferred (see `## Key Decisions` and the existing stack posture).
+- OAuth providers (Google, Microsoft, etc.) — deferred; email+password only at launch.
+- Cloudflare Pages, Docker, or VPS deployment paths — the stack is Vercel Pro.
+- Product features inside `MODULE 1-10` — delivered in later milestones after the platform is production-grade.
+
+**Confirmed environment inputs (2026-04-13):**
+
+- Supabase cloud: project `Wonow Project` (`oohqeuvglzsslflzkchr`, `sa-east-1`, Postgres 17.6), GitHub branch-based migration integration reported as configured; current state: 0 migrations applied, 0 tables in `public`/`kit` — first push still pending.
+- Vercel: team `Cube's Projects` (`team_J4TSYrBcNDAVxwarp3E5KgEg`), 0 projects.
+- Domain: `wonow.company` purchased; DNS configuration pending.
+- Resend: account created with API key.
+- PostHog: account created.
+
+**Target features for this milestone:**
+
+- Production-grade deploy pipeline (GitHub → Vercel → Supabase) with preview URLs and Zod-validated env vars.
+- Reliable cross-device authentication emails (`token_hash` flow, Resend SMTP, correct DNS).
+- `https://wonow.company` serving `apps/web` with SSL and canonical host.
+- Baseline observability: dashboards up, errors captured, alerts configured on the highest-risk failure modes.
+- Legal + branding ready for first external user.
+
 ## Documentation Governance
 
 - `.planning/PROJECT.md` is the canonical source for thesis, wedge, ICP, pricing hypotheses, product layers, and current build priority.
@@ -339,6 +377,7 @@ Key sales insight (Rhauane): "o operacional nao vai acusar esse erro. O diretor 
 | Secret storage = Supabase Vault | Simpler than hybrid SM+Vault; all secrets accessible via Supabase client; fits single-vendor posture. Eng review 2026-04-12. | Decided |
 | Test framework = Vitest + Playwright + MSW + Supabase local in CI | TS-native, fast, industry standard 2026. No Jest legacy. Eng review 2026-04-12. | Decided |
 | BigDataCorp SLA validation blocks provider implementation start | Retry policies, concurrency, Zod schemas depend on real numbers. Rhauane to create dev account and run 50-100 calls before `packages/providers/bigdatacorp/` implementation lands. Eng review 2026-04-12. | Decided |
+| Milestone v1.0 = Go-Live Foundation (platform readiness), not product features | Supplier-first product work (MOD 1/2/3/7-slim) cannot ship without a production deploy pipeline. v1.0 scope is Vercel + Supabase prod + Resend SMTP + `wonow.company` + observability. Billing and OAuth deferred. Decided 2026-04-13. | Decided |
 
 ## Evolution
 
@@ -358,4 +397,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-12 — Eng review outcome: Vercel-native background infra (Cron + Queues + Fluid Compute) with Inngest as planned migration target; Supabase region `sa-east-1`; PostHog + Vercel Observability split; Resend + React Email; Supabase Vault; Vitest + Playwright; BigDataCorp SLA validation gates provider implementation. PLAT-08 feature flag hybrid added. Current build = 53 reqs; total = 90.*
+*Last updated: 2026-04-13 — Milestone v1.0 Go-Live Foundation started: platform readiness (Supabase prod migrations, Auth URLs + `token_hash` emails + Resend SMTP, env var pipeline, Vercel deploy with root `apps/web` + `wonow.company` custom domain, LGPD-flavored legal pages, PostHog + Vercel Observability baseline). Billing and OAuth explicitly deferred. Previous eng review outcomes (2026-04-12) preserved: Vercel-native background infra, `sa-east-1`, PostHog + Vercel Observability split, Resend + React Email, Supabase Vault, Vitest + Playwright, BigDataCorp SLA gate, PLAT-08 feature flag hybrid. Current build = 53 reqs; total = 90.*

@@ -26,6 +26,67 @@ Wonow is organized into three product layers:
 
 ---
 
+## Milestone v1.0: Go-Live Foundation (Platform Readiness)
+
+**Defined:** 2026-04-13
+**Scope:** infrastructure and operational readiness required to deploy the supplier-first slice to production. These requirements are orthogonal to `MODULE 1-10` product requirements and block their shipping.
+**Explicit exclusions:** billing (Stripe), OAuth providers, Cloudflare / Docker / VPS deploy paths (see `.planning/PROJECT.md > Current Milestone` for the full exclusion list).
+
+### SUPA — Supabase Production
+
+- [ ] **SUPA-01**: Verify Supabase project `oohqeuvglzsslflzkchr` GitHub branch-based migration integration applies migrations on merge to `main` (or fall back to `pnpm --filter web supabase link` + `supabase db push` with the outcome recorded).
+- [ ] **SUPA-02**: All 10 migrations in `apps/web/supabase/migrations/` applied to production; `public` and `kit` schema tables and RLS policies verified via MCP `list_tables` and `get_advisors`.
+- [ ] **SUPA-03**: `SUPABASE_DB_WEBHOOK_SECRET` generated with `openssl rand -base64 32` and stored as a sensitive Vercel env var (Production + Preview).
+- [ ] **SUPA-04**: Database webhook configured for `public.subscriptions DELETE` → `https://<canonical-host>/api/db/webhook` with header `X-Supabase-Event-Signature` set to `SUPABASE_DB_WEBHOOK_SECRET` and 5000ms timeout.
+- [ ] **SUPA-05**: Post-migration Supabase security advisors (`get_advisors type=security`) return 0 lints; any lint is triaged before the milestone closes.
+
+### AUTH — Authentication & Emails
+
+- [ ] **AUTH-01**: Canonical host for `wonow.company` chosen (apex vs `www`) and configured as Supabase Auth Site URL.
+- [ ] **AUTH-02**: Supabase Auth Redirect URLs include `https://<canonical-host>/auth/callback**` and a Vercel preview wildcard pattern (`https://*-<project-slug>.vercel.app/auth/callback**`).
+- [ ] **AUTH-03**: All 6 `token_hash` email templates from `apps/web/supabase/templates/` (`confirm-email.html`, `magic-link.html`, `reset-password.html`, `change-email-address.html`, `invite-user.html`, `otp.html`) installed in the Supabase Dashboard with no residual `{{ .ConfirmationURL }}` PKCE usage.
+- [ ] **AUTH-04**: Email templates' user-facing copy is PT-BR (subject lines and body) and matches Wonow tone.
+- [ ] **AUTH-05**: Supabase Auth custom SMTP enabled with Resend credentials (`smtp.resend.com`, port 465, username `resend`, API key, `EMAIL_SENDER=noreply@wonow.company`).
+- [ ] **AUTH-06**: DNS records for `wonow.company` include SPF, DKIM, and DMARC entries required by Resend domain verification; domain shows "Verified" in Resend.
+- [ ] **AUTH-07**: `NEXT_PUBLIC_AUTH_PASSWORD=true` and `NEXT_PUBLIC_AUTH_MAGIC_LINK=false` set in Vercel; no OAuth provider enabled in Supabase for this milestone.
+
+### ENV — Environment Variables
+
+- [ ] **ENV-01**: `pnpm turbo gen env` executed locally; generated `.env.local` reviewed against `docs/going-to-production/production-environment-variables.mdoc` with all Zod-required variables accounted for.
+- [ ] **ENV-02**: Every Zod-required variable is present in the Vercel Production environment; a production build succeeds with no Zod validation error in the build log.
+- [ ] **ENV-03**: Vercel Preview environment has its own env var set, including a preview-safe `NEXT_PUBLIC_SITE_URL` and the matching Supabase Redirect URL wildcard.
+- [ ] **ENV-04**: All secret variables (`SUPABASE_SECRET_KEY`, `SUPABASE_DB_WEBHOOK_SECRET`, `RESEND_API_KEY`) marked as sensitive in Vercel; none are tracked in Git.
+- [ ] **ENV-05**: No secret variable carries a `NEXT_PUBLIC_` prefix; `NEXT_PUBLIC_SITE_URL` matches the canonical host chosen in AUTH-01 with no trailing slash.
+
+### DEPLOY — Vercel Deploy
+
+- [ ] **DEPLOY-01**: Vercel project created under team `Cube's Projects` (`team_J4TSYrBcNDAVxwarp3E5KgEg`) with framework preset `Next.js` and root directory `apps/web`.
+- [ ] **DEPLOY-02**: Install command `pnpm i` and build command `pnpm run build` confirmed working in the Vercel build log (first successful build on `main`).
+- [ ] **DEPLOY-03**: Deployment region pinned to `gru1` (or nearest available region to `sa-east-1`) via `vercel.json`.
+- [ ] **DEPLOY-04**: Custom domain `wonow.company` connected to the Vercel project with SSL issued and propagated.
+- [ ] **DEPLOY-05**: Canonical host redirect enforced at the edge (apex→www or www→apex — matching AUTH-01).
+- [ ] **DEPLOY-06**: Preview deployments functional: at least one PR produces a preview URL that serves the app, authenticates via Supabase preview Redirect URL, and does not receive DB or billing webhooks.
+
+### LEGAL — Legal & Branding
+
+- [ ] **LEGAL-01**: Privacy Policy published under `apps/web/app/[locale]/(marketing)/(legal)/privacy` reflecting LGPD requirements (controller identification, legal bases, data subject rights, DPO contact, retention periods consistent with PLAT-07 retention).
+- [ ] **LEGAL-02**: Terms of Service published under `apps/web/app/[locale]/(marketing)/(legal)/terms` with Brazilian jurisdiction and PT-BR primary.
+- [ ] **LEGAL-03**: Wonow favicon and logo replace Makerkit defaults in `apps/web/public/`; visual check on both light and dark theme.
+- [ ] **LEGAL-04**: Marketing page FAQ content replaced or removed; no leftover Makerkit placeholder text.
+- [ ] **LEGAL-05**: Makerkit placeholder blog posts and docs in `apps/web/content/` replaced or removed; navigation paths that no longer have content return 404 or are hidden.
+
+### OBS — Observability
+
+- [ ] **OBS-01**: Vercel Observability enabled on the production project; runtime logs and function metrics visible in the dashboard.
+- [ ] **OBS-02**: PostHog wired via `@kit/analytics` with project API key stored in Vercel env vars; one canonical event (e.g., `auth.signed_in`) emits successfully from production.
+- [ ] **OBS-03**: PostHog error tracking captures at least one test error thrown from a production serverless function and displays it in the PostHog dashboard.
+- [ ] **OBS-04**: Alert configured for Vercel build failures on `main` (email or Slack channel).
+- [ ] **OBS-05**: Alert configured for Supabase DB webhook signature failures (Vercel runtime log filter or PostHog error rule on `/api/db/webhook` 401s/500s).
+
+**Coverage:** 33 requirements across 6 categories (SUPA: 5, AUTH: 7, ENV: 5, DEPLOY: 6, LEGAL: 5, OBS: 5).
+
+---
+
 ## MODULE 1: Compliance Intelligence (Layer 1 — current priority) — Bounded Context: `Compliance`
 
 _"Esse fornecedor tem risco regulatorio?"_
@@ -263,22 +324,61 @@ Modules and layers are modular. The current customer scope can adopt the supplie
 
 ## Traceability
 
-Populated during roadmap creation. Each requirement maps to exactly one phase.
+Each Milestone v1.0 requirement maps to exactly one phase in `.planning/ROADMAP.md`. Product module requirements (`MODULE 1-10`, Platform) remain unmapped at this milestone — they will be mapped during their own milestone roadmaps.
 
-| Requirement | Layer / Scope | Status |
-|-------------|---------------|--------|
-| (populated by roadmapper) | | |
+### Milestone v1.0 Go-Live Foundation — Phase Mapping
+
+| Requirement | Layer / Scope | Phase | Status |
+|-------------|---------------|-------|--------|
+| SUPA-01 | Milestone v1.0 / SUPA | Phase 1 | Pending |
+| SUPA-02 | Milestone v1.0 / SUPA | Phase 1 | Pending |
+| SUPA-03 | Milestone v1.0 / SUPA | Phase 4 | Pending |
+| SUPA-04 | Milestone v1.0 / SUPA | Phase 4 | Pending |
+| SUPA-05 | Milestone v1.0 / SUPA | Phase 1 | Pending |
+| AUTH-01 | Milestone v1.0 / AUTH | Phase 3 | Pending |
+| AUTH-02 | Milestone v1.0 / AUTH | Phase 4 | Pending |
+| AUTH-03 | Milestone v1.0 / AUTH | Phase 4 | Pending |
+| AUTH-04 | Milestone v1.0 / AUTH | Phase 4 | Pending |
+| AUTH-05 | Milestone v1.0 / AUTH | Phase 4 | Pending |
+| AUTH-06 | Milestone v1.0 / AUTH | Phase 3 | Pending |
+| AUTH-07 | Milestone v1.0 / AUTH | Phase 4 | Pending |
+| ENV-01 | Milestone v1.0 / ENV | Phase 2 | Pending |
+| ENV-02 | Milestone v1.0 / ENV | Phase 2 | Pending |
+| ENV-03 | Milestone v1.0 / ENV | Phase 2 | Pending |
+| ENV-04 | Milestone v1.0 / ENV | Phase 4 | Pending |
+| ENV-05 | Milestone v1.0 / ENV | Phase 2 | Pending |
+| DEPLOY-01 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
+| DEPLOY-02 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
+| DEPLOY-03 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
+| DEPLOY-04 | Milestone v1.0 / DEPLOY | Phase 3 | Pending |
+| DEPLOY-05 | Milestone v1.0 / DEPLOY | Phase 3 | Pending |
+| DEPLOY-06 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
+| LEGAL-01 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
+| LEGAL-02 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
+| LEGAL-03 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
+| LEGAL-04 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
+| LEGAL-05 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
+| OBS-01 | Milestone v1.0 / OBS | Phase 5 | Pending |
+| OBS-02 | Milestone v1.0 / OBS | Phase 5 | Pending |
+| OBS-03 | Milestone v1.0 / OBS | Phase 5 | Pending |
+| OBS-04 | Milestone v1.0 / OBS | Phase 5 | Pending |
+| OBS-05 | Milestone v1.0 / OBS | Phase 5 | Pending |
+
+### Product Module Requirements (unmapped at this milestone)
+
+Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is deferred. v1.0 Go-Live Foundation is platform readiness, orthogonal to product features.
 
 **Coverage:**
-- Total requirements: 90 (was 80; +1 COMP-DATA-12, +1 COMP-ERR-01, +2 SUPP-07/08, +3 CNTR-SLIM-01/02/03, +3 PLAT-06/07/08)
+- Product requirements total: 90 (was 80; +1 COMP-DATA-12, +1 COMP-ERR-01, +2 SUPP-07/08, +3 CNTR-SLIM-01/02/03, +3 PLAT-06/07/08)
 - Layer 1 current priority: MODULE 1 (30: 28 + COMP-DATA-12 + COMP-ERR-01) + MODULE 2 (8: 6 + SUPP-07 + SUPP-08) + MODULE 3 current scope (4: ONBD-01..04) + MODULE 7 slim (3: CNTR-SLIM-01..03) + Platform (8: 5 + PLAT-06 + PLAT-07 + PLAT-08) = 53
 - Layer 1 later: MODULE 3 later scope (1: ONBD-05) + MODULE 5 (6) = 7
 - Layer 2: MODULE 4 (4) + MODULE 7 full (4) + MODULE 8 (5) + MODULE 9 operational items (4: INTG-02, INTG-03, INTG-05, INTG-07) = 17
 - Layer 3 / cross-layer expansion: MODULE 6 (4) + MODULE 9 strategic items (3: INTG-01, INTG-04, INTG-06) + MODULE 10 (6) = 13
 - Cross-check: 53 + 7 + 17 + 13 = 90
-- Mapped to implementation priority: 0 (pending detailed execution plan)
-- Unmapped: 90
+- Milestone v1.0 Go-Live Foundation (platform readiness, orthogonal to product modules): 33 (SUPA 5 + AUTH 7 + ENV 5 + DEPLOY 6 + LEGAL 5 + OBS 5)
+- Mapped to implementation priority: 33 (all Milestone v1.0 reqs mapped to phases in `.planning/ROADMAP.md`)
+- Unmapped: 90 product (deferred to product milestones)
 
 ---
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-12 — Eng review decisions applied on top of CEO review outcome: Vercel-first background infra (Cron + Queues + Fluid Compute, with Inngest as planned migration target if HITL scale/complexity outgrows Vercel); PostHog + Vercel Observability split; PLAT-08 feature flag hybrid added. Current build: 53 reqs (was 43). Total: 90 (was 80).*
+*Last updated: 2026-04-13 — Milestone v1.0 traceability populated: 33/33 reqs mapped to 5 phases (Phase 1: 3, Phase 2: 8, Phase 3: 4, Phase 4: 8, Phase 5: 10) per `.planning/ROADMAP.md`. Product module requirements remain unmapped — they belong to later product milestones, not v1.0 Go-Live Foundation.*
