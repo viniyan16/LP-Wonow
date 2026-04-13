@@ -17,3 +17,31 @@
 
 - Contact form: `apps/web/app/[locale]/(marketing)/contact/_lib/server/server-actions.ts`
 - Invitation dispatch: `packages/features/team-accounts/src/server/services/account-invitations-dispatcher.service.ts`
+
+---
+
+## Wonow additions
+
+Primary modules: compliance alerts (MOD 1), supplier status changes (MOD 2), onboarding doc expiry (MOD 3), contract expiry alerts (MOD 7-slim).
+
+- **Transport**: Resend. Templates under `@kit/email-templates` (React Email).
+- **Per-tenant rate limit** via Upstash Redis — prevents a misfiring rule from flooding a tenant with alerts.
+- **Queue-triggered**: most mail is dispatched by a Vercel Queue worker, not inline with a mutation. See `docs/engineering/background-jobs-patterns.md`.
+- **MSW** mocks the mail transport in tests — never hit real Resend from test code.
+
+## Anti-patterns
+
+- Inline HTML instead of React Email template
+- Inline `fetch` to mail API bypassing `getMailer()`
+- Mail sent in the same code path as a mutation when a queue would decouple it
+- PII in email body (email preview logs are a PII surface — mask per `docs/engineering/logging-observability.md`)
+
+## Testing
+
+- MSW for mailer wrapper
+- Integration tests assert call shape, not the Resend call itself
+- See `docs/engineering/test-architecture.md`
+
+## Conflict resolution
+
+Root `AGENTS.md` → this file wins for `packages/mailers/`.

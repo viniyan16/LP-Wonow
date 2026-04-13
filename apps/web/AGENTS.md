@@ -77,3 +77,40 @@ import { Trans } from '@kit/ui/trans';
 - Authorization handled by RLS
 - Never pass sensitive data to Client Components
 - Never expose server env vars to client
+
+---
+
+## Wonow additions
+
+Primary modules: all UI-facing — MOD 1, 2, 3, 7-slim + Platform.
+
+- **Route groups per bounded context**: `/compliance`, `/suppliers`, `/onboarding`, `/contracts` under `app/home/[account]/`. Each group owns its `_components/` and `_lib/`.
+- **PT-BR i18n mandatory**: locales live in `apps/web/public/locales/pt-BR/`; EN fallback only for enterprise multi-language path (later).
+- **`Trans` enforcement**: every user-facing string. No hard-coded JSX strings. See `docs/engineering/ui-patterns.md`.
+- **Feature flag hybrid**: runtime reads check `feature_flags_cache` (Supabase) first, PostHog live as fallback. Critical flags have safe code defaults. See ADR 0004 and `docs/engineering/architecture-patterns.md#feature-flag-hybrid`.
+- **6 named patterns apply here first**: Server Component Read, authActionClient Mutation, RLS-first Data Access, DataProvider Interface, HITL State Machine, Feature Flag Hybrid. See `docs/engineering/architecture-patterns.md`.
+
+## Anti-patterns
+
+See `docs/engineering/anti-patterns.md` + `.agents/skills/vercel-react-best-practices/`. Common offenders in this app:
+
+- Hard-coded user-facing string (use `Trans`)
+- Service-role client inside a Server Component (route via `authActionClient` or cron)
+- Async `"use client"` component
+- Barrel import from `@kit/*` in a Client Component that leaks server-only code
+
+## Testing
+
+See `docs/engineering/test-architecture.md`. App-level specifics:
+
+- Prefer Server Component render tests + `authActionClient` integration tests over snapshot tests
+- Query priority: `getByRole` → `getByLabelText` → `getByText` → `getByTestId`
+- E2E lives in `apps/e2e` (Playwright), not in this app
+
+## Conflict resolution
+
+If this file conflicts with the root `AGENTS.md`, this file wins for anything under `apps/web/`. If it conflicts with a nearer subtree file (e.g., `apps/web/app/[locale]/admin/AGENTS.md`), the nearer file wins.
+
+- Root: `AGENTS.md`
+- Planning canon: `.planning/AGENTS.md`
+- Engineering standards: `docs/engineering/`

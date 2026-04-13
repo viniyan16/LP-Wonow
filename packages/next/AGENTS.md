@@ -29,3 +29,30 @@
 - Server action: `packages/features/accounts/src/server/personal-accounts-server-actions.ts`
 - Route handler: `apps/web/app/[locale]/home/[account]/members/policies/route.ts`
 - Client usage: `apps/web/app/[locale]/(marketing)/contact/_components/contact-form.tsx`
+
+---
+
+## Wonow additions
+
+Primary modules: all (every mutation and API route ships here).
+
+- **`authActionClient` is the canonical mutation path** — named pattern in `docs/engineering/architecture-patterns.md#authactionclient-mutation`. Zod validation, auth chain, typed errors.
+- **Route handlers `/api/compliance/batch`** are the entry points for Vercel Queue workers. Follow HITL state machine contract (`docs/engineering/background-jobs-patterns.md`).
+- **Zod validators** live under `packages/next/schemas/<module>/`. Shared across server actions and route handlers.
+- **Provider errors route to `DATA_UNAVAILABLE`** never swallowed. See ADR 0006 and `docs/engineering/data-provider-patterns.md`.
+
+## Anti-patterns
+
+- Mutation via raw Route Handler instead of `authActionClient`
+- `try { ... } catch { /* ignore */ }` around a `DataProvider<>` call
+- Business logic inlined in the action (extract to a service in `packages/features/*` or a module-specific server service)
+- `router.refresh()` after a server action (use `revalidatePath` per Non-Negotiables)
+
+## Testing
+
+- Integration tests exercise the action against MSW-mocked providers and Supabase local
+- See `docs/engineering/test-architecture.md`
+
+## Conflict resolution
+
+Root `AGENTS.md` → this file wins for `packages/next/`.

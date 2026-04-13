@@ -22,3 +22,29 @@ This package owns transactional email templates and renderers using React Email.
 
 `src/registry.ts` is required for dynamic inclusion/discovery. If not added there, dynamic template listing/rendering
 will miss it.
+
+---
+
+## Wonow additions
+
+Primary modules: same as `@kit/mailers` (compliance, supplier, onboarding, contract alerts).
+
+- **TSX templates** under `src/emails/*.email.tsx`.
+- **PT-BR default**; EN fallback only for enterprise multi-language path (later).
+- **Preview** via `pnpm email:dev` (React Email preview app).
+- **i18n keys** align with app locale files at `apps/web/public/locales/pt-BR/emails/`.
+
+## Anti-patterns
+
+- New email not registered in `src/registry.ts`
+- Inline style beyond what React Email components cover (use shared primitives)
+- Subject line in EN-only when PT-BR is the canonical tenant locale
+
+## Testing
+
+- React Email snapshot tests permitted (output is deterministic static HTML)
+- See `docs/engineering/test-architecture.md`
+
+## Conflict resolution
+
+Root `AGENTS.md` → this file wins for `packages/email-templates/`.

@@ -39,3 +39,34 @@ This project uses **Base UI** (not Radix UI). Key differences:
 
 - ALWAYS import Zod as `import * as z from 'zod'`
 - Place schemas in a separate file so they can be reused with server actions
+
+---
+
+## Wonow additions
+
+Primary modules: all UI-facing.
+
+- **`Trans` mandatory** for every user-facing string — PT-BR default. See `docs/engineering/ui-patterns.md`.
+- **Form pattern**: `react-hook-form` + Zod resolver + `FormProvider`. Multi-step forms follow Makerkit `docs/components/multi-step-forms.mdoc`.
+- **Testing Library query priority**: `getByRole({ name })` → `getByLabelText` → `getByText` → `getByTestId`. See `docs/engineering/test-architecture.md`.
+- **vercel-react-best-practices** rules: consult `.agents/skills/vercel-react-best-practices/` for `bundle-barrel-imports`, `rerender-no-inline-components`, `server-serialization`, `image-optimization`.
+
+## Anti-patterns
+
+- Radix UI patterns (`asChild`, `@radix-ui/*` imports) — this project uses Base UI (see Non-Negotiable #10)
+- Hardcoded Tailwind colors (`bg-white`, `text-gray-500`) — use semantic tokens
+- `watch()` in react-hook-form (use `useWatch` per Non-Negotiable #9)
+- Barrel import of icon packs whole
+- Component declared inline inside a render function
+- User-facing string without `Trans`
+
+## Testing
+
+See `docs/engineering/test-architecture.md`. UI-specific:
+
+- Prefer role/text queries over `data-test` when possible; `data-test` is last resort
+- Prefer `userEvent` over `fireEvent`
+
+## Conflict resolution
+
+Root `AGENTS.md` → this file wins for `packages/ui/`. Engineering canon: `docs/engineering/ui-patterns.md`.

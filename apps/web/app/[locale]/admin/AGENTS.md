@@ -54,3 +54,31 @@ logger.info({
   targetId: userId,
 }, 'Admin action performed');
 ```
+
+---
+
+## Wonow additions
+
+Primary module: Platform (super-admin operations support).
+
+- **RBAC role `admin`**: super-admin is a role, not a magic email. See `docs/engineering/rls-security-patterns.md`.
+- **Tenant switcher** for support operations must write an `audit_log` row identifying both the admin and the target tenant. No silent impersonation.
+- **Admin client bypasses RLS**: manual validation is the **only** safety net. Every privileged action checks `isSuperAdmin` before the admin client is instantiated.
+- **LGPD**: super-admin actions on PII (document preview, provider payload replay) must write to `audit_log` with `retention_class='audit'`. Reading raw provider payloads past 30-day retention is forbidden (PLAT-06).
+
+## Anti-patterns
+
+- Admin page without `AdminGuard` wrapper
+- Admin client obtained before `isSuperAdmin` validation
+- Admin action without `audit_log` row
+- Admin reading pessoa física name or full CNPJ in a log statement (use masking — `docs/engineering/logging-observability.md`)
+
+## Testing
+
+- Admin routes need E2E tests covering both denied (non-admin) and allowed (admin) paths
+- pgTap tests for any admin-only RLS policy
+- See `docs/engineering/test-architecture.md`
+
+## Conflict resolution
+
+Root `AGENTS.md` + `apps/web/AGENTS.md` → this file wins for `apps/web/app/[locale]/admin/`.

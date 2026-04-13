@@ -33,3 +33,29 @@
 - Server actions: `packages/features/accounts/src/server/personal-accounts-server-actions.ts`
 - Workspace loading: `apps/web/app/[locale]/home/(user)/_lib/server/load-user-workspace.ts`
 - Team policies: `packages/features/team-accounts/src/server/policies/policies.ts`
+
+---
+
+## Wonow additions
+
+Primary module: Platform (auth, onboarding, billing, teams).
+
+- **Teams-only product posture** mandatory in current build: `NEXT_PUBLIC_ENABLE_TEAM_ACCOUNTS_ONLY=true`. Personal accounts exist as the Makerkit primitive but are not an exposed surface.
+- **Billing** via Stripe deferred to V1.5 per `.planning/PROJECT.md > Key Decisions`. PLAT-05 remains planned but unimplemented in current build.
+- **Admin** features use the allowlist from `apps/web/app/[locale]/admin/AGENTS.md`.
+
+## Anti-patterns
+
+- Using `useUserWorkspace` outside `app/home/(user)` routes (Non-Negotiable #2)
+- Using `useTeamAccountWorkspace` outside `app/home/[account]` routes (Non-Negotiable #3)
+- Direct table queries when the factory API exists (Non-Negotiable #1)
+- `console.log` in production code (Non-Negotiable #6 — use `getLogger()`; PII masking per `docs/engineering/logging-observability.md`)
+
+## Testing
+
+- Factory-level integration tests against Supabase local
+- See `docs/engineering/test-architecture.md`
+
+## Conflict resolution
+
+Root `AGENTS.md` → this file wins for `packages/features/`.

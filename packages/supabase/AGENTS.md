@@ -38,3 +38,31 @@ public.is_super_admin()
 ## Exemplar
 
 - `apps/web/app/[locale]/home/(user)/_lib/server/load-user-workspace.ts` — server client with RLS
+
+---
+
+## Wonow additions
+
+Primary modules: all (every module crosses Supabase).
+
+- **Service-role allowlist** is enforced by the canon. Allowed call sites: `apps/web/app/api/cron/*`, `apps/web/supabase/migrations/*`, and scripts registered in `packages/supabase/service-role-usage.md`. Elsewhere is a security bug. See `docs/engineering/rls-security-patterns.md`.
+- **Drizzle** is permitted only where its query ergonomics add value and the RLS model remains explicit. Never use Drizzle with the service-role client to bypass RLS.
+- **Types** regenerated via `pnpm supabase:web:typegen`. Do not hand-edit `database.types.ts`.
+- **Audit log helpers** — mutations that must land in `public.audit_log` go through a thin wrapper that enforces INSERT-only + `retention_class='audit'`. No direct client INSERTs to `audit_log`.
+
+## Anti-patterns
+
+- Service-role client in a Server Component / Server Action (allowlist only)
+- Manual auth check on a standard client (trust RLS)
+- Storage path without `account_id` prefix (Non-Negotiable #6)
+- Raw SQL in a Server Component
+- Planning term `organization_id` used as a column or API param name
+
+## Testing
+
+- pgTap for RLS (every new policy; see `apps/web/supabase/AGENTS.md`)
+- Integration tests against Supabase local — deterministic seed in `apps/web/supabase/seed/test-fixtures.sql`
+
+## Conflict resolution
+
+Root `AGENTS.md` → this file wins for `packages/supabase/`. Engineering canon: `docs/engineering/rls-security-patterns.md`.
