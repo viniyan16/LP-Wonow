@@ -1,13 +1,14 @@
 # Wonow — Planning State
 
-**Last activity:** 2026-04-13 — Milestone v1.0 Go-Live Foundation roadmap created (5 phases, 33/33 requirements mapped).
+**Last activity:** 2026-04-13 — Phase 1 (Supabase Production Schema) context gathered via `/gsd-discuss-phase 1`. 4 gray areas resolved (caminho de aplicação, pré-push safety, triagem de advisors, profundidade de verificação).
 
 ## Current Position
 
 - **Milestone:** v1.0 Go-Live Foundation
-- **Phase:** Not started (roadmap defined, awaiting `/gsd-discuss-phase 1`)
+- **Phase:** 1 — Supabase Production Schema (context gathered, awaiting `/gsd-plan-phase 1`)
 - **Plan:** —
-- **Status:** Roadmap approved, ready to discuss Phase 1
+- **Status:** `01-CONTEXT.md` committed; ready for research + planning.
+- **Resume file:** `.planning/phases/01-supabase-production-schema/01-CONTEXT.md`
 - **Discuss mode:** `discuss` (per `.planning/config.json`) — each phase must start with `/gsd-discuss-phase` before planning.
 - **Research mode:** this milestone skipped upfront research because `docs/going-to-production/` is treated as the canonical source.
 - **Model profile:** `quality`.
@@ -72,4 +73,4 @@ Coverage: 33/33.
 
 ## Next Step
 
-Run `/gsd-discuss-phase 1` to start Phase 1 (Supabase Production Schema). Phase 3 cannot start until the apex-vs-`www` decision is recorded — surface that question during Phase 1 or Phase 2 discussion so it lands before Phase 3 planning.
+Run `/gsd-plan-phase 1` to produce `01-PLAN.md` for Phase 1 (Supabase Production Schema) based on `01-CONTEXT.md`. Key locked decisions to feed the planner: verify GitHub branch-based integration first (fallback to CLI `supabase link` + `db push` if inactive); push direto no main DB (sem Supabase Branch); política "documentar e aceitar advisors Makerkit upstream" em bloco `## Advisor Triage` no phase log; verificação além de MCP inclui `pg_policies`, seed `kit.roles`, `information_schema.triggers`.
