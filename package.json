@@ -56,7 +56,7 @@
       "oxlint --fix",
       "oxfmt"
     ],
-    "*.{md,mdx,mdoc,json,yml,yaml}": [
+    "*.{md,mdx,json,yml,yaml}": [
       "oxfmt"
     ]
   },

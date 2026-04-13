@@ -43,13 +43,14 @@ Read the nearest relevant instruction layer before working:
 
 | Path / Doc | Purpose |
 |------------|---------|
-| `wonow/AGENTS.md` | Global Makerkit/Next.js/Supabase implementation rules |
-| `wonow/apps/web/AGENTS.md` | Route organization, app-level patterns, config touchpoints |
-| `wonow/packages/supabase/AGENTS.md` | Supabase clients, auth, RLS, type usage |
-| `wonow/packages/next/AGENTS.md` | Server Actions, route handlers, Next.js utilities |
-| `wonow/packages/ui/AGENTS.md` | UI conventions, Base UI patterns, form rules |
-| `wonow/docs/installation/common-commands.mdoc` | Daily commands and verification flow |
-| `wonow/docs/installation/ai-agents.mdoc` | Makerkit guidance for AGENTS/CLAUDE hierarchy |
+| `apps/web/AGENTS.md` | Route organization, app-level patterns, config touchpoints |
+| `apps/web/supabase/AGENTS.md` | DB migrations + RLS policies + seeds |
+| `apps/e2e/AGENTS.md` | Playwright E2E setup |
+| `packages/supabase/AGENTS.md` | Supabase clients, auth, RLS, type usage |
+| `packages/next/AGENTS.md` | Server Actions, route handlers, Next.js utilities |
+| `packages/ui/AGENTS.md` | UI conventions, Base UI patterns, form rules |
+| `docs/installation/common-commands.mdoc` | Daily commands and verification flow |
+| `docs/installation/ai-agents.mdoc` | Makerkit guidance for AGENTS/CLAUDE hierarchy |
 
 ---
 
@@ -76,22 +77,20 @@ Out of current priority:
 
 ---
 
-## Engineering Foundation
-
-### Stack Baseline
+## Stack Baseline
 
 | Concern | Current foundation |
 |---------|--------------------|
-| Frontend + deploy | Makerkit + Next.js App Router + shadcn/ui + Tailwind + Vercel Pro |
+| Frontend + deploy | Makerkit + Next.js 16 App Router + React 19 + shadcn/ui + Tailwind v4 + Vercel Pro |
 | DB + auth + storage | Supabase (Postgres + RLS + Storage + Vault + pgvector), region `sa-east-1` |
-| ORM | Drizzle |
-| Background execution | Vercel Cron + Queues + Fluid Compute, with migration triggers documented in `.planning/research/ARCHITECTURE.md` |
+| ORM | Drizzle (selective) |
+| Background execution | Vercel Cron + Queues + Fluid Compute (Inngest as migration target; see `docs/adr/0001-vercel-native-background-infra.md`) |
 | Cache + rate limit | Upstash Redis |
 | Email | Resend + React Email |
 | Observability | PostHog (product) + Vercel Observability (infra) |
 | Testing baseline | Vitest + Playwright + MSW + local Supabase stack |
 
-### Tenant Mapping
+## Tenant Mapping
 
 Wonow planning often speaks in business terms such as **organization** and **workspace**. The current implementation foundation in Makerkit models shared B2B tenancy as a **team account**.
 
@@ -100,47 +99,93 @@ Wonow planning often speaks in business terms such as **organization** and **wor
 - If a planning artifact uses `organization_id` or `workspace`, map it explicitly instead of silently renaming framework primitives.
 - If that mapping becomes a canonical product decision, record it in `.planning/PROJECT.md` rather than normalizing it ad hoc in code.
 
-### Default Implementation Conventions
-
-When working in `wonow/`, assume these defaults unless a nearer scoped file says otherwise:
-
-- Teams-only product posture via `NEXT_PUBLIC_ENABLE_TEAM_ACCOUNTS_ONLY=true`
-- Mutations via `authActionClient`
-- Reads via Server Components + Supabase client
-- Drizzle only when its query ergonomics add value and the RLS model remains explicit
-- User-facing text via `Trans`
-- Verification baseline:
-  - `pnpm typecheck`
-  - `pnpm lint:fix`
-  - `pnpm format:fix`
-
-### Agent Workflow Enforcement
-
-For multi-step implementation work in this repository:
-
-- Lock scope before editing. If the task grows materially, return to planning/review instead of expanding silently.
-- Treat failing tests as signals. Do not rewrite assertions, fixtures, or snapshots just to fit the implementation before classifying why they failed.
-- For migrations and refactors, run residual searches with `rg` for the old pattern. Unexpected coexistence of old and new patterns means the task is not complete.
-- Prefer new focused files when adding a new responsibility. Extending a large file or adding helper sprawl requires explicit justification grounded in local structure.
-- Close each meaningful phase with `Done`, `Not done`, `Blocked`, and `Evidence`.
+Full delta: `docs/engineering/rls-security-patterns.md`.
 
 ---
 
-## Developer Router
+## Engineering Standards Catalog
 
-Use these routes instead of bloating the root file with framework detail:
+| Doc | Owner | Purpose | When to read |
+|-----|-------|---------|--------------|
+| `docs/engineering/commit-conventions.md` | cpto | Linear-prefixed Conventional Commits format | Before every commit |
+| `docs/engineering/branch-strategy.md` | cpto | Trunk-based branch naming | Before branching |
+| `docs/engineering/logging-observability.md` | head-eng | Log schema, LGPD PII rules, PostHog/Vercel split | Before adding a log, creating a metric, or routing an alert |
+| `docs/engineering/test-architecture.md` | head-eng | Vitest + Playwright + MSW + Supabase local; query priority | Before writing tests |
+| `docs/engineering/data-provider-patterns.md` | head-eng | DataProvider interface, error registry, cache-aside | Before adding or modifying an external data integration |
+| `docs/engineering/rls-security-patterns.md` | head-eng | RLS baseline + Wonow additions (audit_log, LGPD retention) | Before writing a migration or RLS policy |
+| `docs/engineering/background-jobs-patterns.md` | head-eng | Vercel Cron + Queues + Fluid Compute + HITL state machine | Before adding a job, cron, or HITL workflow |
+| `docs/engineering/ui-patterns.md` | cpto | shadcn + Base UI + Makerkit Trans + vercel-react-best-practices | Before adding UI |
+| `docs/engineering/architecture-patterns.md` | cpto | 6 canonical patterns (Server Component Read, authActionClient Mutation, RLS-first, DataProvider, HITL, Feature Flag Hybrid) | Before implementing any non-trivial module |
+| `docs/engineering/anti-patterns.md` | shared | Wonow-specific + vercel-react-best-practices cross-reference | During code review |
+| `docs/engineering/agent-workflow.md` | cpto | Agent workflow enforcement (scope lock, test classification, residual search, phase closure) | When executing multi-step work |
 
-| Need | Primary reference |
-|------|-------------------|
-| Route and page structure | `wonow/apps/web/AGENTS.md` |
-| RLS, Supabase clients, database types | `wonow/packages/supabase/AGENTS.md` |
-| Server Actions and route handlers | `wonow/packages/next/AGENTS.md` |
-| UI components and form rules | `wonow/packages/ui/AGENTS.md` |
-| Makerkit command reference | `wonow/docs/installation/common-commands.mdoc` |
-| Agent file hierarchy and Makerkit customization guidance | `wonow/docs/installation/ai-agents.mdoc` |
-| Agent workflow enforcement | `docs/engineering/agent-workflow.md` |
+System design template: `docs/standards/system-design-template.md`.
+Browser tooling reference: `docs/reference/browser-tooling.md`.
 
-**Next.js rule:** if a task is truly Next.js-specific, defer to the `wonow` instruction chain and docs before coding.
+---
+
+## Package Catalog
+
+| Package | Path | Responsibility | Primary Wonow module(s) | Infra deps |
+|---------|------|----------------|-------------------------|------------|
+| (web) | `apps/web` | Main Next.js app | All UI-facing (MOD 1,2,3,7-slim, Platform) | Vercel, Supabase, Upstash |
+| (web-supabase) | `apps/web/supabase` | DB migrations + RLS policies + seeds | Platform (PLAT-01) + module schemas | Supabase local CLI |
+| (e2e) | `apps/e2e` | Playwright E2E | All | Supabase local, Vercel preview |
+| `@kit/next` | `packages/next` | Server Actions (authActionClient) + route handlers (enhanceRouteHandler) + Zod schemas | All | — |
+| `@kit/supabase` | `packages/supabase` | Supabase clients (server/client/admin/service-role) | Platform, all modules | Supabase |
+| `@kit/ui` | `packages/ui` | shadcn + Base UI components + form helpers + Trans | All UI-facing | — |
+| `@kit/mailers` | `packages/mailers` | Email transport wrappers (Resend) | Alerts (COMP, SUPP, ONBD, CNTR-SLIM) | Resend |
+| `@kit/email-templates` | `packages/email-templates` | React Email templates, PT-BR default | Same as mailers | Resend preview |
+| `@kit/features` | `packages/features` | Makerkit features (auth, teams, billing) | Platform | Supabase, Stripe (deferred) |
+| `@kit/mcp-server` | `packages/mcp-server` | Wonow MCP exposure (later) | MOD 10 (later) | — |
+| `@kit/policies` | `packages/policies` | Role/permission policies | Platform (PLAT-02) | — |
+| `@kit/analytics` | `packages/analytics` | PostHog wrapper + canonical event schema | Platform (PLAT-07) | PostHog |
+
+---
+
+## Named Architectural Patterns
+
+| Pattern | One-line summary | Detail |
+|---------|------------------|--------|
+| Server Component Read | All reads happen in Server Components via `getSupabaseServerClient`; RLS enforced by session | `docs/engineering/architecture-patterns.md#server-component-read` |
+| authActionClient Mutation | All mutations via `authActionClient` from `@kit/next/safe-action` with Zod validation | `docs/engineering/architecture-patterns.md#authactionclient-mutation` |
+| RLS-first Data Access | Query with tenant context; app-layer `organization_id` check is defense-in-depth, not primary enforcement | `docs/engineering/architecture-patterns.md#rls-first-data-access` |
+| DataProvider Interface | External data sources implement `DataProvider<TRequest, TResponse>` with fetch/healthCheck/errorMap | `docs/engineering/architecture-patterns.md#dataprovider-interface` |
+| HITL State Machine | Human review queue persisted in Supabase with durable resumption + 48h auto-escalation | `docs/engineering/architecture-patterns.md#hitl-state-machine` |
+| Feature Flag Hybrid | PostHog is source of truth; `feature_flags_cache` in Supabase with 10-min sync as fallback | `docs/engineering/architecture-patterns.md#feature-flag-hybrid` |
+
+---
+
+## Commit & Branch Standards (summary)
+
+- Commits: `[WON-XYZ] - type(scope): description` — enforced by commitlint. Full spec: `docs/engineering/commit-conventions.md`
+- Branches: `<type>/won-<number>-<kebab>` — enforced by `.husky/pre-push`. Full spec: `docs/engineering/branch-strategy.md`
+
+---
+
+## Anti-patterns Discovery Protocol
+
+When uncertain whether an approach is a known anti-pattern, consult in this order:
+
+1. `.agents/skills/vercel-react-best-practices/` — 69 rules for React/Next.js
+2. `web-design-guidelines` skill (Vercel Web Interface Guidelines) — UI heuristics
+3. Context7 MCP — up-to-date library docs for the specific lib (Makerkit, Supabase, Drizzle, Next.js, React, Resend)
+4. `docs/engineering/anti-patterns.md` — Wonow-specific anti-patterns + hypotheses
+
+---
+
+## Default Implementation Conventions
+
+See `docs/engineering/architecture-patterns.md` for the canonical set. Summary:
+
+- Teams-only product posture via `NEXT_PUBLIC_ENABLE_TEAM_ACCOUNTS_ONLY=true`
+- Mutations via `authActionClient` (Makerkit `docs/data-fetching/server-actions.mdoc`)
+- Reads via Server Components + Supabase client (Makerkit `docs/data-fetching/server-components.mdoc`)
+- Drizzle only when its query ergonomics add value and the RLS model remains explicit
+- User-facing text via `Trans` (Makerkit `docs/translations/using-translations.mdoc`)
+- Verification baseline: `pnpm typecheck`, `pnpm lint:fix`, `pnpm format:fix`
+
+Agent workflow enforcement: `docs/engineering/agent-workflow.md`.
 
 ---
 
@@ -154,30 +199,6 @@ Use these routes instead of bloating the root file with framework detail:
 | Milestone close | `/gsd-complete-milestone` | Full review, Out of Scope audit, context refresh |
 
 Other `/gsd-*` commands are operational helpers. They do not change governance by themselves.
-
----
-
-## System Design Reference
-
-When writing or reviewing ADRs, RFCs, or architecture addenda, use this structure:
-
-| Step | Section | Include |
-|------|---------|---------|
-| 1 | Requirements & Constraints | FRs, NFRs, scale assumptions, out of scope |
-| 2 | High-Level Design | ASCII diagram, boundaries, feature boundaries |
-| 3 | API Design | Endpoints, schemas, error model, auth model |
-| 4 | Data Model & Schema | Tables, indexes, relations, lifecycle |
-| 5 | Detailed Design | Algorithms, state machines, data flow, failure modes |
-| 6 | Back-of-Envelope | QPS, storage, latency estimates |
-| 7 | Observability | Metrics, structured logs, alerts, dashboards |
-| 8 | Trade-offs & Alternatives | Decision matrix, pros/cons, recommendation |
-| 9 | Scaling & Bottlenecks | Hotspots, degradation strategy, caching points |
-
-Mandatory diagrams for substantial design work:
-
-- High-level architecture
-- State machine for new entities or workflows
-- Data flow for key operations
 
 ---
 
@@ -215,21 +236,6 @@ Keep technical literals exactly as they appear in the source material:
 
 ---
 
-## Before You Start
-
-1. Read this file and `CLAUDE.md`.
-2. If the task touches canonical planning, read `.planning/AGENTS.md` plus the specific canonical files involved.
-3. If the task touches application code, read `wonow/AGENTS.md` and the nearest subtree instruction file first.
-4. Confirm the current build remains supplier-first Layer 1 work unless the user explicitly changes scope.
-5. Check `.planning/research/PITFALLS.md` before making product or architecture decisions.
-
-## Tech Stack
-
-- **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Supabase** (Postgres, Auth, Storage)
-- **Tailwind CSS 4** + Shadcn UI
-- **Turborepo** monorepo
-
 ## Monorepo Structure
 
 | Directory           | Purpose                       | Details                           |
@@ -244,7 +250,7 @@ Keep technical literals exactly as they appear in the source material:
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# Next.js: ALWAYS read docs before coding
+## Next.js: ALWAYS read docs before coding
 
 Before any Next.js work, find and read the relevant doc in `apps/web/node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
 
@@ -268,27 +274,10 @@ pnpm lint:fix                     # Fix linting
 pnpm format:fix                   # Format code
 ```
 
-## Key Patterns (Quick Reference)
+## Before You Start
 
-| Pattern        | Import                                                       | Details                       |
-| -------------- | ------------------------------------------------------------ | ----------------------------- |
-| Server Actions | `authActionClient` from `@kit/next/safe-action`              | `packages/next/AGENTS.md`     |
-| Route Handlers | `enhanceRouteHandler` from `@kit/next/routes`                | `packages/next/AGENTS.md`     |
-| Server Client  | `getSupabaseServerClient` from `@kit/supabase/server-client` | `packages/supabase/AGENTS.md` |
-| UI Components  | `@kit/ui/{component}`                                        | `packages/ui/AGENTS.md`       |
-| Translations   | `Trans` from `@kit/ui/trans`                                 | `packages/ui/AGENTS.md`       |
-
-## Authorization
-
-- **RLS enforces access control** - no manual auth checks needed with standard client
-- **Admin client** (`getSupabaseServerAdminClient`) bypasses RLS - use sparingly with manual validation
-
-## Verification
-
-After implementation, always run:
-
-1. `pnpm typecheck`
-2. `pnpm lint:fix`
-3. `pnpm format:fix`
-4. Run code quality reviewer agent
-
+1. Read this file and `CLAUDE.md`.
+2. If the task touches canonical planning, read `.planning/AGENTS.md` plus the specific canonical files involved.
+3. If the task touches application code, read `apps/web/AGENTS.md` or the nearest subtree instruction file first.
+4. Confirm the current build remains supplier-first Layer 1 work unless the user explicitly changes scope.
+5. Check `.planning/research/PITFALLS.md` before making product or architecture decisions.
