@@ -162,8 +162,8 @@ Other:
 
     2. Replace the Makerkit `NEXT_PUBLIC_SITE_TITLE` and `NEXT_PUBLIC_SITE_DESCRIPTION` lines with:
        ```
-       NEXT_PUBLIC_SITE_TITLE="Wonow — Inteligência, homologação e compliance de fornecedores"
-       NEXT_PUBLIC_SITE_DESCRIPTION="Wonow centraliza inteligência, homologação e controle de compliance dos seus fornecedores brasileiros em uma única plataforma."
+       NEXT_PUBLIC_SITE_TITLE="Wonow — Plataforma de inteligência e gestão de fornecedores"
+       NEXT_PUBLIC_SITE_DESCRIPTION="Wonow é a plataforma modular de inteligência, gestão e compliance de fornecedores para empresas mid-market e corporativas no Brasil — da homologação e análise de riscos ao ciclo completo de procurement."
        ```
 
     3. Replace the legacy plural line:
