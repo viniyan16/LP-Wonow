@@ -3,29 +3,29 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-04-14T12:44:47.749Z"
+last_updated: "2026-04-14T16:20:00.000Z"
 last_activity: 2026-04-14
 progress:
   total_phases: 5
-  completed_phases: 1
-  total_plans: 5
-  completed_plans: 5
-  percent: 20
+  completed_phases: 2
+  total_plans: 6
+  completed_plans: 6
+  percent: 40
 ---
 
 # Wonow — Planning State
 
-**Last activity:** 2026-04-14 — Phase 2 (Local Env Baseline + Vercel Project + Preview Pipeline) context gathered via interactive `/gsd-discuss-phase 2`. D-01..D-15 captured in `02-CONTEXT.md`. Ready for `/gsd-plan-phase 2`.
+**Last activity:** 2026-04-14 — Phase 2 (Local Env Baseline + Vercel Project + Preview Pipeline) closed retroactively (decision C1). Artifacts: `02-PLAN.md`, `02-PHASE_LOG.md`, `02-VERIFICATION.md`, `02-SECURITY-BASELINE.md`. Ready for `/gsd-discuss-phase 3`.
 
 ## Current Position
 
-Phase: 02 (local-env-baseline-vercel-project-preview-pipeline) — DISCUSS COMPLETE
+Phase: 03 (custom-domain-canonical-host-resend-dns) — NOT STARTED
 
 - **Milestone:** v1.0 Go-Live Foundation
-- **Phase:** 2 — Local Env Baseline + Vercel Project + Preview Pipeline (context gathered)
+- **Phase:** 3 — Custom Domain + Canonical Host + Resend DNS
 - **Plan:** —
-- **Status:** Phase 2 CONTEXT.md written; ready for `/gsd-plan-phase 2`.
-- **Resume file:** .planning/phases/02-local-env-baseline-vercel-project-preview-pipeline/02-CONTEXT.md
+- **Status:** Phase 2 CLOSED. Run `/gsd-discuss-phase 3` to begin.
+- **Resume file:** .planning/ROADMAP.md § Phase 3
 - **Discuss mode:** `discuss` (per `.planning/config.json`) — each phase must start with `/gsd-discuss-phase` before planning.
 - **Research mode:** this milestone skipped upfront research because `docs/going-to-production/` is treated as the canonical source.
 - **Model profile:** `quality`.
@@ -88,12 +88,12 @@ Phase: 02 (local-env-baseline-vercel-project-preview-pipeline) — DISCUSS COMPL
 
 ## Milestone Progress
 
-**v1.0 Go-Live Foundation — 1/5 phases complete.**
+**v1.0 Go-Live Foundation — 2/5 phases complete.**
 
 | Phase | Requirements | Status |
 |-------|--------------|--------|
 | 1. Supabase Production Schema | SUPA-01, SUPA-02, SUPA-05 (3) | Complete |
-| 2. Local Env Baseline + Vercel Project + Preview Pipeline | ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06 (8) | Not started |
+| 2. Local Env Baseline + Vercel Project + Preview Pipeline | ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06 (8) | Complete |
 | 3. Custom Domain + Canonical Host + Resend DNS | AUTH-01, AUTH-06, DEPLOY-04, DEPLOY-05 (4) | Not started |
 | 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, ENV-04, SUPA-03, SUPA-04 (8) | Not started |
 | 5. Legal, Branding, Observability, Alerts | LEGAL-01..05, OBS-01..05 (10) | Not started |
@@ -102,4 +102,4 @@ Coverage: 33/33.
 
 ## Next Step
 
-Run `/gsd-plan-phase 2` to produce the executable plan for Phase 2 based on `02-CONTEXT.md`. Phase 2 requirements: ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06. Context captures 15 locked decisions (D-01..D-15) covering env generation path (hand-craft against Makerkit docs — `pnpm turbo gen env` generator is missing, DIVERGENCIA-REFERENCIA logged), billing skip with Stripe test-mode placeholders, Preview = same production Supabase project, Phase-2 branding fill using `apps/web/public/images/wonow-logo.jpg`, `vercel.json` regions `gru1`, and first deploy on Vercel auto-generated host.
+Run `/gsd-discuss-phase 3` to gather context for **Phase 3: Custom Domain + Canonical Host + Resend DNS**. Phase 3 requirements: AUTH-01, AUTH-06, DEPLOY-04, DEPLOY-05. Canonical host already decided (**apex `wonow.company`**, see § Resolved user inputs). Pending prerequisite: user adds `wonow.company` to Resend Dashboard so DKIM records can be read and written via `vercel dns add`. Note: `wonow.company` was aliased to the latest production deploy (`dpl_9S7uoYUr21rgyukh54VY6dqRbzaU`) out-of-band on 2026-04-14 — formal SSL/canonical-redirect/Resend-verification evidence remains Phase 3 work.

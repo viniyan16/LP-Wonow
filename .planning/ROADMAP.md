@@ -14,7 +14,7 @@
 ## Phases
 
 - [x] **Phase 1: Supabase Production Schema** — Push the 10 local migrations to project `oohqeuvglzsslflzkchr`, verify tables + RLS, clear security advisors.
-- [ ] **Phase 2: Local Env Baseline + Vercel Project + Preview Pipeline** — Generate Zod-validated env vars locally, create the Vercel project under `Cube's Projects`, ship the first successful Production + Preview build on the auto-generated Vercel host.
+- [x] **Phase 2: Local Env Baseline + Vercel Project + Preview Pipeline** — Generate Zod-validated env vars locally, create the Vercel project under `Cube's Projects`, ship the first successful Production + Preview build on the auto-generated Vercel host.
 - [ ] **Phase 3: Custom Domain + Canonical Host + Resend DNS** — Decide apex vs `www`, point `wonow.company` DNS at Vercel, issue SSL, enforce canonical redirect, verify Resend domain.
 - [ ] **Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook** — Wire Supabase Site URL + Redirect URLs to the live domain, install the 6 `token_hash` templates, enable Resend SMTP, lock auth to email+password, configure the `subscriptions DELETE` DB webhook against the canonical URL.
 - [ ] **Phase 5: Legal, Branding, Observability, Alerts** — Publish LGPD-flavored Privacy Policy + ToS, replace Makerkit branding/placeholder content, enable Vercel Observability + PostHog, configure build-failure and webhook-failure alerts.
@@ -93,7 +93,7 @@
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Supabase Production Schema | 5/5 | Complete | 2026-04-14 |
-| 2. Local Env Baseline + Vercel Project + Preview Pipeline | 0/0 | Not started | - |
+| 2. Local Env Baseline + Vercel Project + Preview Pipeline | 6/6 | Complete | 2026-04-14 |
 | 3. Custom Domain + Canonical Host + Resend DNS | 0/0 | Not started | - |
 | 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | 0/0 | Not started | - |
 | 5. Legal, Branding, Observability, Alerts | 0/0 | Not started | - |
