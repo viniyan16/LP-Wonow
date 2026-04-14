@@ -71,8 +71,8 @@ Operates on the Vercel project created in Plan 02 (`wonow-web` under `Cube's Pro
     ```bash
     # PUBLIC (NOT sensitive)
     printf '%s' 'Wonow' | vercel env add NEXT_PUBLIC_PRODUCT_NAME preview
-    printf '%s' 'Wonow — Plataforma de inteligência e gestão de fornecedores' | vercel env add NEXT_PUBLIC_SITE_TITLE preview
-    printf '%s' 'Wonow é a plataforma modular de inteligência, gestão e compliance de fornecedores para empresas mid-market e corporativas no Brasil — da homologação e análise de riscos ao ciclo completo de procurement.' | vercel env add NEXT_PUBLIC_SITE_DESCRIPTION preview
+    printf '%s' 'Wonow — Orquestração de compras e gestão de fornecedores' | vercel env add NEXT_PUBLIC_SITE_TITLE preview
+    printf '%s' 'Wonow orquestra o fluxo de compras brasileiro: intake, homologação de fornecedores, compliance fiscal (NF-e, CEIS/CNEP, Receita) e gestão de procurement — para empresas mid-market e corporativas.' | vercel env add NEXT_PUBLIC_SITE_DESCRIPTION preview
     printf '%s' 'light' | vercel env add NEXT_PUBLIC_DEFAULT_THEME_MODE preview
     printf '%s' 'pt-BR' | vercel env add NEXT_PUBLIC_DEFAULT_LOCALE preview
     printf '%s' 'https://oohqeuvglzsslflzkchr.supabase.co' | vercel env add NEXT_PUBLIC_SUPABASE_URL preview

@@ -78,16 +78,17 @@ swap + observability + alerts (Phase 5), all product modules (`MODULE 1-10`).
 - **D-10:** Populate `NEXT_PUBLIC_PRODUCT_NAME`, `NEXT_PUBLIC_SITE_TITLE`,
   `NEXT_PUBLIC_SITE_DESCRIPTION` with Wonow values **in Phase 2**, in PT-BR, because Zod
   requires them non-empty to build. Copy aligns with `.planning/PROJECT.md §
-  "What This Is" / "Core Value"` — modular 3-layer platform (I2P+Compliance → P2P → S2P),
-  not a compliance-only tool. First draft of this CONTEXT.md used a compliance-narrow
-  framing; revised on 2026-04-14 after user review confirmed no canonical marketing copy
-  existed elsewhere and the positioning should reflect the full platform thesis.
-  Current current-build slice (supplier-first Layer 1) is surfaced via "homologação e
-  análise de riscos"; P2P/S2P future is hinted via "ciclo completo de procurement"
-  without claiming delivery.
+  "What This Is" / "Core Value"` + `.planning/research/BENCHMARK_PARITY.md` positioning
+  notes (Linkana = supplier/homologação, Zip = intake/procurement orchestration, Pivot =
+  full S2P) + `docs/benchmarks/Zip/zip-hq-deep-research.md` (Zip's own "procurement
+  orchestration" framing). Wonow's wedge is **P2P-centric procurement orchestration
+  localized for Brazil** — closer to Zip than to pure-Linkana SRM or pure-Kronoos
+  compliance. Copy revised twice on 2026-04-14: first from compliance-narrow to
+  supplier-broad, then from supplier-broad to procurement-orchestration-Brazil
+  after user review pointed at benchmark evidence.
   - `NEXT_PUBLIC_PRODUCT_NAME=Wonow`
-  - `NEXT_PUBLIC_SITE_TITLE="Wonow — Plataforma de inteligência e gestão de fornecedores"`
-  - `NEXT_PUBLIC_SITE_DESCRIPTION="Wonow é a plataforma modular de inteligência, gestão e compliance de fornecedores para empresas mid-market e corporativas no Brasil — da homologação e análise de riscos ao ciclo completo de procurement."`
+  - `NEXT_PUBLIC_SITE_TITLE="Wonow — Orquestração de compras e gestão de fornecedores"`
+  - `NEXT_PUBLIC_SITE_DESCRIPTION="Wonow orquestra o fluxo de compras brasileiro: intake, homologação de fornecedores, compliance fiscal (NF-e, CEIS/CNEP, Receita) e gestão de procurement — para empresas mid-market e corporativas."`
 - **D-11:** Swap the Makerkit logo for `apps/web/public/images/wonow-logo.jpg` in Phase 2
   **only** where it would otherwise ship as Makerkit branding on the first deploy (header
   logo component). Favicon set + marketing content + legal pages + dark/light polish remain
