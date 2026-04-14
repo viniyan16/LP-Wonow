@@ -11,6 +11,7 @@ const whitelist = {
 
 // List of sensitive environment variables that should not be in .env files
 const sensitiveEnvVars = [
+  'SUPABASE_SECRET_KEY',
   'STRIPE_SECRET_KEY',
   'STRIPE_WEBHOOK_SECRET',
   'LEMON_SQUEEZY_SECRET_KEY',
@@ -18,12 +19,13 @@ const sensitiveEnvVars = [
   'KEYSTATIC_GITHUB_TOKEN',
   'SUPABASE_DB_WEBHOOK_SECRET',
   'SUPABASE_SERVICE_ROLE_KEY',
+  'RESEND_API_KEY',
   'EMAIL_PASSWORD',
   'CAPTCHA_SECRET_TOKEN',
 ];
 
 // Files to check
-const envFiles = ['.env', '.env.development', '.env.production'];
+const envFiles = ['.env', '.env.development', '.env.test', '.env.production'];
 
 function checkEnvFiles(rootPath) {
   let hasSecrets = false;

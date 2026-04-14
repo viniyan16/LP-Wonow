@@ -52,7 +52,7 @@
 
 ## Checklist
 
-- [ ] Marcar reuniao no Google Workspace com Schulz
+- [X] Marcar reuniao no Google Workspace com Schulz
   Layer: fora de layer de produto
   GSD: nao abrir fase formal so para task isolada; se isso virar um bloco de discovery/commercial validation, usar o fluxo de fase do GSD
   Referencias principais:
@@ -61,7 +61,7 @@
   Referencias de apoio:
   `.planning/research/SUMMARY.md` -> `Executive Summary`
 
-- [ ] Finalizar contrato preliminar do time
+- [X] Finalizar contrato preliminar do time
   Layer: fora de layer de produto
   GSD: nao abrir fase formal so para task isolada; se isso destravar governance/funding, usar o fluxo de fase do GSD
   Referencias principais:
