@@ -13,7 +13,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Supabase Production Schema** — Push the 10 local migrations to project `oohqeuvglzsslflzkchr`, verify tables + RLS, clear security advisors.
+- [x] **Phase 1: Supabase Production Schema** — Push the 10 local migrations to project `oohqeuvglzsslflzkchr`, verify tables + RLS, clear security advisors.
 - [ ] **Phase 2: Local Env Baseline + Vercel Project + Preview Pipeline** — Generate Zod-validated env vars locally, create the Vercel project under `Cube's Projects`, ship the first successful Production + Preview build on the auto-generated Vercel host.
 - [ ] **Phase 3: Custom Domain + Canonical Host + Resend DNS** — Decide apex vs `www`, point `wonow.company` DNS at Vercel, issue SSL, enforce canonical redirect, verify Resend domain.
 - [ ] **Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook** — Wire Supabase Site URL + Redirect URLs to the live domain, install the 6 `token_hash` templates, enable Resend SMTP, lock auth to email+password, configure the `subscriptions DELETE` DB webhook against the canonical URL.
@@ -31,7 +31,12 @@
   1. Running `supabase migration list` against project `oohqeuvglzsslflzkchr` shows all 10 files in `apps/web/supabase/migrations/` applied (or the GitHub branch-based integration log shows the same set, with the chosen path recorded in the phase log).
   2. MCP `list_tables` against the production project returns the expected `public` and `kit` schema tables created by the Makerkit baseline (accounts, subscriptions, invitations, MFA, OTP, triggers).
   3. MCP `get_advisors type=security` against the production project returns 0 lints, or every lint has a documented triage decision before phase closure.
-**Plans**: TBD
+**Plans**:
+  - [x] 01-00-preflight-and-integration-check-PLAN.md — D-01/D-06: integration check + preflight.
+  - [x] 01-01-apply-migrations-PLAN.md — D-02/D-03: [BLOCKING] schema push (10 migrations) — applied via D-02 GitHub integration deploy-on-push.
+  - [x] 01-02-verify-schema-and-seed-PLAN.md — D-09: verify tables + seed + policies + triggers.
+  - [x] 01-03-advisors-triage-PLAN.md — D-07/D-08: security advisors triage (fast path: 0 lints).
+  - [x] 01-04-phase-log-closure-PLAN.md — phase log canonical closure.
 
 ### Phase 2: Local Env Baseline + Vercel Project + Preview Pipeline
 **Goal**: A first successful Production build runs on Vercel with all Zod-required env vars present, Preview deployments work for PRs, and the project is pinned to a `sa-east-1`-adjacent region — but the app still serves on the auto-generated `*.vercel.app` host (custom domain comes in Phase 3).
@@ -87,7 +92,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Supabase Production Schema | 0/0 | Not started | - |
+| 1. Supabase Production Schema | 5/5 | Complete | 2026-04-14 |
 | 2. Local Env Baseline + Vercel Project + Preview Pipeline | 0/0 | Not started | - |
 | 3. Custom Domain + Canonical Host + Resend DNS | 0/0 | Not started | - |
 | 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | 0/0 | Not started | - |
