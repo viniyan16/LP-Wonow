@@ -1,0 +1,37 @@
+{
+  "name": "@kit/posthog",
+  "version": "0.1.0",
+  "private": true,
+  "typesVersions": {
+    "*": {
+      "*": [
+        "src/*"
+      ]
+    }
+  },
+  "exports": {
+    ".": "./src/client/index.ts",
+    "./client": "./src/client/index.ts",
+    "./server": "./src/server/index.ts",
+    "./monitoring/client": "./src/client/monitoring-index.ts",
+    "./monitoring/server": "./src/server/monitoring-index.ts",
+    "./provider": "./src/components/provider.tsx",
+    "./instrumentation": "./src/instrumentation/index.ts"
+  },
+  "scripts": {
+    "clean": "git clean -xdf .turbo node_modules",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kit/monitoring-core": "workspace:*",
+    "posthog-js": "1.261.0",
+    "posthog-node": "5.8.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@kit/tsconfig": "workspace:*",
+    "@types/react": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:"
+  }
+}

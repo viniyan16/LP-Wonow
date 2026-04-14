@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@kit/posthog": "workspace:*",
     "@kit/tsconfig": "workspace:*",
     "@types/node": "catalog:"
   }

@@ -39,6 +39,19 @@ monitoringProviderRegistry.register('sentry', async () => {
   };
 });
 
+// Register the PostHog provider
+monitoringProviderRegistry.register('posthog', async () => {
+  const { PostHogProvider } = await import('@kit/posthog/provider');
+
+  return {
+    default: function PostHogProviderWrapper({
+      children,
+    }: React.PropsWithChildren) {
+      return <PostHogProvider>{children}</PostHogProvider>;
+    },
+  };
+});
+
 /**
  * @name MonitoringProvider
  * @description This component is used to wrap the application with the appropriate monitoring provider.

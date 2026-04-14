@@ -2,6 +2,7 @@ import * as z from 'zod';
 
 const MONITORING_PROVIDERS = [
   'sentry',
+  'posthog',
   '',
   // Add more providers here
 ] as const;

@@ -22,6 +22,14 @@ serverMonitoringRegistry.register('sentry', async () => {
   return new SentryMonitoringService();
 });
 
+// Register the 'posthog' monitoring service
+serverMonitoringRegistry.register('posthog', async () => {
+  const { PostHogServerMonitoringService } =
+    await import('@kit/posthog/monitoring/server');
+
+  return new PostHogServerMonitoringService();
+});
+
 // if you have a new monitoring provider, you can register it here
 //
 

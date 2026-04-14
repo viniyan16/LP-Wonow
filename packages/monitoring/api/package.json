@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@kit/monitoring-core": "workspace:*",
+    "@kit/posthog": "workspace:*",
     "@kit/sentry": "workspace:*",
     "@kit/shared": "workspace:*",
     "@kit/tsconfig": "workspace:*",
