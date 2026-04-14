@@ -1,0 +1,127 @@
+{
+  "units": {
+    "member_one": "membro",
+    "member_other": "membros"
+  },
+  "subscriptionTabSubheading": "Gerencie sua assinatura e faturamento",
+  "planCardTitle": "Seu plano",
+  "planCardDescription": "Abaixo estão os detalhes do seu plano atual. Você pode alterar o plano ou cancelar a assinatura a qualquer momento.",
+  "planRenewal": "Renova a cada {interval} por {price}",
+  "planDetails": "Detalhes do plano",
+  "checkout": "Ir para o checkout",
+  "trialAlertTitle": "Seu período de teste está terminando",
+  "trialAlertDescription": "Seu período de teste termina em {date}. Atualize para um plano pago para continuar usando todos os recursos.",
+  "billingPortalCardButton": "Acessar portal de faturamento",
+  "billingPortalCardTitle": "Gerencie seus dados de faturamento",
+  "billingPortalCardDescription": "Acesse o portal de faturamento para gerenciar sua assinatura. Você pode alterar ou cancelar o plano e baixar faturas.",
+  "cancelAtPeriodEndDescription": "Sua assinatura está agendada para ser cancelada em {endDate}.",
+  "renewAtPeriodEndDescription": "Sua assinatura está agendada para ser renovada em {endDate}",
+  "noPermissionsAlertHeading": "Você não tem permissão para alterar as configurações de faturamento",
+  "noPermissionsAlertBody": "Entre em contato com o proprietário da conta para alterar as configurações de faturamento.",
+  "checkoutSuccessTitle": "Pronto! Tudo certo.",
+  "checkoutSuccessDescription": "Obrigado por assinar, processamos sua assinatura com sucesso! Um e-mail de confirmação será enviado para {customerEmail}.",
+  "checkoutSuccessBackButton": "Ir para o app",
+  "cannotManageBillingAlertTitle": "Você não pode gerenciar o faturamento",
+  "cannotManageBillingAlertDescription": "Você não tem permissão para gerenciar o faturamento. Entre em contato com o proprietário da conta.",
+  "manageTeamPlan": "Gerencie o plano da sua equipe",
+  "manageTeamPlanDescription": "Escolha um plano que atenda às necessidades da sua equipe. Você pode fazer upgrade ou downgrade a qualquer momento.",
+  "basePlan": "Plano base",
+  "billingInterval": {
+    "label": "Escolha seu intervalo de cobrança",
+    "month": "Cobrança mensal",
+    "year": "Cobrança anual"
+  },
+  "perMonth": "mês",
+  "custom": "Plano personalizado",
+  "lifetime": "Vitalício",
+  "trialPeriod": "{period} dias de teste",
+  "perPeriod": "por {period}",
+  "redirectingToPayment": "Redirecionando para o checkout. Aguarde...",
+  "proceedToPayment": "Ir para pagamento",
+  "startTrial": "Iniciar período de teste",
+  "perTeamMember": "Por membro da equipe",
+  "perUnitShort": "Por {unit}",
+  "perUnit": "Por uso de {unit}",
+  "teamMembers": "Membros da equipe",
+  "includedUpTo": "Até {upTo} {unit} incluídos no plano",
+  "fromPreviousTierUpTo": "para cada {unit} nos próximos {upTo} {unitPlural}",
+  "andAbove": "acima de {previousTier} {unit}",
+  "startingAtPriceUnit": "A partir de {price}/{unit}",
+  "priceUnit": "{price}/{unit}",
+  "forEveryUnit": "para cada {unit}",
+  "setupFee": "mais uma taxa de configuração de {setupFee}",
+  "perUnitIncluded": "({included} incluído)",
+  "features": "Recursos",
+  "featuresLabel": "Recursos",
+  "detailsLabel": "Detalhes",
+  "planPickerLabel": "Escolha seu plano preferido",
+  "planCardLabel": "Gerencie seu plano",
+  "planPickerAlertErrorTitle": "Erro ao solicitar checkout",
+  "planPickerAlertErrorDescription": "Ocorreu um erro ao solicitar o checkout. Tente novamente mais tarde.",
+  "subscriptionCancelled": "Assinatura cancelada",
+  "cancelSubscriptionDate": "Sua assinatura será cancelada ao final do período de cobrança em {date}",
+  "noPlanChosen": "Escolha um plano",
+  "noIntervalPlanChosen": "Escolha um intervalo de cobrança",
+  "status": {
+    "free": {
+      "badge": "Plano gratuito",
+      "heading": "Você está no plano gratuito",
+      "description": "Você está em um plano gratuito. Pode atualizar para um plano pago a qualquer momento."
+    },
+    "active": {
+      "badge": "Ativa",
+      "heading": "Sua assinatura está ativa",
+      "description": "Sua assinatura está ativa. Você pode gerenciá-la e o faturamento no Portal do Cliente."
+    },
+    "trialing": {
+      "badge": "Teste",
+      "heading": "Você está no período de teste",
+      "description": "Aproveite os benefícios do plano até o fim do período de teste"
+    },
+    "past_due": {
+      "badge": "Em atraso",
+      "heading": "Sua fatura está em atraso",
+      "description": "Sua fatura está em atraso. Atualize seu método de pagamento."
+    },
+    "canceled": {
+      "badge": "Cancelada",
+      "heading": "Sua assinatura está cancelada",
+      "description": "Sua assinatura foi cancelada. Está programada para terminar ao final do período de cobrança."
+    },
+    "unpaid": {
+      "badge": "Não paga",
+      "heading": "Sua fatura está não paga",
+      "description": "Sua fatura não foi paga. Atualize seu método de pagamento."
+    },
+    "incomplete": {
+      "badge": "Incompleta",
+      "heading": "Aguardando seu pagamento",
+      "description": "Estamos aguardando a confirmação do seu pagamento. Por favor, aguarde."
+    },
+    "incomplete_expired": {
+      "badge": "Expirada",
+      "heading": "Seu pagamento expirou",
+      "description": "Seu pagamento expirou. Atualize seu método de pagamento."
+    },
+    "paused": {
+      "badge": "Pausada",
+      "heading": "Sua assinatura está pausada",
+      "description": "Sua assinatura está pausada. Você pode retomá-la a qualquer momento."
+    },
+    "succeeded": {
+      "badge": "Bem-sucedido",
+      "heading": "Seu pagamento foi bem-sucedido",
+      "description": "Seu pagamento foi bem-sucedido. Obrigado por assinar!"
+    },
+    "pending": {
+      "badge": "Pendente",
+      "heading": "Seu pagamento está pendente",
+      "description": "Seu pagamento está pendente. Por favor, aguarde."
+    },
+    "failed": {
+      "badge": "Falhou",
+      "heading": "Seu pagamento falhou",
+      "description": "Seu pagamento falhou. Atualize seu método de pagamento."
+    }
+  }
+}
