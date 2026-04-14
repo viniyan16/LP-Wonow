@@ -5,9 +5,11 @@
 
 **Granularity:** `coarse` (per `.planning/config.json`).
 **Discuss mode:** `discuss` (each phase starts with `/gsd-discuss-phase` before `/gsd-plan-phase`).
-**Coverage:** 33/33 v1.0 requirements mapped (SUPA 5 + AUTH 7 + ENV 5 + DEPLOY 6 + LEGAL 5 + OBS 5).
+**Coverage:** 28/33 v1.0 requirements mapped for active execution (SUPA 5 + AUTH 7 + ENV 5 + DEPLOY 6 + OBS 5). `LEGAL-01..05` (5 requirements) are **deferred** with Phase 5 and excluded from the go-live cutoff. See Decision C2 in `.planning/STATE.md`. Total coverage 33/33 remains traceable below (deferred rows call out Phase 5).
 
 **Out of scope (reaffirmed):** billing / Stripe, OAuth providers, Cloudflare / Docker / VPS deploy paths, product features inside `MODULE 1-10`.
+
+**Scope change (2026-04-14, Decision C2):** Phase 5 was split. The Observability + Alerts slice (OBS-01..05) was promoted to a standalone **Phase 5.1** that ships inside v1.0. The Legal (LEGAL-01..05) + Branding slice remains labelled "Phase 5" but is **deferred** — it ships in a follow-up hardening milestone. The deferred Phase 5 is kept visible in this ROADMAP so coverage remains traceable; its phase directory is not created and its plans are not executed inside v1.0.
 
 ---
 
@@ -15,9 +17,10 @@
 
 - [x] **Phase 1: Supabase Production Schema** — Push the 10 local migrations to project `oohqeuvglzsslflzkchr`, verify tables + RLS, clear security advisors.
 - [x] **Phase 2: Local Env Baseline + Vercel Project + Preview Pipeline** — Generate Zod-validated env vars locally, create the Vercel project under `Cube's Projects`, ship the first successful Production + Preview build on the auto-generated Vercel host.
-- [ ] **Phase 3: Custom Domain + Canonical Host + Resend DNS** — Decide apex vs `www`, point `wonow.company` DNS at Vercel, issue SSL, enforce canonical redirect, verify Resend domain.
+- [x] **Phase 3: Custom Domain + Canonical Host + Resend DNS** — Decide apex vs `www`, point `wonow.company` DNS at Vercel, issue SSL, enforce canonical redirect, verify Resend domain. **Closed retroactively on 2026-04-14 (manual execution by user).**
 - [ ] **Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook** — Wire Supabase Site URL + Redirect URLs to the live domain, install the 6 `token_hash` templates, enable Resend SMTP, lock auth to email+password, configure the `subscriptions DELETE` DB webhook against the canonical URL.
-- [ ] **Phase 5: Legal, Branding, Observability, Alerts** — Publish LGPD-flavored Privacy Policy + ToS, replace Makerkit branding/placeholder content, enable Vercel Observability + PostHog, configure build-failure and webhook-failure alerts.
+- [ ] **Phase 5.1: Observability + Alerts (OBS-only)** — Enable Vercel Observability + PostHog via `@kit/analytics`, verify production `auth.signed_in` capture, confirm error tracking surfaces a test exception, wire build-failure + webhook-failure alerts.
+- [~] **Phase 5 (DEFERRED): Legal + Branding** — Publish LGPD-flavored Privacy Policy + ToS, replace Makerkit branding/placeholder content. **Deferred out of v1.0 (Decision C2, 2026-04-14).** Ships in a follow-up hardening milestone.
 
 ---
 
@@ -48,7 +51,13 @@
   3. The first build on `main` succeeds with no Zod validation error in the build log; the deployment URL serves the marketing landing page over HTTPS on the auto-generated Vercel host.
   4. Opening a PR against `main` produces a Preview deployment whose URL serves the app, reads its own Preview env vars (including a preview-safe `NEXT_PUBLIC_SITE_URL` matching the Vercel preview wildcard), and does not receive DB or billing webhooks.
   5. No env var with a `NEXT_PUBLIC_` prefix carries a secret value, and `NEXT_PUBLIC_SITE_URL` has no trailing slash in either Production or Preview environments.
-**Plans**: TBD
+**Plans**:
+  - [x] 02-00-preflight-PLAN.md — retroactive preflight evidence (Vercel / Supabase / repo).
+  - [x] 02-01-env-baseline-PLAN.md — Zod-validated `.env.local` reconciled with `docs/going-to-production/production-environment-variables.mdoc` (hand-craft path per D-01).
+  - [x] 02-02-vercel-project-PLAN.md — Vercel project `wonow` created under `Cube's Projects` with framework/root/install/build/region settings.
+  - [x] 02-03-preview-pipeline-PLAN.md — first Production build green on auto-generated host; Preview deployment validated on PR.
+  - [x] 02-04-header-logo-swap-PLAN.md — Wonow logo + canonical copy swap for the live marketing landing.
+  - [x] 02-05-phase-log-closure-PLAN.md — retroactive closure (C1) with `02-PHASE_LOG.md`, `02-VERIFICATION.md`, `02-SECURITY-BASELINE.md`.
 **UI hint**: yes
 
 ### Phase 3: Custom Domain + Canonical Host + Resend DNS
@@ -59,7 +68,9 @@
   1. Apex vs `www` decision for `wonow.company` is recorded in the phase log and the chosen host is configured as the Vercel project's primary domain.
   2. `https://<canonical-host>` serves the Vercel project with a valid SSL certificate (browser shows no warning) and the non-canonical variant returns a 301/308 redirect to the canonical host (verifiable with `curl -I`).
   3. The Resend dashboard shows `wonow.company` as `Verified`; the domain's authoritative DNS contains the SPF, DKIM, and DMARC records that Resend instructs (verifiable with `dig TXT wonow.company` and `dig TXT resend._domainkey.wonow.company`).
-**Plans**: TBD
+**Plans**:
+  - [x] 03-PLAN.md — retroactive closure (manual execution by user on 2026-04-13/14); `03-CONTEXT.md`, `03-PHASE_LOG.md`, `03-VERIFICATION.md` landed on 2026-04-14.
+**Divergências preserved in `03-VERIFICATION.md`:** redirect returns HTTP 307 (Vercel default) instead of 301/308; DMARC omitted at apex (Resend verification did not require it; deferred to a later hardening milestone).
 
 ### Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook
 **Goal**: Cross-device authentication works end-to-end on the live domain — sign-up, sign-in, password reset, magic link (disabled but template installed), and invitation emails arrive from `noreply@wonow.company` via Resend, and the `subscriptions DELETE` database webhook hits the canonical URL with a verified signature.
@@ -73,18 +84,29 @@
   5. `SUPABASE_DB_WEBHOOK_SECRET` (generated via `openssl rand -base64 32`), `SUPABASE_SECRET_KEY`, and `RESEND_API_KEY` are present in Vercel Production + Preview, all marked sensitive, none tracked in Git; the Supabase database webhook for `public.subscriptions DELETE` is configured against `https://<canonical-host>/api/db/webhook` with header `X-Supabase-Event-Signature` and 5000ms timeout, and a manual trigger of the webhook from the Supabase Dashboard returns 2xx in the Vercel runtime log.
 **Plans**: TBD
 
-### Phase 5: Legal, Branding, Observability, Alerts
-**Goal**: First external user encounters Wonow branding (no Makerkit residue), can read LGPD-compliant Privacy Policy + Terms of Service in PT-BR, and the team is alerted on production failures (build failures and DB webhook signature errors) via Vercel Observability + PostHog.
-**Depends on**: Phase 4 (auth must work before user-visible legal/branding/observability matters operationally; PostHog product events depend on a real `auth.signed_in` flow; webhook alerts depend on the webhook existing).
-**Requirements**: LEGAL-01, LEGAL-02, LEGAL-03, LEGAL-04, LEGAL-05, OBS-01, OBS-02, OBS-03, OBS-04, OBS-05
+### Phase 5.1: Observability + Alerts (OBS-only)
+**Goal**: The team is alerted on production failures via Vercel Observability + PostHog. A first production `auth.signed_in` event lands in PostHog, a deliberate serverless error surfaces in PostHog error tracking within 5 minutes, build-failure alerts fire on `main`, and webhook-failure alerts fire when `/api/db/webhook` returns 401/500.
+**Depends on**: Phase 4 (PostHog product events depend on a real `auth.signed_in` flow; webhook alerts depend on the webhook existing).
+**Requirements**: OBS-01, OBS-02, OBS-03, OBS-04, OBS-05
 **Success Criteria** (what must be TRUE):
+  1. Vercel Observability dashboard for the production project shows runtime logs and function metrics for the most recent deployment.
+  2. PostHog wired via `@kit/analytics` receives at least one production `auth.signed_in` event with the project API key stored in Vercel env vars (`NEXT_PUBLIC_POSTHOG_KEY` + `NEXT_PUBLIC_POSTHOG_HOST`, no trailing slash).
+  3. A test error thrown from a production serverless function appears in PostHog error tracking within 5 minutes of being thrown.
+  4. An alert exists for Vercel build failures on `main` (delivered to email or Slack), verified by triggering a deliberate failure once.
+  5. An alert exists for Supabase DB webhook signature failures (Vercel runtime log filter on `/api/db/webhook` 401s/500s, or PostHog error rule on the same), verified by triggering a deliberate failure once.
+**Plans**: TBD
+**Origin**: Created by Decision C2 (2026-04-14) when Phase 5 was split. Inherits success criteria 3, 4, 5 from original Phase 5 ROADMAP (mapped to 1-2, 3, 4-5 here for OBS-only clarity).
+
+### Phase 5: Legal + Branding (DEFERRED out of v1.0)
+**Status**: **Deferred** (Decision C2, 2026-04-14). Not executed inside v1.0; preserved here so coverage remains traceable. Scope will move to a follow-up hardening milestone once operational feedback on v1.0 is in.
+**Goal (original)**: First external user encounters Wonow branding (no Makerkit residue), can read LGPD-compliant Privacy Policy + Terms of Service in PT-BR.
+**Depends on**: Phase 4 (auth must work before user-visible legal/branding matters operationally).
+**Requirements**: LEGAL-01, LEGAL-02, LEGAL-03, LEGAL-04, LEGAL-05 + branding (captured in original success criteria 1, 2 below).
+**Success Criteria (original, for follow-up milestone reference)**:
   1. `https://<canonical-host>/privacy` and `https://<canonical-host>/terms` render PT-BR LGPD-flavored Privacy Policy and Brazilian-jurisdiction Terms of Service (controller identification, legal bases, data subject rights, DPO contact, retention periods consistent with PLAT-06 / PLAT-07).
   2. The Wonow favicon and logo replace the Makerkit defaults in `apps/web/public/` and render correctly on both light and dark themes; the marketing FAQ and `apps/web/content/` blog/docs no longer contain Makerkit placeholder text (broken navigation paths return 404 or are hidden).
-  3. Vercel Observability dashboard for the production project shows runtime logs and function metrics for the most recent deployment; PostHog wired via `@kit/analytics` receives at least one production `auth.signed_in` event with the project API key stored in Vercel env vars.
-  4. A test error thrown from a production serverless function appears in PostHog error tracking within 5 minutes of being thrown.
-  5. An alert exists for Vercel build failures on `main` (delivered to email or Slack) and an alert exists for Supabase DB webhook signature failures (Vercel runtime log filter on `/api/db/webhook` 401s/500s, or PostHog error rule on the same), both verified by triggering a deliberate failure once.
-**Plans**: TBD
-**UI hint**: yes
+**Plans**: N/A — deferred.
+**UI hint**: yes (applies when phase resumes in the follow-up milestone).
 
 ---
 
@@ -94,69 +116,73 @@
 |-------|----------------|--------|-----------|
 | 1. Supabase Production Schema | 5/5 | Complete | 2026-04-14 |
 | 2. Local Env Baseline + Vercel Project + Preview Pipeline | 6/6 | Complete | 2026-04-14 |
-| 3. Custom Domain + Canonical Host + Resend DNS | 0/0 | Not started | - |
+| 3. Custom Domain + Canonical Host + Resend DNS | 1/1 | Complete (retroactive) | 2026-04-14 |
 | 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | 0/0 | Not started | - |
-| 5. Legal, Branding, Observability, Alerts | 0/0 | Not started | - |
+| 5.1. Observability + Alerts (OBS-only) | 0/0 | Not started | - |
+| 5. Legal + Branding | — | **Deferred out of v1.0 (Decision C2)** | - |
 
 ---
 
 ## Coverage Map
 
-Every v1.0 requirement maps to exactly one phase. Total: 33/33.
+Every v1.0 requirement maps to exactly one phase. Total: 33/33 (28 active + 5 deferred).
 
-| Requirement | Phase |
-|-------------|-------|
-| SUPA-01 | Phase 1 |
-| SUPA-02 | Phase 1 |
-| SUPA-03 | Phase 4 |
-| SUPA-04 | Phase 4 |
-| SUPA-05 | Phase 1 |
-| AUTH-01 | Phase 3 |
-| AUTH-02 | Phase 4 |
-| AUTH-03 | Phase 4 |
-| AUTH-04 | Phase 4 |
-| AUTH-05 | Phase 4 |
-| AUTH-06 | Phase 3 |
-| AUTH-07 | Phase 4 |
-| ENV-01 | Phase 2 |
-| ENV-02 | Phase 2 |
-| ENV-03 | Phase 2 |
-| ENV-04 | Phase 4 |
-| ENV-05 | Phase 2 |
-| DEPLOY-01 | Phase 2 |
-| DEPLOY-02 | Phase 2 |
-| DEPLOY-03 | Phase 2 |
-| DEPLOY-04 | Phase 3 |
-| DEPLOY-05 | Phase 3 |
-| DEPLOY-06 | Phase 2 |
-| LEGAL-01 | Phase 5 |
-| LEGAL-02 | Phase 5 |
-| LEGAL-03 | Phase 5 |
-| LEGAL-04 | Phase 5 |
-| LEGAL-05 | Phase 5 |
-| OBS-01 | Phase 5 |
-| OBS-02 | Phase 5 |
-| OBS-03 | Phase 5 |
-| OBS-04 | Phase 5 |
-| OBS-05 | Phase 5 |
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SUPA-01 | Phase 1 | Active |
+| SUPA-02 | Phase 1 | Active |
+| SUPA-03 | Phase 4 | Active |
+| SUPA-04 | Phase 4 | Active |
+| SUPA-05 | Phase 1 | Active |
+| AUTH-01 | Phase 3 | Active |
+| AUTH-02 | Phase 4 | Active |
+| AUTH-03 | Phase 4 | Active |
+| AUTH-04 | Phase 4 | Active |
+| AUTH-05 | Phase 4 | Active |
+| AUTH-06 | Phase 3 | Active |
+| AUTH-07 | Phase 4 | Active |
+| ENV-01 | Phase 2 | Active |
+| ENV-02 | Phase 2 | Active |
+| ENV-03 | Phase 2 | Active |
+| ENV-04 | Phase 4 | Active |
+| ENV-05 | Phase 2 | Active |
+| DEPLOY-01 | Phase 2 | Active |
+| DEPLOY-02 | Phase 2 | Active |
+| DEPLOY-03 | Phase 2 | Active |
+| DEPLOY-04 | Phase 3 | Active |
+| DEPLOY-05 | Phase 3 | Active |
+| DEPLOY-06 | Phase 2 | Active |
+| LEGAL-01 | Phase 5 | **Deferred** |
+| LEGAL-02 | Phase 5 | **Deferred** |
+| LEGAL-03 | Phase 5 | **Deferred** |
+| LEGAL-04 | Phase 5 | **Deferred** |
+| LEGAL-05 | Phase 5 | **Deferred** |
+| OBS-01 | Phase 5.1 | Active |
+| OBS-02 | Phase 5.1 | Active |
+| OBS-03 | Phase 5.1 | Active |
+| OBS-04 | Phase 5.1 | Active |
+| OBS-05 | Phase 5.1 | Active |
 
-**Per-phase totals:**
+**Per-phase totals (active execution):**
 - Phase 1: 3 (SUPA-01, SUPA-02, SUPA-05)
 - Phase 2: 8 (ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06)
 - Phase 3: 4 (AUTH-01, AUTH-06, DEPLOY-04, DEPLOY-05)
 - Phase 4: 8 (AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, ENV-04, SUPA-03, SUPA-04)
-- Phase 5: 10 (LEGAL-01..05, OBS-01..05)
-- **Total:** 33
+- Phase 5.1: 5 (OBS-01..05)
+- **Active total:** 28
+- Phase 5 (deferred): 5 (LEGAL-01..05)
+- **Grand total:** 33
 
 ---
 
 ## Notes
 
-- **Phase 3 prerequisite (user input):** apex vs `www` decision for `wonow.company` is currently in `.planning/STATE.md > Pending user inputs`. `/gsd-discuss-phase 3` should surface this before planning.
-- **Phase 4 prerequisite:** Phase 3 must complete before Phase 4 success can be verified — Resend SMTP sends, Auth Redirect URLs, and the DB webhook all bind to the canonical `wonow.company` host.
+- **Phase 3 closure (2026-04-14):** apex was chosen as canonical (`https://wonow.company`); the `www` variant returns 307 to apex (DIVERGENCIA-REFERENCIA: ROADMAP literal said 301/308; functional outcome equivalent). Resend domain verified via DKIM (`resend._domainkey.wonow.company`) + SPF + MX (`send.wonow.company`); DMARC at apex intentionally omitted for v1.0 (deferred to a follow-up hardening milestone). Full evidence in `phases/03-custom-domain-canonical-host-resend-dns/03-VERIFICATION.md`.
+- **Phase 4 prerequisite:** Phase 3 is closed (Resend SMTP `noreply@wonow.company` ready to wire; canonical host live for Site URL, Redirect URLs, and the DB webhook URL).
 - **ENV-04 placement:** The requirement covers three sensitive secrets (`SUPABASE_SECRET_KEY`, `SUPABASE_DB_WEBHOOK_SECRET`, `RESEND_API_KEY`). It is assigned to Phase 4 because that is the phase in which the webhook secret is generated and the Resend key is wired into Supabase Auth SMTP; Phase 2 still sets `SUPABASE_SECRET_KEY` correctly to enable the first build, but the formal closure of ENV-04 (all three sensitive, none in Git) belongs to Phase 4.
-- **Granularity check:** 5 phases against 33 requirements respects `coarse` granularity while keeping each phase verifiable against a coherent capability boundary derived from the Makerkit checklist `docs/going-to-production/checklist.mdoc`.
+- **Phase 5 split (Decision C2, 2026-04-14):** original Phase 5 covered LEGAL-01..05 (Privacy + ToS), branding (Wonow logo/favicon/copy), and OBS-01..05 (PostHog + Vercel Observability + alerts). After v1.0 mid-milestone review, LEGAL + branding were judged not to gate go-live (no external users yet; Makerkit defaults are functional placeholders); OBS was judged critical for safe go-live (no production telemetry today). LEGAL + branding are deferred to a follow-up hardening milestone; OBS-01..05 ships as **Phase 5.1** inside v1.0. Phase 5 row remains visible (status: Deferred) so coverage stays traceable at 33/33.
+- **Granularity check:** 5 phases (now 5 + 5.1, with 5 deferred) against 33 requirements respects `coarse` granularity while keeping each phase verifiable against a coherent capability boundary derived from the Makerkit checklist `docs/going-to-production/checklist.mdoc`.
 
 ---
 
-*Roadmap created: 2026-04-13.*
+*Roadmap created: 2026-04-13. Updated 2026-04-14 (Phase 3 retroactive closure + Decision C2 Phase 5 split).*
