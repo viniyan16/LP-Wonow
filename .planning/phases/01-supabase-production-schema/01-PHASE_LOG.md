@@ -67,3 +67,13 @@ Response (literal):
 - `get_project` confirma metadata literal já registrado no `STATE.md`: projeto `Wonow Project`, `sa-east-1`, `ACTIVE_HEALTHY`, Postgres `17.6.1.104`.
 
 **Precondition (D-06):** `public` + `kit` empty of Makerkit baseline tables — CONFIRMED. Push em `main` (path D-02) é seguro — nada a sobrescrever.
+
+---
+
+## Integration Decision
+
+**outcome:** GitHub integration
+**path_chosen:** D-02
+**reason:** integração GitHub luiz-m-affonso/wonow@main ativa; working directory ajustado de "." para "apps/web" em 2026-04-13 (via dashboard Settings → Integrations → GitHub) para alinhar com estrutura monorepo (migrations vivem em apps/web/supabase/migrations/); deploy-on-push enabled
+**dashboard_evidence_captured:** 2026-04-13
+**next plan:** 01-01 (apply migrations via GitHub integration — merge to `main` triggers Supabase deploy-on-push workflow)
