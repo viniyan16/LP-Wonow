@@ -5,7 +5,7 @@ import { cn } from '@kit/ui/utils';
 
 export function LogoImage({
   className,
-  width = 120,
+  width = 40,
 }: {
   className?: string;
   width?: number;
@@ -15,7 +15,7 @@ export function LogoImage({
       src="/images/wonow-logo.jpg"
       alt="Wonow"
       width={width}
-      height={Math.round((width * 140) / 733)}
+      height={width}
       priority
       className={cn('h-auto w-auto object-contain', className)}
     />
