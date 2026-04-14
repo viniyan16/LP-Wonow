@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-04-14T14:00:00.000Z"
+last_updated: "2026-04-14T12:44:47.749Z"
 last_activity: 2026-04-14
 progress:
   total_phases: 5
@@ -15,17 +15,17 @@ progress:
 
 # Wonow — Planning State
 
-**Last activity:** 2026-04-14 — Phase 1 (Supabase Production Schema) closed via documentation-only patch after retroactive evidence showed 10 migrations applied via D-02 GitHub integration. SUPA-01, SUPA-02, SUPA-05 all PASS. Milestone v1.0 advances to 1/5 phases complete.
+**Last activity:** 2026-04-14 — Phase 2 (Local Env Baseline + Vercel Project + Preview Pipeline) context gathered via interactive `/gsd-discuss-phase 2`. D-01..D-15 captured in `02-CONTEXT.md`. Ready for `/gsd-plan-phase 2`.
 
 ## Current Position
 
-Phase: 01 (supabase-production-schema) — COMPLETE
+Phase: 02 (local-env-baseline-vercel-project-preview-pipeline) — DISCUSS COMPLETE
 
 - **Milestone:** v1.0 Go-Live Foundation
-- **Phase:** 1 — Supabase Production Schema (complete)
+- **Phase:** 2 — Local Env Baseline + Vercel Project + Preview Pipeline (context gathered)
 - **Plan:** —
-- **Status:** Phase 1 closed; ready for `/gsd-discuss-phase 2` (Local Env Baseline + Vercel Project + Preview Pipeline).
-- **Resume file:** `.planning/phases/01-supabase-production-schema/01-PHASE_LOG.md`
+- **Status:** Phase 2 CONTEXT.md written; ready for `/gsd-plan-phase 2`.
+- **Resume file:** .planning/phases/02-local-env-baseline-vercel-project-preview-pipeline/02-CONTEXT.md
 - **Discuss mode:** `discuss` (per `.planning/config.json`) — each phase must start with `/gsd-discuss-phase` before planning.
 - **Research mode:** this milestone skipped upfront research because `docs/going-to-production/` is treated as the canonical source.
 - **Model profile:** `quality`.
@@ -102,4 +102,4 @@ Coverage: 33/33.
 
 ## Next Step
 
-Run `/gsd-discuss-phase 2` to produce `02-CONTEXT.md` for Phase 2 (Local Env Baseline + Vercel Project + Preview Pipeline) before `/gsd-plan-phase 2`. Phase 2 requirements: ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06. No Phase-2-specific pending user input is outstanding (apex canonical host already resolved 2026-04-13).
+Run `/gsd-plan-phase 2` to produce the executable plan for Phase 2 based on `02-CONTEXT.md`. Phase 2 requirements: ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06. Context captures 15 locked decisions (D-01..D-15) covering env generation path (hand-craft against Makerkit docs — `pnpm turbo gen env` generator is missing, DIVERGENCIA-REFERENCIA logged), billing skip with Stripe test-mode placeholders, Preview = same production Supabase project, Phase-2 branding fill using `apps/web/public/images/wonow-logo.jpg`, `vercel.json` regions `gru1`, and first deploy on Vercel auto-generated host.
