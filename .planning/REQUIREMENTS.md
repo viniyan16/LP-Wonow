@@ -34,11 +34,11 @@ Wonow is organized into three product layers:
 
 ### SUPA — Supabase Production
 
-- [ ] **SUPA-01**: Verify Supabase project `oohqeuvglzsslflzkchr` GitHub branch-based migration integration applies migrations on merge to `main` (or fall back to `pnpm --filter web supabase link` + `supabase db push` with the outcome recorded).
-- [ ] **SUPA-02**: All 10 migrations in `apps/web/supabase/migrations/` applied to production; `public` and `kit` schema tables and RLS policies verified via MCP `list_tables` and `get_advisors`.
+- [x] **SUPA-01**: Verify Supabase project `oohqeuvglzsslflzkchr` GitHub branch-based migration integration applies migrations on merge to `main` (or fall back to `pnpm --filter web supabase link` + `supabase db push` with the outcome recorded).
+- [x] **SUPA-02**: All 10 migrations in `apps/web/supabase/migrations/` applied to production; `public` and `kit` schema tables and RLS policies verified via MCP `list_tables` and `get_advisors`.
 - [ ] **SUPA-03**: `SUPABASE_DB_WEBHOOK_SECRET` generated with `openssl rand -base64 32` and stored as a sensitive Vercel env var (Production + Preview).
 - [ ] **SUPA-04**: Database webhook configured for `public.subscriptions DELETE` → `https://<canonical-host>/api/db/webhook` with header `X-Supabase-Event-Signature` set to `SUPABASE_DB_WEBHOOK_SECRET` and 5000ms timeout.
-- [ ] **SUPA-05**: Post-migration Supabase security advisors (`get_advisors type=security`) return 0 lints; any lint is triaged before the milestone closes.
+- [x] **SUPA-05**: Post-migration Supabase security advisors (`get_advisors type=security`) return 0 lints; any lint is triaged before the milestone closes.
 
 ### AUTH — Authentication & Emails
 
@@ -52,20 +52,20 @@ Wonow is organized into three product layers:
 
 ### ENV — Environment Variables
 
-- [ ] **ENV-01**: `pnpm turbo gen env` executed locally; generated `.env.local` reviewed against `docs/going-to-production/production-environment-variables.mdoc` with all Zod-required variables accounted for.
-- [ ] **ENV-02**: Every Zod-required variable is present in the Vercel Production environment; a production build succeeds with no Zod validation error in the build log.
-- [ ] **ENV-03**: Vercel Preview environment has its own env var set, including a preview-safe `NEXT_PUBLIC_SITE_URL` and the matching Supabase Redirect URL wildcard.
+- [x] **ENV-01**: `pnpm turbo gen env` executed locally; generated `.env.local` reviewed against `docs/going-to-production/production-environment-variables.mdoc` with all Zod-required variables accounted for. _(DIVERGENCIA-REFERENCIA: `pnpm turbo gen env` generator not registered — hand-crafted reconciliation path used per D-01; evidence in `02-VERIFICATION.md`.)_
+- [x] **ENV-02**: Every Zod-required variable is present in the Vercel Production environment; a production build succeeds with no Zod validation error in the build log.
+- [x] **ENV-03**: Vercel Preview environment has its own env var set, including a preview-safe `NEXT_PUBLIC_SITE_URL` and the matching Supabase Redirect URL wildcard.
 - [ ] **ENV-04**: All secret variables (`SUPABASE_SECRET_KEY`, `SUPABASE_DB_WEBHOOK_SECRET`, `RESEND_API_KEY`) marked as sensitive in Vercel; none are tracked in Git.
-- [ ] **ENV-05**: No secret variable carries a `NEXT_PUBLIC_` prefix; `NEXT_PUBLIC_SITE_URL` matches the canonical host chosen in AUTH-01 with no trailing slash.
+- [x] **ENV-05**: No secret variable carries a `NEXT_PUBLIC_` prefix; `NEXT_PUBLIC_SITE_URL` matches the canonical host chosen in AUTH-01 with no trailing slash.
 
 ### DEPLOY — Vercel Deploy
 
-- [ ] **DEPLOY-01**: Vercel project created under team `Cube's Projects` (`team_J4TSYrBcNDAVxwarp3E5KgEg`) with framework preset `Next.js` and root directory `apps/web`.
-- [ ] **DEPLOY-02**: Install command `pnpm i` and build command `pnpm run build` confirmed working in the Vercel build log (first successful build on `main`).
-- [ ] **DEPLOY-03**: Deployment region pinned to `gru1` (or nearest available region to `sa-east-1`) via `vercel.json`.
+- [x] **DEPLOY-01**: Vercel project created under team `Cube's Projects` (`team_J4TSYrBcNDAVxwarp3E5KgEg`) with framework preset `Next.js` and root directory `apps/web`.
+- [x] **DEPLOY-02**: Install command `pnpm i` and build command `pnpm run build` confirmed working in the Vercel build log (first successful build on `main`).
+- [x] **DEPLOY-03**: Deployment region pinned to `gru1` (or nearest available region to `sa-east-1`) via `vercel.json`.
 - [ ] **DEPLOY-04**: Custom domain `wonow.company` connected to the Vercel project with SSL issued and propagated.
 - [ ] **DEPLOY-05**: Canonical host redirect enforced at the edge (apex→www or www→apex — matching AUTH-01).
-- [ ] **DEPLOY-06**: Preview deployments functional: at least one PR produces a preview URL that serves the app, authenticates via Supabase preview Redirect URL, and does not receive DB or billing webhooks.
+- [x] **DEPLOY-06**: Preview deployments functional: at least one PR produces a preview URL that serves the app, authenticates via Supabase preview Redirect URL, and does not receive DB or billing webhooks.
 
 ### LEGAL — Legal & Branding
 
@@ -330,11 +330,11 @@ Each Milestone v1.0 requirement maps to exactly one phase in `.planning/ROADMAP.
 
 | Requirement | Layer / Scope | Phase | Status |
 |-------------|---------------|-------|--------|
-| SUPA-01 | Milestone v1.0 / SUPA | Phase 1 | Pending |
-| SUPA-02 | Milestone v1.0 / SUPA | Phase 1 | Pending |
+| SUPA-01 | Milestone v1.0 / SUPA | Phase 1 | Done (2026-04-14) |
+| SUPA-02 | Milestone v1.0 / SUPA | Phase 1 | Done (2026-04-14) |
 | SUPA-03 | Milestone v1.0 / SUPA | Phase 4 | Pending |
 | SUPA-04 | Milestone v1.0 / SUPA | Phase 4 | Pending |
-| SUPA-05 | Milestone v1.0 / SUPA | Phase 1 | Pending |
+| SUPA-05 | Milestone v1.0 / SUPA | Phase 1 | Done (2026-04-14) |
 | AUTH-01 | Milestone v1.0 / AUTH | Phase 3 | Pending |
 | AUTH-02 | Milestone v1.0 / AUTH | Phase 4 | Pending |
 | AUTH-03 | Milestone v1.0 / AUTH | Phase 4 | Pending |
@@ -342,17 +342,17 @@ Each Milestone v1.0 requirement maps to exactly one phase in `.planning/ROADMAP.
 | AUTH-05 | Milestone v1.0 / AUTH | Phase 4 | Pending |
 | AUTH-06 | Milestone v1.0 / AUTH | Phase 3 | Pending |
 | AUTH-07 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| ENV-01 | Milestone v1.0 / ENV | Phase 2 | Pending |
-| ENV-02 | Milestone v1.0 / ENV | Phase 2 | Pending |
-| ENV-03 | Milestone v1.0 / ENV | Phase 2 | Pending |
+| ENV-01 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
+| ENV-02 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
+| ENV-03 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
 | ENV-04 | Milestone v1.0 / ENV | Phase 4 | Pending |
-| ENV-05 | Milestone v1.0 / ENV | Phase 2 | Pending |
-| DEPLOY-01 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
-| DEPLOY-02 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
-| DEPLOY-03 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
+| ENV-05 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
+| DEPLOY-01 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
+| DEPLOY-02 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
+| DEPLOY-03 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
 | DEPLOY-04 | Milestone v1.0 / DEPLOY | Phase 3 | Pending |
 | DEPLOY-05 | Milestone v1.0 / DEPLOY | Phase 3 | Pending |
-| DEPLOY-06 | Milestone v1.0 / DEPLOY | Phase 2 | Pending |
+| DEPLOY-06 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
 | LEGAL-01 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
 | LEGAL-02 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
 | LEGAL-03 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
@@ -381,4 +381,4 @@ Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is de
 
 ---
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-13 — Milestone v1.0 traceability populated: 33/33 reqs mapped to 5 phases (Phase 1: 3, Phase 2: 8, Phase 3: 4, Phase 4: 8, Phase 5: 10) per `.planning/ROADMAP.md`. Product module requirements remain unmapped — they belong to later product milestones, not v1.0 Go-Live Foundation.*
+*Last updated: 2026-04-14 — Phase 1 (SUPA-01, SUPA-02, SUPA-05) and Phase 2 (ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06) marked Done against `01-VERIFICATION.md` and `02-VERIFICATION.md`. 11/33 Milestone v1.0 reqs closed. Remaining 22 reqs split across Phase 3 (4), Phase 4 (8), Phase 5 (10). ENV-01 carries a documented `DIVERGENCIA-REFERENCIA` (hand-crafted reconciliation per D-01).*

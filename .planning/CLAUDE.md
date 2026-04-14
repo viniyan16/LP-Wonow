@@ -36,6 +36,4 @@ Before stating that something is aligned:
 - If a change alters product meaning, make it visible in `Key Decisions` or the relevant canonical section instead of hiding it in narrative text.
 
 ## Communication
-
-- Talk to the user in PT-BR.
 - When reporting planning changes, call out any canonical consequences directly.
