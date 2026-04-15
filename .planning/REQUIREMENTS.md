@@ -49,6 +49,7 @@ Wonow is organized into three product layers:
 - [ ] **AUTH-05**: Supabase Auth custom SMTP enabled with Resend credentials (`smtp.resend.com`, port 465, username `resend`, API key, `EMAIL_SENDER=noreply@wonow.company`).
 - [ ] **AUTH-06**: DNS records for `wonow.company` include SPF, DKIM, and DMARC entries required by Resend domain verification; domain shows "Verified" in Resend.
 - [ ] **AUTH-07**: `NEXT_PUBLIC_AUTH_PASSWORD=true` and `NEXT_PUBLIC_AUTH_MAGIC_LINK=false` set in Vercel; no OAuth provider enabled in Supabase for this milestone.
+- [ ] **AUTH-08**: Invite-only signup lockdown enforced (two layers). **Server**: Supabase Auth `disable_signup: true` set via Management API (`PATCH /v1/projects/{ref}/config/auth`) — `POST /auth/v1/signup` returns 422 for any caller without service-role key. Admin invite path (`auth.admin.inviteUserByEmail()` consumed by `createTeamAccountsApi`) remains functional because it uses the service-role admin endpoint, not the public signup endpoint. **UI**: `apps/web/app/[locale]/auth/sign-up/page.tsx` requires `invite_token` in `searchParams` and redirects to `pathsConfig.auth.signIn` when absent; `apps/web/app/[locale]/auth/sign-in/page.tsx` hides the "create account" CTA. **Verification**: curl `POST $NEXT_PUBLIC_SUPABASE_URL/auth/v1/signup` without an invite returns 422; navigating to `/auth/sign-up` without `invite_token` redirects to `/auth/sign-in`. Future self-serve trial flows (e.g., `COMP-RPT-03`) must explicitly re-evaluate this lockdown rather than assume open signup.
 
 ### ENV — Environment Variables
 
@@ -83,7 +84,7 @@ Wonow is organized into three product layers:
 - [ ] **OBS-04**: Alert configured for Vercel build failures on `main` (email or Slack channel).
 - [ ] **OBS-05**: Alert configured for Supabase DB webhook signature failures (Vercel runtime log filter or PostHog error rule on `/api/db/webhook` 401s/500s).
 
-**Coverage:** 33 requirements across 6 categories (SUPA: 5, AUTH: 7, ENV: 5, DEPLOY: 6, LEGAL: 5, OBS: 5).
+**Coverage:** 34 requirements across 6 categories (SUPA: 5, AUTH: 8, ENV: 5, DEPLOY: 6, LEGAL: 5, OBS: 5).
 
 ---
 
@@ -342,6 +343,7 @@ Each Milestone v1.0 requirement maps to exactly one phase in `.planning/ROADMAP.
 | AUTH-05 | Milestone v1.0 / AUTH | Phase 4 | Pending |
 | AUTH-06 | Milestone v1.0 / AUTH | Phase 3 | Pending |
 | AUTH-07 | Milestone v1.0 / AUTH | Phase 4 | Pending |
+| AUTH-08 | Milestone v1.0 / AUTH | Phase 4 | Pending |
 | ENV-01 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
 | ENV-02 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
 | ENV-03 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
@@ -375,10 +377,10 @@ Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is de
 - Layer 2: MODULE 4 (4) + MODULE 7 full (4) + MODULE 8 (5) + MODULE 9 operational items (4: INTG-02, INTG-03, INTG-05, INTG-07) = 17
 - Layer 3 / cross-layer expansion: MODULE 6 (4) + MODULE 9 strategic items (3: INTG-01, INTG-04, INTG-06) + MODULE 10 (6) = 13
 - Cross-check: 53 + 7 + 17 + 13 = 90
-- Milestone v1.0 Go-Live Foundation (platform readiness, orthogonal to product modules): 33 (SUPA 5 + AUTH 7 + ENV 5 + DEPLOY 6 + LEGAL 5 + OBS 5)
-- Mapped to implementation priority: 33 (all Milestone v1.0 reqs mapped to phases in `.planning/ROADMAP.md`)
+- Milestone v1.0 Go-Live Foundation (platform readiness, orthogonal to product modules): 34 (SUPA 5 + AUTH 8 + ENV 5 + DEPLOY 6 + LEGAL 5 + OBS 5)
+- Mapped to implementation priority: 34 (all Milestone v1.0 reqs mapped to phases in `.planning/ROADMAP.md`)
 - Unmapped: 90 product (deferred to product milestones)
 
 ---
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-14 — Phase 1 (SUPA-01, SUPA-02, SUPA-05) and Phase 2 (ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06) marked Done against `01-VERIFICATION.md` and `02-VERIFICATION.md`. 11/33 Milestone v1.0 reqs closed. Remaining 22 reqs split across Phase 3 (4), Phase 4 (8), Phase 5 (10). ENV-01 carries a documented `DIVERGENCIA-REFERENCIA` (hand-crafted reconciliation per D-01).*
+*Last updated: 2026-04-14 — Phase 1 (SUPA-01, SUPA-02, SUPA-05) and Phase 2 (ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06) marked Done against `01-VERIFICATION.md` and `02-VERIFICATION.md`. AUTH-08 (invite-only signup lockdown) added during 2026-04-14 brainstorming surfacing the gap that Makerkit's public `/auth/sign-up` route is reachable without an invite token. 11/34 Milestone v1.0 reqs closed. Remaining 23 reqs split across Phase 3 (4), Phase 4 (9), Phase 5 (10). ENV-01 carries a documented `DIVERGENCIA-REFERENCIA` (hand-crafted reconciliation per D-01).*
