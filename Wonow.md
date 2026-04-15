@@ -80,6 +80,7 @@
   `.planning/research/SUMMARY.md` -> `Current Build Scope`
   `.planning/research/FEATURES.md` -> `Product Structure`
   `.planning/research/ARCHITECTURE.md` -> `11.9 Revised Build Order (Priority-Driven, Vercel-Native)`
+  Status 2026-04-15: milestone v1.0 Go-Live Foundation em execucao (platform readiness). Phases 1, 2, 3 CLOSED; Phase 4 (auth URLs + templates + SMTP + DB webhook + AUTH-08 invite-only lockdown) e Phase 5.1 (observability + alerts) em progresso com verification humana pendente. Design specs Pass 1 para 4 telas-chave (Post-login, Supplier List, Purchase Requests, Risk Report) existem em docs/superpowers/specs/2026-04-14-*.md (untracked, aguardando revisao). Pass 2 iniciado: design system baseline (53c8ccbf) + Supplier Detail spec (5f832584) commitados; shotgun Paper 18UK-0 renderizado. MVP de produto (modulos 1/2/3/7-slim) ainda nao comecou.
 
 ### Descoberta e Direcao
 
@@ -93,7 +94,7 @@
   `.planning/research/FEATURES.md` -> `Competitive Read`
   `.planning/research/SUMMARY.md` -> `Benchmark Posture`
 
-- [ ] Criar wireframes com base nos benchmarks e no escopo canonico
+- [~] Criar wireframes com base nos benchmarks e no escopo canonico
   Layer: `Layer 1`
   GSD: nao abrir fase formal so para UI isolada; se isso abrir um bloco formal de UI planning, usar o fluxo de fase do GSD
   Referencias principais:
@@ -103,6 +104,7 @@
   Referencias de apoio:
   `.planning/research/FEATURES.md` -> `Current Build Priority`
   `.planning/research/ARCHITECTURE.md` -> `High-Level Component Map`
+  Status 2026-04-15: Pass 1 + Pass 2 de design em andamento. Paper MCP artboard "Wonow Screens" com 5 shotguns (Pass 1: Post-login, Supplier List, Purchase Requests, Risk Report; Pass 2: Supplier Detail). 4 specs Pass 1 em docs/superpowers/specs/2026-04-14-*-design.md permanecem untracked (carregam DIVERGENCIAs explicitas vs canon - dashboard request-first vs supplier-first, MOD 5 promocao, Zip/Pivot como benchmark primario em vez de Linkana; aguarda revisao do usuario antes de commit). Pass 2 baseline commitado: design system (53c8ccbf) + Supplier Detail spec (5f832584) + AUTH-08 adicionado (2f06b0a1). Pass 2 normalization dos 4 Pass 1 specs permanece divida documentada no design system secao 8. Proximas surfaces Pass 2: Compliance Workspace (MOD 1), Contract (MOD 7 slim), Homologation/Docs (MOD 3); Login customization deferred (Makerkit baseline + AUTH-08 invite-only lockdown).
 
 - [ ] Definir paleta de cores e direcao visual com base em Makerkit + shadcn/ui
   Layer: plataforma compartilhada para `Layer 1`
@@ -124,7 +126,7 @@
   Referencias de apoio:
   `.planning/PROJECT.md` -> `Constraints`
 
-- [ ] Setup base com Makerkit + Vercel
+- [X] Setup base com Makerkit + Vercel
   Layer: fundacao compartilhada
   GSD: usar o fluxo de fase do GSD
   Referencias principais:
@@ -133,8 +135,9 @@
   Referencias de apoio:
   `.planning/research/SUMMARY.md` -> `Stack Recommendation`
   `.planning/research/STACK.md` -> `Recommended Stack (Validated)`
+  Status 2026-04-14: CLOSED via Phase 2 (Vercel project wonow em Cube's Projects, region gru1, framework Next.js, root apps/web, Preview pipeline validada). Evidence em .planning/phases/02-local-env-baseline-vercel-project-preview-pipeline/.
 
-- [ ] Modelar banco e politicas de RLS
+- [X] Modelar banco e politicas de RLS (baseline Makerkit)
   Layer: plataforma compartilhada habilitando `Layer 1`
   GSD: usar o fluxo de fase do GSD
   Referencias principais:
@@ -143,6 +146,7 @@
   Referencias de apoio:
   `.planning/research/ARCHITECTURE.md` -> `Anti-Pattern 4: Skipping RLS Testing`
   `.planning/PROJECT.md` -> `Platform (foundation, not a sellable module) — Shared Kernel`
+  Status 2026-04-14: CLOSED via Phase 1 para baseline Makerkit (10 migrations aplicadas em oohqeuvglzsslflzkchr, 13 tabelas public com RLS enabled, 36 policies, 26 triggers, 0 security advisors). Entidades Wonow-especificas (Supplier, Compliance, Onboarding, Contract) permanecem pendentes no item "Criar entidades base" abaixo.
 
 - [ ] Criar entidades base de Supplier, Compliance, Onboarding e Contract
   Layer: `Layer 1`
@@ -156,7 +160,7 @@
   `.planning/research/ARCHITECTURE.md` -> `11.1 Module 7 slim - Contract Expiry Control`
   `.planning/research/ARCHITECTURE.md` -> `11.9 Revised Build Order (Priority-Driven, Vercel-Native)`
 
-- [ ] Configurar observability
+- [~] Configurar observability
   Layer: plataforma compartilhada
   GSD: usar o fluxo de fase do GSD
   Referencias principais:
@@ -165,6 +169,7 @@
   `.planning/research/ARCHITECTURE.md` -> `11.7 Observability Split (PLAT-07)`
   Referencias de apoio:
   `.planning/research/SUMMARY.md` -> `Stack Recommendation`
+  Status 2026-04-14: Phase 5.1 em progresso. Plugin @kit/posthog instalado, monitoring env vars wired (NEXT_PUBLIC_MONITORING_PROVIDER=posthog, NEXT_PUBLIC_POSTHOG_KEY, NEXT_PUBLIC_POSTHOG_HOST), route _test-error pronta. Verification humana pendente (product event captured, test error surfaced, build-failure alert, webhook 401/500 alert).
 
 - [ ] Configurar cache, rate limiting e secrets
   Layer: plataforma compartilhada
