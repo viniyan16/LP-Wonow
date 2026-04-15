@@ -16,7 +16,7 @@ Mid-market companies lose money on weak supplier qualification, expired complian
 
 ## Current Milestone: v1.0 Go-Live Foundation
 
-**Status:** defining (started 2026-04-13)
+**Status:** executing (started 2026-04-13). Phases 1-3 Complete; Phase 4 (auth URLs + 6 templates PT-BR + Resend SMTP + DB webhook + AUTH-08 invite-only lockdown) and Phase 5.1 (observability + alerts) in verification (infra applied; 4 human verification actions remain — see `.planning/STATE.md` and `.planning/HANDOFF.md`). Phase 5 (LEGAL + branding) deferred out of v1.0 per Decision C2 (2026-04-14).
 
 **Goal:** Make the supplier-first slice deployable to production on Vercel + Supabase Cloud, with reliable authentication emails, Zod-validated environment variables, custom domain `wonow.company`, and baseline observability — following the canonical Makerkit checklist in `docs/going-to-production/`.
 
@@ -378,6 +378,8 @@ Key sales insight (Rhauane): "o operacional nao vai acusar esse erro. O diretor 
 | Test framework = Vitest + Playwright + MSW + Supabase local in CI | TS-native, fast, industry standard 2026. No Jest legacy. Eng review 2026-04-12. | Decided |
 | BigDataCorp SLA validation blocks provider implementation start | Retry policies, concurrency, Zod schemas depend on real numbers. Rhauane to create dev account and run 50-100 calls before `packages/providers/bigdatacorp/` implementation lands. Eng review 2026-04-12. | Decided |
 | Milestone v1.0 = Go-Live Foundation (platform readiness), not product features | Supplier-first product work (MOD 1/2/3/7-slim) cannot ship without a production deploy pipeline. v1.0 scope is Vercel + Supabase prod + Resend SMTP + `wonow.company` + observability. Billing and OAuth deferred. Decided 2026-04-13. | Decided |
+| Decision C2: Phase 5 split — OBS-01..05 promoted to Phase 5.1 (ships inside v1.0); LEGAL-01..05 + branding deferred to follow-up hardening milestone | LEGAL + branding do not gate go-live (no external users yet; Makerkit defaults are functional placeholders). OBS is critical for safe go-live (no production telemetry without it). Keeps v1.0 focused on infrastructure + auth + observability. Decided 2026-04-14. | Decided |
+| AUTH-08 invite-only signup lockdown added to Phase 4 | Makerkit's public `/auth/sign-up` route is reachable without an invite token. Two-layer enforcement (Supabase `disable_signup=true` via Management API + UI redirect on `/auth/sign-up` when `invite_token` absent) closes the gap. Admin invite path (`auth.admin.inviteUserByEmail()`) remains functional via service-role endpoint. Future self-serve flows must explicitly re-evaluate this lockdown. Decided 2026-04-14. | Decided |
 
 ## Evolution
 
