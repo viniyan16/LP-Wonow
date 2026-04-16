@@ -25,6 +25,17 @@ instrumentationRegistry.register('sentry', () => {
   };
 });
 
+// Register the 'posthog' instrumentation provider with a no-op registration.
+// The PostHog Node SDK initializes lazily inside posthog-server-singleton on first
+// capture call, so no register-time hook is required — matching Sentry's pattern.
+instrumentationRegistry.register('posthog', () => {
+  return {
+    register: () => {
+      return;
+    },
+  };
+});
+
 /**
  * @name registerMonitoringInstrumentation
  * @description Register monitoring instrumentation based on the MONITORING_PROVIDER environment variable using the registry internally.

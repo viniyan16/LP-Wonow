@@ -37,3 +37,7 @@ Before stating that something is aligned:
 
 ## Communication
 - When reporting planning changes, call out any canonical consequences directly.
+
+## Layer position
+
+This tree is the **Context** layer (GSD) in the three-layer stack defined in root `CLAUDE.md > Workflow Discipline`. Implementation discipline (Superpowers) and decision lenses (gstack) live outside `.planning/`.

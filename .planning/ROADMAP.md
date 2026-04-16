@@ -5,7 +5,7 @@
 
 **Granularity:** `coarse` (per `.planning/config.json`).
 **Discuss mode:** `discuss` (each phase starts with `/gsd-discuss-phase` before `/gsd-plan-phase`).
-**Coverage:** 28/33 v1.0 requirements mapped for active execution (SUPA 5 + AUTH 7 + ENV 5 + DEPLOY 6 + OBS 5). `LEGAL-01..05` (5 requirements) are **deferred** with Phase 5 and excluded from the go-live cutoff. See Decision C2 in `.planning/STATE.md`. Total coverage 33/33 remains traceable below (deferred rows call out Phase 5).
+**Coverage:** 29/34 v1.0 requirements mapped for active execution (SUPA 5 + AUTH 8 + ENV 5 + DEPLOY 6 + OBS 5). AUTH-08 (invite-only signup lockdown, Phase 4) added 2026-04-14. `LEGAL-01..05` (5 requirements) are **deferred** with Phase 5 and excluded from the go-live cutoff. See Decision C2 in `.planning/STATE.md`. Total coverage 34/34 remains traceable below (deferred rows call out Phase 5).
 
 **Out of scope (reaffirmed):** billing / Stripe, OAuth providers, Cloudflare / Docker / VPS deploy paths, product features inside `MODULE 1-10`.
 
@@ -18,8 +18,8 @@
 - [x] **Phase 1: Supabase Production Schema** — Push the 10 local migrations to project `oohqeuvglzsslflzkchr`, verify tables + RLS, clear security advisors.
 - [x] **Phase 2: Local Env Baseline + Vercel Project + Preview Pipeline** — Generate Zod-validated env vars locally, create the Vercel project under `Cube's Projects`, ship the first successful Production + Preview build on the auto-generated Vercel host.
 - [x] **Phase 3: Custom Domain + Canonical Host + Resend DNS** — Decide apex vs `www`, point `wonow.company` DNS at Vercel, issue SSL, enforce canonical redirect, verify Resend domain. **Closed retroactively on 2026-04-14 (manual execution by user).**
-- [ ] **Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook** — Wire Supabase Site URL + Redirect URLs to the live domain, install the 6 `token_hash` templates, enable Resend SMTP, lock auth to email+password, configure the `subscriptions DELETE` DB webhook against the canonical URL.
-- [ ] **Phase 5.1: Observability + Alerts (OBS-only)** — Enable Vercel Observability + PostHog via `@kit/analytics`, verify production `auth.signed_in` capture, confirm error tracking surfaces a test exception, wire build-failure + webhook-failure alerts.
+- [~] **Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook + Invite-only Lockdown (AUTH-08)** — Wire Supabase Site URL + Redirect URLs to the live domain, install the 6 `token_hash` templates, enable Resend SMTP, lock auth to email+password, configure the `subscriptions DELETE` DB webhook against the canonical URL, enforce invite-only signup via `disable_signup=true` + UI redirect. **In progress (verification pending).**
+- [~] **Phase 5.1: Observability + Alerts (OBS-only)** — Enable Vercel Observability + PostHog via `@kit/analytics`, verify production `auth.signed_in` capture, confirm error tracking surfaces a test exception, wire build-failure + webhook-failure alerts. **In progress (verification pending).**
 - [~] **Phase 5 (DEFERRED): Legal + Branding** — Publish LGPD-flavored Privacy Policy + ToS, replace Makerkit branding/placeholder content. **Deferred out of v1.0 (Decision C2, 2026-04-14).** Ships in a follow-up hardening milestone.
 
 ---
@@ -75,13 +75,14 @@
 ### Phase 4: Auth URLs + Email Templates + Resend SMTP + DB Webhook
 **Goal**: Cross-device authentication works end-to-end on the live domain — sign-up, sign-in, password reset, magic link (disabled but template installed), and invitation emails arrive from `noreply@wonow.company` via Resend, and the `subscriptions DELETE` database webhook hits the canonical URL with a verified signature.
 **Depends on**: Phase 1 (real DB schema for users), Phase 3 (canonical host must be live before Site URL, Redirect URLs, and webhook URL can be set against it; Resend domain must be verified before SMTP sends will succeed).
-**Requirements**: AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, ENV-04, SUPA-03, SUPA-04
+**Requirements**: AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, AUTH-08, ENV-04, SUPA-03, SUPA-04
 **Success Criteria** (what must be TRUE):
   1. Supabase Auth Site URL equals `https://<canonical-host>` (matching AUTH-01); Redirect URLs include both `https://<canonical-host>/auth/callback**` and the Vercel preview wildcard `https://*-<project-slug>.vercel.app/auth/callback**`.
   2. All 6 `token_hash` email templates (`confirm-email.html`, `magic-link.html`, `reset-password.html`, `change-email-address.html`, `invite-user.html`, `otp.html`) from `apps/web/supabase/templates/` are installed in the Supabase Dashboard with PT-BR subject + body and zero residual `{{ .ConfirmationURL }}` PKCE references.
   3. A test sign-up email opened in a different browser than the one used to sign up completes the flow without PKCE failure and arrives from `noreply@wonow.company` via Resend SMTP (`smtp.resend.com`, port 465).
   4. `NEXT_PUBLIC_AUTH_PASSWORD=true` and `NEXT_PUBLIC_AUTH_MAGIC_LINK=false` are set in Vercel Production + Preview; no OAuth provider is enabled in Supabase Auth Providers for this milestone.
   5. `SUPABASE_DB_WEBHOOK_SECRET` (generated via `openssl rand -base64 32`), `SUPABASE_SECRET_KEY`, and `RESEND_API_KEY` are present in Vercel Production + Preview, all marked sensitive, none tracked in Git; the Supabase database webhook for `public.subscriptions DELETE` is configured against `https://<canonical-host>/api/db/webhook` with header `X-Supabase-Event-Signature` and 5000ms timeout, and a manual trigger of the webhook from the Supabase Dashboard returns 2xx in the Vercel runtime log.
+  6. Invite-only signup lockdown (AUTH-08) enforced on both layers: Supabase Auth `disable_signup=true` via Management API causes `POST /auth/v1/signup` to return 422 for any caller without service-role key; `apps/web/app/[locale]/auth/sign-up/page.tsx` requires `invite_token` in `searchParams` and redirects to `pathsConfig.auth.signIn` when absent; `apps/web/app/[locale]/auth/sign-in/page.tsx` hides the "create account" CTA. Admin invite path (`auth.admin.inviteUserByEmail()` via `createTeamAccountsApi`) remains functional because it uses the service-role admin endpoint.
 **Plans**: TBD
 
 ### Phase 5.1: Observability + Alerts (OBS-only)
@@ -117,15 +118,15 @@
 | 1. Supabase Production Schema | 5/5 | Complete | 2026-04-14 |
 | 2. Local Env Baseline + Vercel Project + Preview Pipeline | 6/6 | Complete | 2026-04-14 |
 | 3. Custom Domain + Canonical Host + Resend DNS | 1/1 | Complete (retroactive) | 2026-04-14 |
-| 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | 0/0 | Not started | - |
-| 5.1. Observability + Alerts (OBS-only) | 0/0 | Not started | - |
+| 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | 0/0 | In progress (verification pending) | - |
+| 5.1. Observability + Alerts (OBS-only) | 0/0 | In progress (verification pending) | - |
 | 5. Legal + Branding | — | **Deferred out of v1.0 (Decision C2)** | - |
 
 ---
 
 ## Coverage Map
 
-Every v1.0 requirement maps to exactly one phase. Total: 33/33 (28 active + 5 deferred).
+Every v1.0 requirement maps to exactly one phase. Total: 34/34 (29 active + 5 deferred).
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
@@ -141,6 +142,7 @@ Every v1.0 requirement maps to exactly one phase. Total: 33/33 (28 active + 5 de
 | AUTH-05 | Phase 4 | Active |
 | AUTH-06 | Phase 3 | Active |
 | AUTH-07 | Phase 4 | Active |
+| AUTH-08 | Phase 4 | Active |
 | ENV-01 | Phase 2 | Active |
 | ENV-02 | Phase 2 | Active |
 | ENV-03 | Phase 2 | Active |
@@ -167,11 +169,11 @@ Every v1.0 requirement maps to exactly one phase. Total: 33/33 (28 active + 5 de
 - Phase 1: 3 (SUPA-01, SUPA-02, SUPA-05)
 - Phase 2: 8 (ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06)
 - Phase 3: 4 (AUTH-01, AUTH-06, DEPLOY-04, DEPLOY-05)
-- Phase 4: 8 (AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, ENV-04, SUPA-03, SUPA-04)
+- Phase 4: 9 (AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, AUTH-08, ENV-04, SUPA-03, SUPA-04)
 - Phase 5.1: 5 (OBS-01..05)
-- **Active total:** 28
+- **Active total:** 29
 - Phase 5 (deferred): 5 (LEGAL-01..05)
-- **Grand total:** 33
+- **Grand total:** 34
 
 ---
 
@@ -185,4 +187,4 @@ Every v1.0 requirement maps to exactly one phase. Total: 33/33 (28 active + 5 de
 
 ---
 
-*Roadmap created: 2026-04-13. Updated 2026-04-14 (Phase 3 retroactive closure + Decision C2 Phase 5 split).*
+*Roadmap created: 2026-04-13. Updated 2026-04-14 (Phase 3 retroactive closure + Decision C2 Phase 5 split + AUTH-08 added + Phase 4/5.1 marked in-progress with verification pending).*

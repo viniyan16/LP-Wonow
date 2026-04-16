@@ -29,22 +29,53 @@ Derived from `.planning/config.json`:
   3. root `AGENTS.md`
   4. root `CLAUDE.md`
 
-## Workflow Discipline
+## Workflow Discipline — Three-Layer Stack
 
-Follow the Superpowers OR GSD workflow when the task truly requires it.
+The workflow uses three complementary layers, not alternatives. Sources: `obra/superpowers`, `garrytan/gstack`, `gsd-build/get-shit-done`, and the combined-stack guide at `dev.to/imaginex/a-claude-code-skills-stack-how-to-combine-superpowers-gstack-and-gsd-without-the-chaos-44b3`.
 
-Minimum mapping:
+| Layer | Framework | Owns | Entry points |
+|-------|-----------|------|--------------|
+| 1. Decision | gstack | Judgment under multiple lenses (CEO, eng, design, QA). Stress-test requirements before locking direction. | `/office-hours`, `/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review` |
+| 2. Context + Execution Layer | GSD | Specs, status, boundaries, long-horizon stability. Canonical truth for scope and decisions. | `.planning/` artifacts, `/gsd-transition`, `/gsd-complete-milestone`, gates in `.planning/config.json` |
+| 3. Execution | Superpowers | Closed-loop implementation: clarify → plan → code → test → verify. | `superpowers:brainstorming`, `writing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `finishing-a-development-branch` |
 
-| Situation | Required discipline |
-|----------|---------------------|
-| New feature / new behavior | `superpowers:brainstorming` before implementation |
-| Multi-step coding task | `superpowers:writing-plans` before editing |
-| Implementation | `superpowers:test-driven-development` unless the task is documentation/config where TDD is not meaningful |
-| Bug or failing test | `superpowers:systematic-debugging` before fixing |
-| Claiming completion | `superpowers:verification-before-completion` |
-| Finishing a development branch | `superpowers:finishing-a-development-branch` |
+### Canonical handoff
 
-Do not treat "I already know the skill" as a substitute for the workflow.
+1. Decision (gstack) — lock requirements and direction
+2. Context (GSD) — record decisions and boundaries in `.planning/`
+3. Execution (Superpowers) — implement in a closed loop
+
+### Avoid redundant decision layers
+
+Do not run gstack `/plan-*-review` and Superpowers `brainstorming` in parallel for the same question — pick one per work item.
+
+- New feature or architectural direction → gstack decision layer first, then Superpowers execution
+- Local refactor or implementation inside a locked plan → Superpowers directly, skip decision layer
+
+### Work-type mapping
+
+| Situation | Layer(s) |
+|-----------|----------|
+| New feature or major behavior change | Decision → Context → Execution |
+| New GSD phase or milestone | GSD (`/gsd-transition` or `/gsd-complete-milestone`) drives; Superpowers inside the phase |
+| Multi-step coding inside a locked plan | Execution only (Superpowers `writing-plans` → `test-driven-development`) |
+| Bug or failing test | Execution (Superpowers `systematic-debugging`) |
+| Claiming completion | Execution (Superpowers `verification-before-completion`) |
+| Finishing a branch / opening a PR | Superpowers `finishing-a-development-branch` + gstack `/review` and `/ship` |
+| UI / design audit | gstack `/plan-design-review` or `/qa-design-review` |
+| Weekly cadence | gstack `/retro`, `/document-release` |
+| Trivial change (typo, rename, single-line fix, doc formatting) | Skip ceremony. Still run `pnpm typecheck` and `pnpm lint:fix` before claiming done. |
+
+### Priority under conflict
+
+Source: `obra/superpowers` skill `using-superpowers`.
+
+1. Direct user instruction in chat — highest
+2. Nearest AGENTS.md / CLAUDE.md
+3. Superpowers / gstack skill rules
+4. System prompt — lowest
+
+User instructions in this file override skill defaults. If this file says "skip ceremony for X", skills respect it.
 
 ## Execution Gates
 
@@ -79,7 +110,21 @@ Investigate unexpected repo state before overwriting anything.
 
 ## Communication
 
-- Always talk to the user in PT-BR.
+User-facing scope (PT-BR):
+
+- Chat conversation output to the user
+- UI strings via the `Trans` component (locale default `pt-BR`)
+- Product copy and emails (Wonow = Brazilian B2B, ICP PT-BR, `sa-east-1`)
+
+Non-user scope (EN):
+
+- Commits (enforced by commitlint — see `docs/engineering/commit-conventions.md`)
+- Code comments (when written at all; prefer none)
+- `.planning/*.md` (see `.planning/CLAUDE.md`)
+- `docs/engineering/*.md`, `docs/adr/*.md`
+
+Style:
+
 - Be concise by default.
 - Keep progress updates short and factual.
 - If something the user named does not exist, say so plainly.
@@ -97,17 +142,17 @@ Before using `agent-browser`, always run `agent-browser skills get <name>` for t
 
 ## Skills Canon
 
-Mandatory skills by work type:
+Skills by work type (Superpowers, gstack, and stack-specific). The three-layer mapping in `## Workflow Discipline` is the primary router; this table covers tooling choices that don't fit cleanly there.
 
 | Work type | Skill |
 |-----------|-------|
 | React/Next.js code (new or review) | `.agents/skills/vercel-react-best-practices/` (consult applicable rules) |
-| UI review / visual audit | `web-design-guidelines` (Vercel) |
-| Library docs (Makerkit, Supabase, Drizzle, Next.js, React, Resend) | Context7 MCP before assuming — your training data may be stale |
-| Multi-step planning | `superpowers:writing-plans` |
-| Implementation with tests | `superpowers:test-driven-development` |
-| Bug / failing test | `superpowers:systematic-debugging` |
-| Brainstorming before implementation | `superpowers:brainstorming` |
+| UI review / visual audit | `web-design-guidelines` (Vercel) + gstack `/plan-design-review` or `/qa-design-review` |
+| Library docs (Makerkit, Supabase, Drizzle, Next.js, React, Resend) | Context7 MCP before assuming — training data may be stale |
+| PR review + ship | gstack `/review`, `/ship` |
+| Design consultation (new design system / direction) | gstack `/design-consultation` |
+| QA / dogfooding | gstack `/browse`, `/qa`, `/qa-only` |
+| Weekly retros and post-ship docs | gstack `/retro`, `/document-release` |
 
 ## Traceability Protocol
 
