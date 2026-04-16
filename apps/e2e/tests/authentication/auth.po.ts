@@ -26,8 +26,18 @@ export class AuthPageObject {
     return this.page.goto(`/auth/sign-in${next ? `?next=${next}` : ''}`);
   }
 
-  goToSignUp(next?: string) {
-    return this.page.goto(`/auth/sign-up${next ? `?next=${next}` : ''}`);
+  goToSignUp(next?: string, inviteToken?: string) {
+    // AUTH-08 — the sign-up page redirects to sign-in when `invite_token` is
+    // absent. Tests that drive a signup flow must pass a token (any non-empty
+    // value passes the UI gate; real invitation validation lands later).
+    const params = new URLSearchParams();
+
+    if (next) params.set('next', next);
+    if (inviteToken) params.set('invite_token', inviteToken);
+
+    const qs = params.toString();
+
+    return this.page.goto(`/auth/sign-up${qs ? `?${qs}` : ''}`);
   }
 
   async signOut() {
@@ -108,7 +118,11 @@ export class AuthPageObject {
   async signUpFlow(path: string) {
     const email = this.createRandomEmail();
 
-    await this.page.goto(`/auth/sign-up?next=${path}`);
+    // AUTH-08 — invite-only lockdown. Pass a token so the UI gate does not
+    // redirect to /auth/sign-in. Real invitation validation is server-side.
+    await this.page.goto(
+      `/auth/sign-up?next=${path}&invite_token=e2e-sign-up-flow`,
+    );
 
     await this.signUp({
       email,

@@ -1,10 +1,7 @@
-import Link from 'next/link';
-
 import { getTranslations } from 'next-intl/server';
 
 import { SignInMethodsContainer } from '@kit/auth/sign-in';
 import { getSafeRedirectPath } from '@kit/shared/utils';
-import { Button } from '@kit/ui/button';
 import { Heading } from '@kit/ui/heading';
 import { Trans } from '@kit/ui/trans';
 
@@ -52,18 +49,10 @@ async function SignInPage({ searchParams }: SignInPageProps) {
         captchaSiteKey={authConfig.captchaTokenSiteKey}
       />
 
-      <div className={'flex justify-center'}>
-        <Button
-          nativeButton={false}
-          variant={'link'}
-          size={'sm'}
-          render={
-            <Link href={pathsConfig.auth.signUp} prefetch={true}>
-              <Trans i18nKey={'auth.doNotHaveAccountYet'} />
-            </Link>
-          }
-        />
-      </div>
+      {/* AUTH-08 — invite-only signup lockdown (UI layer).
+          The "don't have an account yet" CTA is intentionally hidden because
+          public signup is disabled server-side (`disable_signup=true`). New
+          accounts enter through invitation only. */}
     </>
   );
 }

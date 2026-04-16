@@ -9,7 +9,9 @@ test.describe('Auth flow', () => {
 
   test('will sign-up and redirect to the home page', async ({ page }) => {
     const auth = new AuthPageObject(page);
-    await auth.goToSignUp();
+    // AUTH-08 — pass an invite_token so the UI lockdown does not redirect us
+    // to /auth/sign-in before we can drive the form.
+    await auth.goToSignUp(undefined, 'e2e-auth-spec-signup');
 
     email = auth.createRandomEmail();
 

@@ -335,8 +335,9 @@ test.describe('Team Account Security', () => {
     const userBPage = await userBContext.newPage();
     const userBTeamAccounts = new TeamAccountsPageObject(userBPage);
 
-    // Sign up with User B
-    await userBPage.goto('/auth/sign-up');
+    // Sign up with User B — AUTH-08 invite-only lockdown requires an
+    // invite_token in searchParams, or the page redirects to /auth/sign-in.
+    await userBPage.goto('/auth/sign-up?invite_token=e2e-team-accounts-userB');
     const emailB = userBTeamAccounts.auth.createRandomEmail();
 
     await userBTeamAccounts.auth.signUp({

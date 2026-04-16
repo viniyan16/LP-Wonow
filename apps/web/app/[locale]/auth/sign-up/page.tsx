@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 import { getTranslations } from 'next-intl/server';
 
@@ -9,6 +10,12 @@ import { Trans } from '@kit/ui/trans';
 
 import authConfig from '~/config/auth.config';
 import pathsConfig from '~/config/paths.config';
+
+interface SignUpPageProps {
+  searchParams: Promise<{
+    invite_token?: string;
+  }>;
+}
 
 export const generateMetadata = async () => {
   const t = await getTranslations('auth');
@@ -23,7 +30,17 @@ const paths = {
   appHome: pathsConfig.app.home,
 };
 
-async function SignUpPage() {
+// AUTH-08 — invite-only signup lockdown (UI layer).
+// Server-side Supabase Auth is locked via `disable_signup=true` (Management API).
+// This page refuses to render without an `invite_token` in searchParams; direct
+// navigation to /auth/sign-up without an invite redirects to /auth/sign-in.
+async function SignUpPage({ searchParams }: SignUpPageProps) {
+  const { invite_token: inviteToken } = await searchParams;
+
+  if (!inviteToken) {
+    redirect(pathsConfig.auth.signIn);
+  }
+
   return (
     <>
       <div className={'flex flex-col items-center gap-1'}>
