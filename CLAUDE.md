@@ -165,7 +165,7 @@ Skills by work type (Superpowers, gstack, and stack-specific). The three-layer m
 
 1. Am I using the right instruction layer for this path?
 2. Did I verify canonical references literally?
-3. Am I preserving supplier-first Layer 1 priority?
+3. Am I preserving the NOW-tagged supplier-first wedge (Suppliers & Risk + Contract Lifecycle Management slim + Platform)?
 4. Am I avoiding silent normalization of planning vs implementation terminology?
 5. If I am about to claim success, what command proves it?
 6. If I changed tests or migrated a pattern, what evidence proves the diff is legitimate and complete?

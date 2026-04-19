@@ -56,22 +56,27 @@ Read the nearest relevant instruction layer before working:
 
 ## Current Product Priority
 
-**Current build = supplier-first slice inside `Layer 1: I2P + Compliance`.**
+**Current build = NOW tag on the supplier-first wedge: Suppliers & Risk product (MODULE 1/2/3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations.**
 
 Priority scope:
 
-| Module | Layer | Current-build surface |
-|--------|-------|-----------------------|
-| `MODULE 1: Compliance Intelligence (Layer 1 — current priority)` | Layer 1 | Rules engine, BigDataCorp + CEIS/CNEP + Receita, batch scan, HITL, audit, Risk Report |
-| `MODULE 2: Supplier Management (Layer 1 — current priority)` | Layer 1 | Supplier CRUD, CSV import, timeline, filters, alerts, source badges, ZIP download |
-| `MODULE 3: Supplier Onboarding & Homologation (Layer 1 — current priority)` | Layer 1 | Internal workspace, expiring documents, qualification workflow, continuous monitoring |
-| `MODULE 7 (slim): Contract Expiry Control (Layer 1 — added to current priority on 2026-04-12)` | Layer 1 | Manual contract upload, expiry cron, status badge |
-| `Platform (foundation, not a sellable module) — Shared Kernel` | Shared | Multi-tenant/RLS, auth/RBAC, onboarding, dashboard, billing, retention, observability, flags |
+| Module | Catalog entry | Tag | Current-build surface |
+|--------|---------------|-----|-----------------------|
+| `MODULE 1: Compliance Intelligence` | Suppliers & Risk (Product) | NOW | Rules engine, BigDataCorp + CEIS/CNEP + Receita, batch scan, HITL, audit, Risk Report |
+| `MODULE 2: Supplier Management` | Suppliers & Risk (Product) | NOW | Supplier CRUD, CSV import, timeline, filters, alerts, source badges, ZIP download |
+| `MODULE 3: Supplier Onboarding & Homologation` | Suppliers & Risk (Product) | NOW | Internal workspace, expiring documents, qualification workflow, continuous monitoring |
+| `MODULE 7 (slim): Contract Expiry Control` | Contract Lifecycle Management (Product) | NOW (added 2026-04-12) | Manual contract upload, expiry cron, status badge |
+| `Platform (foundation, not a sellable module) — Shared Kernel` | Platform (5 sub-areas) | NOW | Identity & Tenancy, Core Operations, Data Governance, Observability & Flags, AI Platform |
 
-Out of current priority:
+Out of current priority (LATER tag — catalog-visible, not NOW):
 
-- `MODULE 5: Intake & Approval` remains Layer 1, but later.
-- `MODULES 4, 6, 7-full, 8, 9, 10` remain Layer 2/3 context, not current-build priority.
+- `MODULE 5: Intake & Approval` — Intake-to-Procure (Product) — LATER
+- `MODULE 7 (full): Contract Management` — Contract Lifecycle Management (Product) — LATER
+- `MODULE 8: AP Automation` — Procure-to-Pay (Product) — LATER
+- `MODULE 6: Sourcing` — Source-to-Pay (Product) — LATER
+- `MODULE 4: Spend Insights` — Add-On — LATER
+- `MODULE 10: AI Agents` — Add-On (dual: Platform > AI Platform lens) — LATER
+- `MODULE 9: Integration Ecosystem` — Add-On — LATER (TOTVS supplier sync INTG-02 may shift to NEXT after Milestone v1.0)
 
 **Hard rule:** do not reframe the current build toward buyer-side intake. The current build is supplier-first.
 
@@ -207,7 +212,7 @@ Other `/gsd-*` commands are operational helpers. They do not change governance b
 1. Do not invent modules, requirement IDs, benchmark IDs, or architecture decisions.
 2. Do not edit `.planning/` without explicit user approval.
 3. Do not treat `docs/`, `Wonow.md`, or other derived material as superior to `.planning/`.
-4. Do not promote Layer 2 or Layer 3 work as the current priority.
+4. Do not promote LATER-tagged catalog entries (Intake-to-Procure, Procure-to-Pay, Source-to-Pay, or any Add-On) as NOW without an explicit priority-tag shift logged in `Key Decisions`.
 5. When benchmark evidence is ambiguous, use conservative wording.
 6. Prefer literal headings and literal IDs when citing canonical sources.
 7. Treat `wonow/` as the implementation base when coding, not as a side note.
@@ -279,5 +284,5 @@ pnpm format:fix                   # Format code
 1. Read this file and `CLAUDE.md`.
 2. If the task touches canonical planning, read `.planning/AGENTS.md` plus the specific canonical files involved.
 3. If the task touches application code, read `apps/web/AGENTS.md` or the nearest subtree instruction file first.
-4. Confirm the current build remains supplier-first Layer 1 work unless the user explicitly changes scope.
+4. Confirm the current build remains the NOW-tagged supplier-first wedge (Suppliers & Risk + CLM slim + Platform) unless the user explicitly shifts a priority tag.
 5. Check `.planning/research/PITFALLS.md` before making product or architecture decisions.
