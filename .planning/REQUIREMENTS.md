@@ -7,88 +7,52 @@
 
 ---
 
-## Product Layers
+## Product Catalog
 
-Wonow is organized into three product layers:
+Wonow is organized as a catalog of five core products + modular add-ons + shared platform, with an orthogonal priority axis.
 
-1. **Layer 1: I2P + Compliance** — supplier intelligence, supplier management, homologation, document control, and later intake/approval flows with embedded compliance.
-2. **Layer 2: P2P** — contract, operational spend visibility, invoice/AP, and ERP-connected execution.
-3. **Layer 3: S2P** — sourcing, deeper intelligence, and broader suite expansion.
+**Products (5 core families):**
 
-**Current build priority:** a supplier-first slice inside Layer 1:
-- Compliance Intelligence
-- Supplier Management
-- Supplier Onboarding & Homologation
-- Contract Expiry Control (slim)
-- Platform foundations needed to operate those modules
+1. **Suppliers & Risk** — supplier intelligence, compliance, homologation, document control. Covers MODULE 1, MODULE 2, MODULE 3.
+2. **Intake-to-Procure** — buyer-side requisition, approval, compliance gate. Covers MODULE 5.
+3. **Contract Lifecycle Management** — contract repository, expiry control, renewal tracking. Covers MODULE 7-slim (NOW) and MODULE 7-full (LATER).
+4. **Procure-to-Pay** — PO, receiving, invoice, NF-e match, AP automation. Covers MODULE 8.
+5. **Source-to-Pay** — RFQ, sourcing, supplier discovery. Covers MODULE 6.
 
-**Later inside Layer 1:** buyer-side purchase intake and approval workflow.
+**Add-Ons (modular, sellable independently):**
 
----
+- **Spend Insights** — MODULE 4
+- **AI Agents** — MODULE 10 (dual placement: also referenced as Platform > AI Platform shared kernel lens for AI-01/02/06)
+- **Integrations Ecosystem** — MODULE 9
 
-## Milestone v1.0: Go-Live Foundation (Platform Readiness)
+**Platform (shared kernel, not sellable) — 5 sub-areas:**
 
-**Defined:** 2026-04-13
-**Scope:** infrastructure and operational readiness required to deploy the supplier-first slice to production. These requirements are orthogonal to `MODULE 1-10` product requirements and block their shipping.
-**Explicit exclusions:** billing (Stripe), OAuth providers, Cloudflare / Docker / VPS deploy paths (see `.planning/PROJECT.md > Current Milestone` for the full exclusion list).
+- Identity & Tenancy (PLAT-01, PLAT-02, PLAT-03)
+- Core Operations (PLAT-04, PLAT-05 — billing deferred)
+- Data Governance (PLAT-06)
+- Observability & Flags (PLAT-07, PLAT-08)
+- AI Platform (shared kernel lens over MODULE 10 AI-01, AI-02, AI-06)
 
-### SUPA — Supabase Production
+**Priority axis (orthogonal, volatile):** every MODULE, Add-On, and Platform area carries exactly one priority tag — **NOW** / **NEXT** / **LATER** / **OUT-OF-SCOPE** — that moves with validated customer pull without changing catalog structure.
 
-- [x] **SUPA-01**: Verify Supabase project `oohqeuvglzsslflzkchr` GitHub branch-based migration integration applies migrations on merge to `main` (or fall back to `pnpm --filter web supabase link` + `supabase db push` with the outcome recorded).
-- [x] **SUPA-02**: All 10 migrations in `apps/web/supabase/migrations/` applied to production; `public` and `kit` schema tables and RLS policies verified via MCP `list_tables` and `get_advisors`.
-- [ ] **SUPA-03**: `SUPABASE_DB_WEBHOOK_SECRET` generated with `openssl rand -base64 32` and stored as a sensitive Vercel env var (Production + Preview).
-- [ ] **SUPA-04**: Database webhook configured for `public.subscriptions DELETE` → `https://<canonical-host>/api/db/webhook` with header `X-Supabase-Event-Signature` set to `SUPABASE_DB_WEBHOOK_SECRET` and 5000ms timeout.
-- [x] **SUPA-05**: Post-migration Supabase security advisors (`get_advisors type=security`) return 0 lints; any lint is triaged before the milestone closes.
+**Current NOW scope:**
+- Suppliers & Risk (MODULE 1, MODULE 2, MODULE 3)
+- Intake-to-Procure partial slice (MODULE 5: INTK-01, INTK-02, INTK-03, INTK-04, INTK-06 — promoted 2026-04-17 for Milestone v2.0)
+- Contract Lifecycle Management slim slice (MODULE 7-slim)
+- Procure-to-Pay partial slice (MODULE 8: AP-01, AP-02 — promoted 2026-04-17 for Milestone v2.0)
+- Platform foundations (PLAT-01..08)
 
-### AUTH — Authentication & Emails
-
-- [ ] **AUTH-01**: Canonical host for `wonow.company` chosen (apex vs `www`) and configured as Supabase Auth Site URL.
-- [ ] **AUTH-02**: Supabase Auth Redirect URLs include `https://<canonical-host>/auth/callback**` and a Vercel preview wildcard pattern (`https://*-<project-slug>.vercel.app/auth/callback**`).
-- [ ] **AUTH-03**: All 6 `token_hash` email templates from `apps/web/supabase/templates/` (`confirm-email.html`, `magic-link.html`, `reset-password.html`, `change-email-address.html`, `invite-user.html`, `otp.html`) installed in the Supabase Dashboard with no residual `{{ .ConfirmationURL }}` PKCE usage.
-- [ ] **AUTH-04**: Email templates' user-facing copy is PT-BR (subject lines and body) and matches Wonow tone.
-- [ ] **AUTH-05**: Supabase Auth custom SMTP enabled with Resend credentials (`smtp.resend.com`, port 465, username `resend`, API key, `EMAIL_SENDER=noreply@wonow.company`).
-- [ ] **AUTH-06**: DNS records for `wonow.company` include SPF, DKIM, and DMARC entries required by Resend domain verification; domain shows "Verified" in Resend.
-- [ ] **AUTH-07**: `NEXT_PUBLIC_AUTH_PASSWORD=true` and `NEXT_PUBLIC_AUTH_MAGIC_LINK=false` set in Vercel; no OAuth provider enabled in Supabase for this milestone.
-- [ ] **AUTH-08**: Invite-only signup lockdown enforced (two layers). **Server**: Supabase Auth `disable_signup: true` set via Management API (`PATCH /v1/projects/{ref}/config/auth`) — `POST /auth/v1/signup` returns 422 for any caller without service-role key. Admin invite path (`auth.admin.inviteUserByEmail()` consumed by `createTeamAccountsApi`) remains functional because it uses the service-role admin endpoint, not the public signup endpoint. **UI**: `apps/web/app/[locale]/auth/sign-up/page.tsx` requires `invite_token` in `searchParams` and redirects to `pathsConfig.auth.signIn` when absent; `apps/web/app/[locale]/auth/sign-in/page.tsx` hides the "create account" CTA. **Verification**: curl `POST $NEXT_PUBLIC_SUPABASE_URL/auth/v1/signup` without an invite returns 422; navigating to `/auth/sign-up` without `invite_token` redirects to `/auth/sign-in`. Future self-serve trial flows (e.g., `COMP-RPT-03`) must explicitly re-evaluate this lockdown rather than assume open signup.
-
-### ENV — Environment Variables
-
-- [x] **ENV-01**: `pnpm turbo gen env` executed locally; generated `.env.local` reviewed against `docs/going-to-production/production-environment-variables.mdoc` with all Zod-required variables accounted for. _(DIVERGENCIA-REFERENCIA: `pnpm turbo gen env` generator not registered — hand-crafted reconciliation path used per D-01; evidence in `02-VERIFICATION.md`.)_
-- [x] **ENV-02**: Every Zod-required variable is present in the Vercel Production environment; a production build succeeds with no Zod validation error in the build log.
-- [x] **ENV-03**: Vercel Preview environment has its own env var set, including a preview-safe `NEXT_PUBLIC_SITE_URL` and the matching Supabase Redirect URL wildcard.
-- [ ] **ENV-04**: All secret variables (`SUPABASE_SECRET_KEY`, `SUPABASE_DB_WEBHOOK_SECRET`, `RESEND_API_KEY`) marked as sensitive in Vercel; none are tracked in Git.
-- [x] **ENV-05**: No secret variable carries a `NEXT_PUBLIC_` prefix; `NEXT_PUBLIC_SITE_URL` matches the canonical host chosen in AUTH-01 with no trailing slash.
-
-### DEPLOY — Vercel Deploy
-
-- [x] **DEPLOY-01**: Vercel project created under team `Cube's Projects` (`team_J4TSYrBcNDAVxwarp3E5KgEg`) with framework preset `Next.js` and root directory `apps/web`.
-- [x] **DEPLOY-02**: Install command `pnpm i` and build command `pnpm run build` confirmed working in the Vercel build log (first successful build on `main`).
-- [x] **DEPLOY-03**: Deployment region pinned to `gru1` (or nearest available region to `sa-east-1`) via `vercel.json`.
-- [ ] **DEPLOY-04**: Custom domain `wonow.company` connected to the Vercel project with SSL issued and propagated.
-- [ ] **DEPLOY-05**: Canonical host redirect enforced at the edge (apex→www or www→apex — matching AUTH-01).
-- [x] **DEPLOY-06**: Preview deployments functional: at least one PR produces a preview URL that serves the app, authenticates via Supabase preview Redirect URL, and does not receive DB or billing webhooks.
-
-### LEGAL — Legal & Branding
-
-- [ ] **LEGAL-01**: Privacy Policy published under `apps/web/app/[locale]/(marketing)/(legal)/privacy` reflecting LGPD requirements (controller identification, legal bases, data subject rights, DPO contact, retention periods consistent with PLAT-07 retention).
-- [ ] **LEGAL-02**: Terms of Service published under `apps/web/app/[locale]/(marketing)/(legal)/terms` with Brazilian jurisdiction and PT-BR primary.
-- [ ] **LEGAL-03**: Wonow favicon and logo replace Makerkit defaults in `apps/web/public/`; visual check on both light and dark theme.
-- [ ] **LEGAL-04**: Marketing page FAQ content replaced or removed; no leftover Makerkit placeholder text.
-- [ ] **LEGAL-05**: Makerkit placeholder blog posts and docs in `apps/web/content/` replaced or removed; navigation paths that no longer have content return 404 or are hidden.
-
-### OBS — Observability
-
-- [ ] **OBS-01**: Vercel Observability enabled on the production project; runtime logs and function metrics visible in the dashboard.
-- [ ] **OBS-02**: PostHog wired via `@kit/analytics` with project API key stored in Vercel env vars; one canonical event (e.g., `auth.signed_in`) emits successfully from production.
-- [ ] **OBS-03**: PostHog error tracking captures at least one test error thrown from a production serverless function and displays it in the PostHog dashboard.
-- [ ] **OBS-04**: Alert configured for Vercel build failures on `main` (email or Slack channel).
-- [ ] **OBS-05**: Alert configured for Supabase DB webhook signature failures (Vercel runtime log filter or PostHog error rule on `/api/db/webhook` 401s/500s).
-
-**Coverage:** 34 requirements across 6 categories (SUPA: 5, AUTH: 8, ENV: 5, DEPLOY: 6, LEGAL: 5, OBS: 5).
+**Current LATER scope:** INTK-05 (budget control), MODULE 7-full, AP-03/04/05 (tax verification, payment approval, PIX/Boleto), Source-to-Pay (MODULE 6), Spend Insights (MODULE 4), AI Agents (MODULE 10), Integrations Ecosystem (MODULE 9). Each can shift to NOW/NEXT on validated customer pull without rewriting the catalog.
 
 ---
 
-## MODULE 1: Compliance Intelligence (Layer 1 — current priority) — Bounded Context: `Compliance`
+## Shipped Milestones
+
+- ✅ **Milestone v1.0 Go-Live Foundation** — Shipped 2026-04-17. 29/34 infrastructure requirements (SUPA / AUTH / ENV / DEPLOY / OBS) closed; 5/34 (LEGAL-01..05) deferred per Decision C2. Full record archived in [`milestones/v1.0-REQUIREMENTS.md`](./milestones/v1.0-REQUIREMENTS.md). Product-module coverage below is unchanged by v1.0 close.
+
+---
+
+## MODULE 1: Compliance Intelligence — Family: Suppliers & Risk (Product) — Tag: NOW — Bounded Context: `Compliance`
 
 _"Esse fornecedor tem risco regulatorio?"_
 
@@ -142,7 +106,7 @@ _"Esse fornecedor tem risco regulatorio?"_
 
 ---
 
-## MODULE 2: Supplier Management (Layer 1 — current priority) — Bounded Context: `Supplier`
+## MODULE 2: Supplier Management — Family: Suppliers & Risk (Product) — Tag: NOW — Bounded Context: `Supplier`
 
 _"Qual o status de cada fornecedor?"_
 
@@ -157,7 +121,7 @@ _"Qual o status de cada fornecedor?"_
 
 ---
 
-## MODULE 3: Supplier Onboarding & Homologation (Layer 1 — current priority) — Bounded Context: `Onboarding`
+## MODULE 3: Supplier Onboarding & Homologation — Family: Suppliers & Risk (Product) — Tag: NOW — Bounded Context: `Onboarding`
 
 _"Como qualificar e homologar um fornecedor novo?"_
 
@@ -169,7 +133,7 @@ _"Como qualificar e homologar um fornecedor novo?"_
 
 ---
 
-## MODULE 4: Spend Insights (Layer 2 — later visibility layer) — Bounded Context: `Spend`
+## MODULE 4: Spend Insights — Add-On — Tag: LATER — Bounded Context: `Spend`
 
 _"Onde estamos gastando e quanto podemos economizar?"_
 
@@ -180,20 +144,20 @@ _"Onde estamos gastando e quanto podemos economizar?"_
 
 ---
 
-## MODULE 5: Intake & Approval (Layer 1 — later inside the same layer) — Bounded Context: `Procurement`
+## MODULE 5: Intake & Approval — Family: Intake-to-Procure (Product) — Tag: NOW (INTK-01/02/03/04/06 — promoted 2026-04-17 for Milestone v2.0) / LATER (INTK-05) — Bounded Context: `Procurement`
 
 _"Como estruturar e aprovar uma compra?"_
 
-- [ ] **INTK-01**: Purchase requisition creation with configurable intake form (fields, categories, mandatory fields per tenant)
-- [ ] **INTK-02**: Approval workflow engine: multi-level, configurable per tenant (by amount, category, department, supplier risk)
-- [ ] **INTK-03**: Intake-first flow (a la Zip): any employee submits request, system routes to right approvers
-- [ ] **INTK-04**: Compliance check embedded in approval flow: supplier auto-checked when named in requisition, approver sees risk score
-- [ ] **INTK-05**: Budget control per cost center with alerts on overspend _(later, after supplier-first Layer 1 scope)_
-- [ ] **INTK-06**: Block purchases from non-compliant suppliers automatically (REJECTED status = purchase blocked)
+- [ ] **INTK-01** _(NOW, promoted 2026-04-17)_: Purchase requisition creation with configurable intake form (fields, categories, mandatory fields per tenant)
+- [ ] **INTK-02** _(NOW, promoted 2026-04-17)_: Approval workflow engine: multi-level, configurable per tenant (by amount, category, department, supplier risk)
+- [ ] **INTK-03** _(NOW, promoted 2026-04-17)_: Intake-first flow (a la Zip): any employee submits request, system routes to right approvers
+- [ ] **INTK-04** _(NOW, promoted 2026-04-17)_: Compliance check embedded in approval flow: supplier auto-checked when named in requisition, approver sees risk score
+- [ ] **INTK-05** _(LATER)_: Budget control per cost center with alerts on overspend — stays LATER (scoped out of Milestone v2.0)
+- [ ] **INTK-06** _(NOW, promoted 2026-04-17)_: Block purchases from non-compliant suppliers automatically (REJECTED status = purchase blocked)
 
 ---
 
-## MODULE 6: Sourcing (Layer 3) — Bounded Context: `Sourcing`
+## MODULE 6: Sourcing — Family: Source-to-Pay (Product) — Tag: LATER — Bounded Context: `Sourcing`
 
 _"Quem pode fornecer e a que preco?"_
 
@@ -204,19 +168,19 @@ _"Quem pode fornecer e a que preco?"_
 
 ---
 
-## MODULE 7 (slim): Contract Expiry Control (Layer 1 — added to current priority on 2026-04-12) — Bounded Context: `Contract`
+## MODULE 7 (slim): Contract Expiry Control — Family: Contract Lifecycle Management (Product) — Tag: NOW — Bounded Context: `Contract`
 
 _"O contrato com esse fornecedor está vencido?"_
 
-Slim slice added to current build after CEO review decision on 2026-04-12 to close Schulz pain point 6 (invoices historically paid on expired contracts). Full Module 7 CLM (AI extraction, PO/NF-e cross-check, renewal workflow) remains Layer 2.
+Slim slice added to current build after CEO review decision on 2026-04-12 to close Schulz pain point 6 (invoices historically paid on expired contracts). Full MODULE 7 CLM (AI extraction, PO/NF-e cross-check, renewal workflow) belongs to the same Contract Lifecycle Management product family but carries LATER tag until validated customer pull shifts it.
 
 - [ ] **CNTR-SLIM-01**: Contract upload with manual field entry — PDF/document upload, supplier link via CNPJ, vigência start/end dates, contract value, optional scope notes, attachment versioning. AI extraction of fields deferred to full CNTR-01.
 - [ ] **CNTR-SLIM-02**: Contract expiry alert via Vercel Cron + Vercel Queue daily job — configurable thresholds per tenant (defaults: 30, 14, 7 days before expiry); email notification to designated reviewers and supplier owner; alert repeats daily once expired until contract is renewed or archived
-- [ ] **CNTR-SLIM-03**: Contract status derived field (active/expiring/expired) visible as badge in supplier detail view and supplier list filter; reviewer sees block flag for expired contracts (real purchase enforcement via INTK-06 remains Layer 1 later)
+- [ ] **CNTR-SLIM-03**: Contract status derived field (active/expiring/expired) visible as badge in supplier detail view and supplier list filter; reviewer sees block flag for expired contracts (real purchase enforcement via INTK-06 lives in the Intake-to-Procure product, LATER tag)
 
 ---
 
-## MODULE 7 (full): Contract Management (Layer 2 / Layer 3 expansion) — Bounded Context: `Contract`
+## MODULE 7 (full): Contract Management — Family: Contract Lifecycle Management (Product) — Tag: LATER — Bounded Context: `Contract`
 
 _"O que foi acordado esta sendo cumprido?"_
 
@@ -227,19 +191,19 @@ _"O que foi acordado esta sendo cumprido?"_
 
 ---
 
-## MODULE 8: AP Automation (Layer 2) — Bounded Context: `AccountsPayable`
+## MODULE 8: AP Automation — Family: Procure-to-Pay (Product) — Tag: NOW (AP-01, AP-02 — promoted 2026-04-17 for Milestone v2.0) / LATER (AP-03, AP-04, AP-05) — Bounded Context: `AccountsPayable`
 
 _"A nota bate com o pedido e o recebimento?"_
 
-- [ ] **AP-01**: NF-e XML ingestion and parsing (national standard, per-state tax variations)
-- [ ] **AP-02**: 3-way match: PO vs NF-e XML vs goods receipt (quantities, prices, taxes, CNPJ)
-- [ ] **AP-03**: Tax calculation verification: ICMS, ISS, PIS, COFINS, IPI, and IBS/CBS (Reforma Tributaria)
-- [ ] **AP-04**: Payment approval workflow integrated with compliance status (block payment if supplier now non-compliant)
-- [ ] **AP-05**: PIX/Boleto payment integration or handoff to ERP payment module
+- [ ] **AP-01** _(NOW, promoted 2026-04-17)_: NF-e XML ingestion and parsing (national standard, per-state tax variations). MVP v2.0 path: customer-uploaded XML via drag-drop UI or email-to-parse inbox. Automated pull from Sefaz/ERP depends on INTG-02 (LATER) and is explicitly out of MVP v2.0.
+- [ ] **AP-02** _(NOW, promoted 2026-04-17)_: 3-way match: PO vs NF-e XML vs goods receipt (quantities, prices, taxes, CNPJ)
+- [ ] **AP-03** _(LATER)_: Tax calculation verification: ICMS, ISS, PIS, COFINS, IPI, and IBS/CBS (Reforma Tributaria) — stays LATER (scoped out of Milestone v2.0)
+- [ ] **AP-04** _(LATER)_: Payment approval workflow integrated with compliance status — stays LATER. Milestone v2.0 delivers a minimal payment-approval state reachable via AP-02 match outcome; full approval workflow deferred.
+- [ ] **AP-05** _(LATER)_: PIX/Boleto payment integration or handoff to ERP payment module — stays LATER
 
 ---
 
-## MODULE 9: Integration Ecosystem (Cross-layer) — Bounded Context: `Integration`
+## MODULE 9: Integration Ecosystem — Add-On — Tag: LATER (partial: TOTVS supplier sync INTG-02 may shift to NEXT after Milestone v1.0) — Bounded Context: `Integration`
 
 _"Como conecta com os sistemas que ja usamos?"_
 
@@ -253,9 +217,11 @@ _"Como conecta com os sistemas que ja usamos?"_
 
 ---
 
-## MODULE 10: AI Agents (Layer 3 / cross-layer intelligence) — Bounded Context: `Intelligence`
+## MODULE 10: AI Agents — Add-On — Tag: LATER — Bounded Context: `Intelligence`
 
 _"Decisoes inteligentes alem das regras deterministicas"_
+
+**Dual placement:** this MODULE hosts the sellable **AI Agents Add-On** in the catalog while AI-01 (Mastra kernel), AI-02 (RAG pipeline), and AI-06 (Promptfoo evals) are simultaneously referenced as the **AI Platform** shared kernel sub-area inside Platform. Requirement IDs remain canonical here; the Platform entry is a lens, not a separate bucket.
 
 - [ ] **AI-01**: Mastra AI framework integration: model routing (Mistral primary, Anthropic fallback), structured outputs, guardrails
 - [ ] **AI-02**: RAG pipeline with regulatory documents via pgvector (Lei 12.846, Reforma Tributaria, industry regulations)
@@ -266,16 +232,33 @@ _"Decisoes inteligentes alem das regras deterministicas"_
 
 ---
 
-## Platform (foundation, not a sellable module) — Shared Kernel
+## Platform (foundation, not a sellable module) — Shared Kernel — Tag: NOW
+
+Grouped in five sub-areas. Every PLAT-* requirement ID remains canonical.
+
+### Identity & Tenancy
 
 - [ ] **PLAT-01**: Multi-tenant with RLS (organization_id on every table, Supabase policies enforce isolation)
 - [ ] **PLAT-02**: Auth + RBAC: admin (configure rules, manage users, view all data), reviewer (operate homologation/compliance queues), and viewer (read reports, view suppliers)
 - [ ] **PLAT-03**: Organization onboarding wizard: company info -> invite team -> upload CSV -> first batch scan -> first risk report
+
+### Core Operations
+
 - [ ] **PLAT-04**: Dashboard with portfolio risk overview: total suppliers by risk level, pending reviews, recent status changes, risk distribution chart, trend over time
-- [ ] **PLAT-05**: Billing via Makerkit + Stripe for subscription management. Pricing is custom proposal per client (no public tiers). Stripe handles invoicing for the agreed contract value. Modules and supplier count determine the proposal, not self-serve tier selection.
+- [ ] **PLAT-05**: Billing via Makerkit + Stripe for subscription management. Pricing is custom proposal per client (no public tiers). Stripe handles invoicing for the agreed contract value. Modules and supplier count determine the proposal, not self-serve tier selection. _(Deferred out of Milestone v1.0 per PROJECT.md > Key Decisions.)_
+
+### Data Governance
+
 - [ ] **PLAT-06**: LGPD retention policy enforced at ingestion — raw third-party payloads retained 30 days maximum (purged by nightly job); summarized findings + decisions retained 7 years (Lei 12.846 alignment); document PDFs retained 7 years after supplier archived; every record tagged with `retention_class` at write; data subject request procedure defined and actionable via admin UI
+
+### Observability & Flags
+
 - [ ] **PLAT-07**: Observability baseline from day 1 — **split across PostHog (product layer) + Vercel Observability (infra layer)**. PostHog: product analytics funnels, feature flags (source of truth), error tracking via `captureException`, session replay on review workspace; Vercel Observability: runtime logs (pino-structured) tagged with organization_id + workflow_id + cnpj + actor, function metrics (duration, invocations, errors), cron job history. Metrics emitted: cache hit ratio per source, BigDataCorp call count + cost per tenant, REJECT/FLAG/APPROVE decision distribution, HITL queue depth, scraper success rate. Alerts wired through both: BigDataCorp 402/payment_required triggers paging, scraper consecutive failures >5, HITL queue backlog >24h, retention job failure. Runbook required per alert.
 - [ ] **PLAT-08**: Feature flags hybrid — PostHog is source of truth for flag definitions and targeting; `feature_flags_cache` table in Supabase is synced every 10 minutes via Vercel Cron and serves as fallback when PostHog is unavailable. Runtime reads hit the cache first for latency and resilience. Critical flags (rule_version_override, provider_enable_disable) must never silently default to off because of a PostHog outage.
+
+### AI Platform _(shared kernel lens over MODULE 10)_
+
+- AI-01 (Mastra kernel), AI-02 (RAG pipeline), AI-06 (Promptfoo evals) are referenced here as the shared AI kernel. Their canonical IDs live inside MODULE 10 (AI Agents Add-On); this entry is a lens, not a separate bucket. When a product or add-on needs AI capability, it consumes the AI Platform kernel rather than owning it.
 
 ---
 
@@ -295,92 +278,76 @@ _"Decisoes inteligentes alem das regras deterministicas"_
 
 ---
 
-## Layer Summary
+## Catalog + Priority Summary
 
 ```
-Layer 1 — I2P + Compliance
-  Current build priority:
-    1. Compliance Intelligence
-    2. Supplier Management
-    3. Supplier Onboarding & Homologation
-    7. Contract Expiry Control (slim) — added 2026-04-12
-    Platform
-  Later inside Layer 1:
-    5. Intake & Approval
+Products (5 core families):
+  Suppliers & Risk                    — MODULE 1, 2, 3
+  Intake-to-Procure                   — MODULE 5
+  Contract Lifecycle Management       — MODULE 7-slim, MODULE 7-full
+  Procure-to-Pay                      — MODULE 8
+  Source-to-Pay                       — MODULE 6
 
-Layer 2 — P2P
-    4. Spend Insights
-    7. Contract Management (full)
-    8. AP Automation
-    9. Integration Ecosystem
+Add-Ons (sellable independently):
+  Spend Insights                      — MODULE 4
+  AI Agents                           — MODULE 10 (also lens: Platform > AI Platform)
+  Integrations Ecosystem              — MODULE 9
 
-Layer 3 — S2P
-    6. Sourcing
-   10. AI Agents / Intelligence layer
+Platform (shared kernel, not sellable, 5 sub-areas):
+  Identity & Tenancy                  — PLAT-01, PLAT-02, PLAT-03
+  Core Operations                     — PLAT-04, PLAT-05
+  Data Governance                     — PLAT-06
+  Observability & Flags               — PLAT-07, PLAT-08
+  AI Platform                         — lens over MODULE 10 AI-01, AI-02, AI-06
 ```
 
-Modules and layers are modular. The current customer scope can adopt the supplier-first Layer 1 slice without adopting buyer-side intake, P2P, or broader S2P capabilities.
+```
+Priority tags (orthogonal, move with validated pull):
+  NOW:   MODULE 1, 2, 3, 7-slim, 5-partial (INTK-01/02/03/04/06), 8-partial (AP-01/02) + Platform PLAT-01..08
+  NEXT:  (empty until next milestone names validated pull)
+  LATER: MODULE 4, 5-partial (INTK-05), 6, 7-full, 8-partial (AP-03/04/05), 9, 10
+  OUT:   Global Payments, Vendor Cards, Mobile, Multi-country, Custom ML, Virtual Cards
+```
+
+Catalog is modular: customer scope can adopt any single product or add-on independently. Catalog structure is stable; priority tags shift as validated customer pull decides what ships next. The current NOW scope preserves the supplier-first wedge as the GTM entry without closing doors on the rest of the catalog.
 
 ---
 
 ## Traceability
 
-Each Milestone v1.0 requirement maps to exactly one phase in `.planning/ROADMAP.md`. Product module requirements (`MODULE 1-10`, Platform) remain unmapped at this milestone — they will be mapped during their own milestone roadmaps.
+Milestone v1.0 Go-Live Foundation requirements are archived — full traceability in [`milestones/v1.0-REQUIREMENTS.md`](./milestones/v1.0-REQUIREMENTS.md). Product module requirements (`MODULE 1-10`, Platform) are scoped to Milestone v2.0+ — phase mapping lives in `.planning/ROADMAP.md > Milestone v2.0` (currently draft, pending `/gsd-discuss-phase` + `/gsd-plan-phase`).
 
-### Milestone v1.0 Go-Live Foundation — Phase Mapping
+### Product Module Requirements (to be mapped in Milestone v2.0 planning)
 
-| Requirement | Layer / Scope | Phase | Status |
-|-------------|---------------|-------|--------|
-| SUPA-01 | Milestone v1.0 / SUPA | Phase 1 | Done (2026-04-14) |
-| SUPA-02 | Milestone v1.0 / SUPA | Phase 1 | Done (2026-04-14) |
-| SUPA-03 | Milestone v1.0 / SUPA | Phase 4 | Pending |
-| SUPA-04 | Milestone v1.0 / SUPA | Phase 4 | Pending |
-| SUPA-05 | Milestone v1.0 / SUPA | Phase 1 | Done (2026-04-14) |
-| AUTH-01 | Milestone v1.0 / AUTH | Phase 3 | Pending |
-| AUTH-02 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| AUTH-03 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| AUTH-04 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| AUTH-05 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| AUTH-06 | Milestone v1.0 / AUTH | Phase 3 | Pending |
-| AUTH-07 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| AUTH-08 | Milestone v1.0 / AUTH | Phase 4 | Pending |
-| ENV-01 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
-| ENV-02 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
-| ENV-03 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
-| ENV-04 | Milestone v1.0 / ENV | Phase 4 | Pending |
-| ENV-05 | Milestone v1.0 / ENV | Phase 2 | Done (2026-04-14) |
-| DEPLOY-01 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
-| DEPLOY-02 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
-| DEPLOY-03 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
-| DEPLOY-04 | Milestone v1.0 / DEPLOY | Phase 3 | Pending |
-| DEPLOY-05 | Milestone v1.0 / DEPLOY | Phase 3 | Pending |
-| DEPLOY-06 | Milestone v1.0 / DEPLOY | Phase 2 | Done (2026-04-14) |
-| LEGAL-01 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
-| LEGAL-02 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
-| LEGAL-03 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
-| LEGAL-04 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
-| LEGAL-05 | Milestone v1.0 / LEGAL | Phase 5 | Pending |
-| OBS-01 | Milestone v1.0 / OBS | Phase 5 | Pending |
-| OBS-02 | Milestone v1.0 / OBS | Phase 5 | Pending |
-| OBS-03 | Milestone v1.0 / OBS | Phase 5 | Pending |
-| OBS-04 | Milestone v1.0 / OBS | Phase 5 | Pending |
-| OBS-05 | Milestone v1.0 / OBS | Phase 5 | Pending |
-
-### Product Module Requirements (unmapped at this milestone)
-
-Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is deferred. v1.0 Go-Live Foundation is platform readiness, orthogonal to product features.
+Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is produced during Milestone v2.0 phase planning. Milestone v2.0 scopes 27 distinct module reqs for MVP v0 (see `ROADMAP.md > Milestone v2.0 > Coverage`).
 
 **Coverage:**
-- Product requirements total: 90 (was 80; +1 COMP-DATA-12, +1 COMP-ERR-01, +2 SUPP-07/08, +3 CNTR-SLIM-01/02/03, +3 PLAT-06/07/08)
-- Layer 1 current priority: MODULE 1 (30: 28 + COMP-DATA-12 + COMP-ERR-01) + MODULE 2 (8: 6 + SUPP-07 + SUPP-08) + MODULE 3 current scope (4: ONBD-01..04) + MODULE 7 slim (3: CNTR-SLIM-01..03) + Platform (8: 5 + PLAT-06 + PLAT-07 + PLAT-08) = 53
-- Layer 1 later: MODULE 3 later scope (1: ONBD-05) + MODULE 5 (6) = 7
-- Layer 2: MODULE 4 (4) + MODULE 7 full (4) + MODULE 8 (5) + MODULE 9 operational items (4: INTG-02, INTG-03, INTG-05, INTG-07) = 17
-- Layer 3 / cross-layer expansion: MODULE 6 (4) + MODULE 9 strategic items (3: INTG-01, INTG-04, INTG-06) + MODULE 10 (6) = 13
-- Cross-check: 53 + 7 + 17 + 13 = 90
+- Product requirements total: 90 (unchanged — only priority tags moved on 2026-04-17)
+- NOW (Suppliers & Risk product + Contract Lifecycle Management slim slice + Intake-to-Procure partial + Procure-to-Pay partial + Platform):
+  - MODULE 1 (30: 28 + COMP-DATA-12 + COMP-ERR-01)
+  - MODULE 2 (8: 6 + SUPP-07 + SUPP-08)
+  - MODULE 3 current scope (4: ONBD-01..04)
+  - MODULE 7-slim (3: CNTR-SLIM-01..03)
+  - MODULE 5 partial promoted 2026-04-17 (5: INTK-01, INTK-02, INTK-03, INTK-04, INTK-06)
+  - MODULE 8 partial promoted 2026-04-17 (2: AP-01, AP-02)
+  - Platform (8: PLAT-01..08)
+  - **NOW subtotal = 60** (was 53 pre-2026-04-17)
+- LATER — catalog-visible, volume by product/add-on:
+  - Suppliers & Risk later (MODULE 3 later scope, 1: ONBD-05) = 1
+  - Intake-to-Procure later (MODULE 5, 1: INTK-05) = 1 (was 6 pre-2026-04-17)
+  - Contract Lifecycle Management (MODULE 7-full, 4) = 4
+  - Procure-to-Pay later (MODULE 8, 3: AP-03, AP-04, AP-05) = 3 (was 5 pre-2026-04-17)
+  - Source-to-Pay (MODULE 6, 4) = 4
+  - Spend Insights Add-On (MODULE 4, 4) = 4
+  - AI Agents Add-On (MODULE 10, 6) = 6
+  - Integrations Ecosystem Add-On (MODULE 9, 7) = 7
+  - **LATER subtotal = 30** (was 37 pre-2026-04-17)
+- Cross-check: 60 (NOW) + 30 (LATER) = 90 ✓
 - Milestone v1.0 Go-Live Foundation (platform readiness, orthogonal to product modules): 34 (SUPA 5 + AUTH 8 + ENV 5 + DEPLOY 6 + LEGAL 5 + OBS 5)
-- Mapped to implementation priority: 34 (all Milestone v1.0 reqs mapped to phases in `.planning/ROADMAP.md`)
-- Unmapped: 90 product (deferred to product milestones)
+- Milestone v2.0 Supplier-First S2P MVP (product scope, drawn from the 60 NOW set): **27 distinct module reqs** scoped into MVP v0 (16 MOD 1 + 2 MOD 2 + 1 MOD 3 + 1 MOD 7-slim + 5 MOD 5 + 2 MOD 8) + 3 cross-cutting integration workstreams (GLUE-A PR lifecycle state machine, GLUE-B cross-context event model, GLUE-C audit trail cross-join) + inherited Platform (PLAT-01, PLAT-02, PLAT-04 from v1.0). The remaining 33 NOW reqs stay NOW but defer to later product milestones. See `.planning/ROADMAP.md > Milestone v2.0` for phase mapping.
+- Mapped to implementation priority: 34 (Milestone v1.0, all mapped) + 27 (Milestone v2.0, draft phase mapping in ROADMAP.md pending `/gsd-plan-phase`)
+- Unmapped: 33 NOW product reqs past MVP v2.0 (deferred to later milestones) + 30 LATER product reqs
 
 ---
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-14 — Phase 1 (SUPA-01, SUPA-02, SUPA-05) and Phase 2 (ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06) marked Done against `01-VERIFICATION.md` and `02-VERIFICATION.md`. AUTH-08 (invite-only signup lockdown) added during 2026-04-14 brainstorming surfacing the gap that Makerkit's public `/auth/sign-up` route is reachable without an invite token. 11/34 Milestone v1.0 reqs closed. Remaining 23 reqs split across Phase 3 (4), Phase 4 (9), Phase 5 (10). ENV-01 carries a documented `DIVERGENCIA-REFERENCIA` (hand-crafted reconciliation per D-01).*
+*Last updated: 2026-04-17 (PM) — Milestone v2.0 Supplier-First S2P MVP opened. MODULE 5 promotes 5 reqs (INTK-01/02/03/04/06) LATER → NOW; MODULE 8 promotes 2 reqs (AP-01, AP-02) LATER → NOW. INTK-05 stays LATER. AP-03/04/05 stay LATER. NOW subtotal 53 → 60; LATER subtotal 37 → 30. Total product reqs unchanged at 90. MVP v2.0 scope = 27 distinct module reqs + 3 cross-cutting integration workstreams (GLUE-A/B/C) + inherited Platform. Previous canonical rewrite preserved: Product Layers dropped in favor of Product Catalog + orthogonal priority axis; Contract Lifecycle Management family (MODULE 7-slim NOW + MODULE 7-full LATER); AI dual-placed (Add-On + Platform lens on MODULE 10 AI-01/02/06); Platform grouped into 5 sub-areas. Previous updates preserved: Phase 1/2/3 reqs Done (15/34 Milestone v1.0 complete); AUTH-08 added 2026-04-14; Phase 4 + 5.1 in verification (4 human actions pending). ENV-01 carries `DIVERGENCIA-REFERENCIA`.*

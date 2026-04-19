@@ -1,8 +1,8 @@
 # Domain Pitfalls
 
-**Domain:** Brazilian B2B supplier and procurement platform organized in 3 layers
-**Current implementation target:** supplier-first Layer 1
-**Updated:** 2026-04-12
+**Domain:** Brazilian B2B supplier and procurement platform organized as a catalog of 5 Products + 3 Add-Ons + Platform
+**Current NOW scope:** supplier-first wedge (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform)
+**Updated:** 2026-04-17
 **Overall Confidence:** MEDIUM-HIGH
 
 ---
@@ -109,11 +109,11 @@ Mistakes here create legal exposure, bad product direction, or expensive rework.
 
 ### 10. Scope Drift into Full P2P / S2P Too Early
 
-**What goes wrong:** later-layer ambitions contaminate the current build and make everything slower.
+**What goes wrong:** LATER-tagged catalog entries (Intake-to-Procure, Procure-to-Pay, Source-to-Pay, or Add-Ons) contaminate the NOW-tagged supplier-first slice and make everything slower.
 
 **Prevention:**
-1. Keep Layer 2 and Layer 3 visible, but do not let them redefine current priorities.
-2. Require a clear dependency or customer pull before moving later-layer features forward.
+1. Keep LATER-tagged products visible in the catalog for sales/investor storytelling, but do not let them redefine NOW priorities.
+2. Require a clear dependency or validated customer pull before shifting a tag from LATER to NEXT/NOW.
 
 ## Lower-Order Pitfalls
 
@@ -173,4 +173,4 @@ Vercel + worker infrastructure is still viable, but env/config discipline matter
 - `docs/benchmarks/Pivot/PIVOT-S2P-WORKFLOW-ANALYSIS.md`
 
 ---
-*Pitfalls realigned to the supplier-first Layer 1 canon on 2026-04-12*
+*Pitfalls realigned to the Product Catalog + priority-tag canon on 2026-04-17 (NOW-tagged supplier-first wedge).*

@@ -25,7 +25,7 @@ Before changing planning content, read in this order when relevant:
 Before stating that something is aligned:
 
 1. verify the heading or ID literally
-2. verify the scope still matches supplier-first Layer 1
+2. verify the scope still matches the NOW-tagged supplier-first wedge (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform)
 3. verify benchmark IDs against `BENCHMARK_PARITY.md`
 4. if there is a terminology mismatch, make it explicit rather than smoothing it over
 

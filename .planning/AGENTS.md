@@ -42,9 +42,9 @@ When citing or aligning with planning content:
 
 ## Scope Rules
 
-- Current build stays supplier-first inside Layer 1.
-- Buyer-side intake remains later inside Layer 1.
-- Layer 2 and Layer 3 remain visible but must not redefine the current build.
+- Current build (NOW tag) stays the supplier-first wedge: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations.
+- Intake-to-Procure, Procure-to-Pay, Source-to-Pay, full Contract Lifecycle Management, and the three Add-Ons remain visible in the catalog with LATER tag and must not redefine the NOW scope on their own.
+- Priority tags (NOW / NEXT / LATER / OUT-OF-SCOPE) move with validated customer pull; catalog structure is stable.
 - Stack decisions recorded in canon remain fixed until explicitly changed in `Key Decisions`.
 
 ---

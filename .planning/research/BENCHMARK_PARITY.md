@@ -37,10 +37,10 @@ Each feature row should answer:
 ## Canonical Positioning Notes
 
 - **Linkana** is the strongest benchmark for the current build scope: supplier management, homologation, document workflows, and supplier compliance operations in Brazil.
-- **Zip** is the strongest benchmark for later buyer-side intake/orchestration patterns inside Layer 1 and for longer-term suite expansion.
+- **Zip** is the strongest benchmark for buyer-side intake/orchestration (Intake-to-Procure product, LATER tag) and for longer-term full-suite packaging.
 - **Pivot** is the strongest benchmark for modular S2P structure, vendor management information architecture, and full-suite product packaging.
-- **Wonow** is organized in three layers: `Layer 1: I2P + Compliance`, `Layer 2: P2P`, and `Layer 3: S2P`.
-- **Current Wonow build priority:** supplier-first Layer 1 scope: supplier management, compliance intelligence, homologation, document control, alerts, and review workflows. Buyer-side intake and approval remain later inside Layer 1.
+- **Wonow** is organized as a catalog of five core products (Suppliers & Risk, Intake-to-Procure, Contract Lifecycle Management, Procure-to-Pay, Source-to-Pay), three Add-Ons (Spend Insights, AI Agents, Integrations Ecosystem), and a shared Platform (Identity & Tenancy, Core Operations, Data Governance, Observability & Flags, AI Platform). Every catalog entry carries an orthogonal priority tag (NOW / NEXT / LATER / OUT-OF-SCOPE).
+- **Current Wonow build priority (NOW tag):** Suppliers & Risk family (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations (PLAT-01..08). Supplier-first wedge remains the GTM entry; Intake-to-Procure, Procure-to-Pay, Source-to-Pay, and the three Add-Ons carry LATER tag and can shift to NOW/NEXT on validated customer pull.
 - **Pivot Brazil claim:** the official Pivot site currently lists `Sao Paulo, Brazil` in site chrome/footer on product pages. That is enough to say the site signals Brazil presence. It is **not** enough to claim local customers, local team depth, or meaningful Brazil localization without further evidence.
 
 ---
@@ -49,7 +49,7 @@ Each feature row should answer:
 
 | feature_key | category | what_it_does | evidence | evidence_confidence | wonow_status | wonow_module | notes |
 |---|---|---|---|---|---|---|---|
-| LNK-SRM-01 | Supplier management | SRM platform for supplier onboarding, document verification, and compliance monitoring | [linkana.com/en/](https://www.linkana.com/en/) | high | now | Modules 1-3 | Closest current benchmark for supplier-first Layer 1 scope. |
+| LNK-SRM-01 | Supplier management | SRM platform for supplier onboarding, document verification, and compliance monitoring | [linkana.com/en/](https://www.linkana.com/en/) | high | now | Modules 1-3 — Suppliers & Risk family | Closest current benchmark for the NOW-tagged Suppliers & Risk product. |
 | LNK-ONB-01 | Homologation | Supplier qualification and onboarding workflow | [linkana.com/en/](https://www.linkana.com/en/) | high | now | Module 3 `Onboarding` | Strong benchmark for internal homologation flow and later supplier portal depth. |
 | LNK-PROF-01 | Supplier records | Universal supplier profiles / supplier data centralization | [linkana.com/en/](https://www.linkana.com/en/) | medium | now | Module 2 `Supplier` | Relevant to centralized supplier record, status, and review history. |
 | LNK-COMP-01 | Compliance monitoring | Compliance checks and ongoing supplier monitoring | [linkana.com/en/](https://www.linkana.com/en/) | high | now | Modules 1-3 | Strong current-scope benchmark; Wonow should localize with its own data and rules engine. |
@@ -59,8 +59,8 @@ Each feature row should answer:
 
 | feature_key | category | what_it_does | evidence | evidence_confidence | wonow_status | wonow_module | notes |
 |---|---|---|---|---|---|---|---|
-| ZIP-INTAKE-01 | Intake / orchestration | Intake-to-pay front door for purchase requests, upstream capture, approvals, sourcing, PO, AP flow | [ziphq.com/solutions/intake-to-pay](https://ziphq.com/solutions/intake-to-pay) | high | planned | Module 5 `Procurement` | Later inside Layer 1 and beyond; not current supplier-first scope. |
-| ZIP-PROC-01 | Intake / orchestration | Early spend visibility through intuitive intake and AI-assisted approvals | [ziphq.com/solutions/procurement](https://ziphq.com/solutions/procurement) | high | planned | Module 5 `Procurement` | Later inside Layer 1 once supplier-first scope lands. |
+| ZIP-INTAKE-01 | Intake / orchestration | Intake-to-pay front door for purchase requests, upstream capture, approvals, sourcing, PO, AP flow | [ziphq.com/solutions/intake-to-pay](https://ziphq.com/solutions/intake-to-pay) | high | planned | Module 5 `Procurement` — Intake-to-Procure family | LATER tag; shifts from LATER to NOW/NEXT on validated customer pull, not on supplier-first slice completion alone. |
+| ZIP-PROC-01 | Intake / orchestration | Early spend visibility through intuitive intake and AI-assisted approvals | [ziphq.com/solutions/procurement](https://ziphq.com/solutions/procurement) | high | planned | Module 5 `Procurement` — Intake-to-Procure family | LATER tag; reuses the Intake-to-Procure product family benchmark. |
 | ZIP-SRC-01 | Sourcing | RFx management, supplier response comparison, weighted scoring, audit trail | [ziphq.com/products/sourcing](https://ziphq.com/products/sourcing) | high | planned | Module 6 `Sourcing` | Direct parity target for V2 sourcing. |
 | ZIP-SUP-01 | Supplier onboarding | AI-powered supplier portal, automated risk checks, centralized supplier records, ERP supplier creation | [ziphq.com/products/supplier-onboarding](https://ziphq.com/products/supplier-onboarding) | high | planned | Module 3 `Onboarding` | Strong portal-depth benchmark, but broader than the current internal homologation-first scope. |
 | ZIP-RISK-01 | Supplier risk | Vendor due diligence, centralized risk repository, automated third-party risk workflows | [ziphq.com/blog/introducing-risk-orchestration](https://ziphq.com/blog/introducing-risk-orchestration) | high | now | Modules 1-3 | Current-scope benchmark for risk workflow patterns; Wonow differentiates with Brazil-native compliance and fiscal rules. |
@@ -76,7 +76,7 @@ Each feature row should answer:
 
 | feature_key | category | what_it_does | evidence | evidence_confidence | wonow_status | wonow_module | notes |
 |---|---|---|---|---|---|---|---|
-| PIV-INTAKE-01 | Intake / orchestration | Intake-to-procure flow for requests from anywhere, centralized communication, high adoption | [pivotapp.ai/product/intake-to-procure](https://www.pivotapp.ai/product/intake-to-procure) | high | planned | Module 5 `Procurement` | Later inside Layer 1 after supplier-first current scope. |
+| PIV-INTAKE-01 | Intake / orchestration | Intake-to-procure flow for requests from anywhere, centralized communication, high adoption | [pivotapp.ai/product/intake-to-procure](https://www.pivotapp.ai/product/intake-to-procure) | high | planned | Module 5 `Procurement` — Intake-to-Procure family | LATER tag; direct benchmark for the Intake-to-Procure product once NOW-tagged. |
 | PIV-APPROVAL-01 | Approval workflow | Configurable approvals with delegation, mobile usage, Slack/Teams visibility, stack integrations | [pivotapp.ai/product/approval-workflows](https://www.pivotapp.ai/product/approval-workflows) | high | planned | Module 5 `Procurement` | Later buyer-side workflow reference, not current build scope. |
 | PIV-VENDOR-01 | Vendor portal | Self-service onboarding, vendor repository, invoice upload, contract hub | [pivotapp.ai/product/vendor-portal](https://www.pivotapp.ai/product/vendor-portal) | high | planned | Module 3 `Onboarding` | Strong benchmark for later supplier-facing depth; current scope is more internal-first. |
 | PIV-RISK-01 | Vendor risk | Custom risk scoring with third-party database integrations and onboarding workflows | [pivotapp.ai/product/vendor-risk-assessment](https://www.pivotapp.ai/product/vendor-risk-assessment) | high | now | Modules 1-3 | Current-scope benchmark for supplier record + risk patterns. Wonow localizes with Brazil-native signals. |
@@ -124,7 +124,7 @@ Each feature row should answer:
 - International supplier network assumptions
 - Multi-country compliance
 - Enterprise-wide low-code integration studio
-- Full buyer-side orchestration before the supplier-first Layer 1 slice is proven
+- Full buyer-side orchestration before the NOW-tagged Suppliers & Risk slice is proven
 
 ## Sync Checklist
 

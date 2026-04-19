@@ -1,44 +1,46 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-status: executing
-last_updated: "2026-04-14T23:30:00.000Z"
-last_activity: 2026-04-14
+milestone: v2.0
+milestone_name: Supplier-First S2P MVP
+status: planning
+last_updated: "2026-04-17T23:00:00.000Z"
+last_activity: 2026-04-17
 progress:
   total_phases: 5
-  completed_phases: 3
-  total_plans: 12
-  completed_plans: 12
-  percent: 60
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Wonow — Planning State
 
-**Last activity:** 2026-04-14 — Phase 4 (Auth URLs + 6 templates PT-BR + Resend SMTP + DB webhook via Management API) and Phase 5.1 (PostHog plugin + monitoring env + `_test-error` route) both **in execution** — skeletons and infra applied; commits `7e464aac`, `ea19ae13`, `b5dbda3b` plus follow-ups `e7bf3a06`, `6c88d6b8` landed in `origin/main`. Human verification still pending (cross-browser PKCE, webhook 401 curl, Vercel build-failure alert, PostHog insight). AUTH-08 (invite-only signup lockdown) added to REQUIREMENTS (Phase 4; coverage 33→34).
+**Last activity:** 2026-04-17 — **Milestone v1.0 Go-Live Foundation closed.** Archive landed at `.planning/milestones/v1.0-ROADMAP.md` + `.planning/milestones/v1.0-REQUIREMENTS.md`; shipped entry in `.planning/MILESTONES.md`. ROADMAP.md collapsed v1.0 into `<details>` summary linking to archive; REQUIREMENTS.md removed the v1.0 infrastructure section (product-module reqs stay active). Phase 4 + 5.1 user-attested complete (evidence paste into VERIFICATION.md deferred as acknowledged gap). Canon switched to **Milestone v2.0 Supplier-First S2P MVP — status `planning`**. Earlier the same day: RegTech+API positioning locked; MODULE 5 (5 reqs) + MODULE 8 (2 reqs) promoted LATER → NOW; BigDataCorp standby + DATA_PROVIDERS.md research (desk pass complete — SERPRO CNPJ API + Portal da Transparência as provisional primary; idwall skipped; Jusbrasil secondary only if DataJud gap appears); Full Vercel-native with CPTO-judgment migration trigger; ICP dual framing; Milestone v2.1 Public API Layer added as teaser.
 
 ## Current Position
 
-Phase: 04 + 5.1 — IN PROGRESS (verification pending)
+Milestone: **v2.0 Supplier-First S2P MVP — PLANNING**
 
-- **Milestone:** v1.0 Go-Live Foundation
-- **Phases active:** 4 (Auth URLs + Email Templates + Resend SMTP + DB Webhook) and 5.1 (Observability + Alerts)
-- **Plan:** `04-PLAN.md` + `5.1-PLAN.md` (skeletons landed); `04-RUNBOOK.md` + `5.1-RUNBOOK.md` carry the step-by-step.
-- **Status:** Infra applied via Supabase Management API + Vercel REST API + local migrations (see `.planning/HANDOFF.md` for the full inventory). What remains: 4 human verification actions (cross-browser PKCE test, webhook 401/500 curl, Vercel build-failure alert, PostHog insight/alert on webhook errors). `04-PHASE_LOG.md` and `5.1-PHASE_LOG.md` will be generated after VERIFICATION evidence lands.
-- **Resume file:** `.planning/HANDOFF.md` (source of truth for work in flight).
+- **Milestone:** v2.0 Supplier-First S2P MVP
+- **Phases (draft):** 5 coarse phases — (1) Platform Integration Foundations, (2) Compliance Rules Engine v0, (3) Intake + Approval Workflow, (4) AP + NF-e 3-way Match, (5) Schulz Pilot Onboarding + Commercial Validation Gate.
+- **Plan:** none yet — `/gsd-discuss-phase` for Phase 1 is the next step.
+- **Status:** Canon edits landed; pre-MVP research (`DATA_PROVIDERS.md`) desk pass complete; provider lock pending SERPRO commercial quote.
+- **Resume file:** `.planning/ROADMAP.md > Milestone v2.0` + this STATE.md.
 - **Discuss mode:** `discuss` (per `.planning/config.json`) — each phase must start with `/gsd-discuss-phase` before planning.
-- **Research mode:** this milestone skipped upfront research because `docs/going-to-production/` is treated as the canonical source.
+- **Research mode:** DATA_PROVIDERS.md landed as pre-MVP research blocker; further research happens per phase.
 - **Model profile:** `quality`.
 
 ## Accumulated Context
 
 ### Canonical sources
 
-- `.planning/PROJECT.md` — product identity, layers, current build, key decisions, current milestone.
-- `.planning/REQUIREMENTS.md` — module map and v1.0 Go-Live Foundation requirement IDs.
-- `.planning/ROADMAP.md` — phase-by-phase plan for milestone v1.0 (5 phases + Phase 5.1, with Phase 5 deferred; 29/34 reqs active, 5/34 deferred after AUTH-08 addition on 2026-04-14).
-- `.planning/research/` — domain research (from the initial project bootstrap; unchanged this milestone).
-- `docs/going-to-production/` — Makerkit production checklist; canonical source for this milestone's implementation patterns.
+- `.planning/PROJECT.md` — product identity, catalog, current build, key decisions, current milestone (now v2.0 Supplier-First S2P MVP, planning).
+- `.planning/REQUIREMENTS.md` — product module map (MODULE 1-10 + Platform) + priority tags. v1.0 infrastructure reqs archived to `.planning/milestones/v1.0-REQUIREMENTS.md`.
+- `.planning/ROADMAP.md` — multi-milestone roadmap. v1.0 collapsed into `<details>` block + archive link; v2.0 draft (5 phases) active; v2.1 teaser.
+- `.planning/MILESTONES.md` — shipped version history (v1.0 first entry, 2026-04-17).
+- `.planning/milestones/v1.0-ROADMAP.md` + `v1.0-REQUIREMENTS.md` — frozen archive of v1.0.
+- `.planning/research/` — domain research. `DATA_PROVIDERS.md` added 2026-04-17 as pre-MVP blocker (desk research pass complete).
+- `docs/going-to-production/` — Makerkit production checklist (used for v1.0; remains canonical pattern source).
 
 ### Confirmed environment inputs (2026-04-13)
 
@@ -60,16 +62,21 @@ Phase: 04 + 5.1 — IN PROGRESS (verification pending)
 
 ### Pending user inputs
 
-- **Cross-browser PKCE signup test (Phase 4 SC 3)** — runbook em `04-RUNBOOK.md § 8`; exige humano com 2 browsers + inbox.
-- **Webhook 2xx validation (Phase 4 SC 5)** — disparar `DELETE` controlado (ou trigger manual via Supabase Dashboard) e verificar Vercel runtime log `/api/db/webhook` 200.
-- **Vercel build-failure alert (Phase 5.1 SC 4)** — configurar via `https://vercel.com/spheres-projects-6c59afd1/wonow/settings/notifications` ou REST API; validar com syntax error throwaway.
-- **PostHog Insight + alert para webhook 401/500 (Phase 5.1 SC 5)** — Dashboard PostHog; insight em `$exception` com `url icontains /api/db/webhook`, threshold >0 em 30min.
+_(empty — all 4 Phase 4 + 5.1 verification actions user-attested complete on 2026-04-17; see Resolved user inputs below for the attestation and the known evidence-paste gap.)_
 
 ### Resolved user inputs
 
 - **2026-04-13 — Canonical host for `wonow.company` = apex (`wonow.company`)**. Rationale: shorter URL, modern SaaS B2B convention, better cross-subdomain cookie posture for later `app.wonow.company` / `api.wonow.company`. `www.wonow.company` serves a redirect to apex (Vercel default returns HTTP 307; ROADMAP literal said 301/308 — DIVERGENCIA-REFERENCIA recorded in `03-VERIFICATION.md`). This decision binds AUTH-01, DEPLOY-04, DEPLOY-05, and the value of `NEXT_PUBLIC_SITE_URL` (`https://wonow.company`, no trailing slash).
 - **2026-04-14 — Decision C2: Phase 5 split.** OBS-01..05 promoted to **Phase 5.1** (active, ships in v1.0); LEGAL-01..05 + branding remain labelled **Phase 5** but are **deferred** out of v1.0. ROADMAP coverage map at the time of the decision: 28 active + 5 deferred = 33 total; subsequently updated to 29 active + 5 deferred = 34 total after AUTH-08 was added on 2026-04-14.
 - **2026-04-14 — DMARC at apex omitted for v1.0**. Resend verification did not require it; deferred to a follow-up hardening milestone (`p=none` → `quarantine` → `reject` progression). Recorded in `03-CONTEXT.md § Decisions > Resend DNS Scope`.
+- **2026-04-17 — RegTech + API positioning (locked).** Wonow = RegTech with API layer. Compliance-depth + PT-BR tax-depth + mid-market TCO is the differentiator; S2P is the enabler. Public API ships Milestone v2.1; Milestone v2.0 architecture must be API-ready (hexagonal services, typed schemas, domain events, `service-builder` skill). Competitive set extended to include RegTech peers (idwall, Serasa Experian Data, Jusbrasil, Truora, Belvo). Key Decision row + Competitive moats #5 in PROJECT.md.
+- **2026-04-17 — Milestone v2.0 "Supplier-First S2P MVP" opened.** MODULE 5 promotes 5 reqs (INTK-01/02/03/04/06) LATER → NOW; MODULE 8 promotes 2 reqs (AP-01, AP-02) LATER → NOW; INTK-05, AP-03/04/05 stay LATER. NOW 53 → 60; LATER 37 → 30. 27-req MVP v0 scope + 3 cross-cutting integration workstreams (GLUE-A/B/C) + inherited Platform (PLAT-01, PLAT-02, PLAT-04). Full mapping in ROADMAP.md > Milestone v2.0.
+- **2026-04-17 — BigDataCorp PRIMARY → ON STANDBY.** Commercial contact not available; pre-MVP research task `.planning/research/DATA_PROVIDERS.md` evaluates Serpro Receita API, portal TCU CEIS/CNEP API, idwall API, Jusbrasil API. DataProvider Interface pattern (canon) abstracts provider — swap via config, not refactor. Supersedes 2026-04-12 "BigDataCorp SLA validation blocks provider implementation start" decision. Rollback: if no viable alternative emerges, MVP re-scopes to Approach D (skateboard + services). Risk accepted: unit economics measured at first paid customer, not pre-build.
+- **2026-04-17 — Background infra = Full Vercel-native; Inngest migration trigger = CPTO judgment.** Supersedes 2026-04-12 quantitative triggers (>100 HITL concurrent, batch >14min). Stack stays single-vendor until CPTO recognizes a cost/throughput signal that warrants migration. PLAT-07 observability baseline surfaces the signals.
+- **2026-04-17 — ICP dual framing.** Platform/API layer (v2.1+): horizontal, any vertical. UI-S2P product (v2.0): vertical lock is evidence-driven, decided at end of Phase 2 based on Rhauane's top 3-5 warm-network contacts. ICP size ceiling flexes to include enterprise design partners (e.g., Schulz) case-by-case; enterprise-only features only enter via mid-market customer-pull (2026-04-12 Schulz governance rule preserved).
+- **2026-04-17 — Phase 4 + 5.1 close option (a) chosen.** The 4 pending human verification actions (cross-browser PKCE, webhook 2xx curl, Vercel build-failure alert, PostHog webhook-failure insight) **must close before Milestone v2.0 Phase 1 opens** — not deferred. User + Vinicius Yan own closure this week. Once VERIFICATION evidence lands in `04-VERIFICATION.md` + `5.1-VERIFICATION.md`, run `/gsd-complete-milestone` for v1.0, then `/gsd-discuss-phase` for v2.0 Phase 1.
+- **2026-04-17 (late) — Phase 4 + 5.1 verification: user-attested complete.** All four human actions (cross-browser PKCE, webhook 2xx, Vercel build-failure alert, PostHog webhook-failure insight) marked done per user statement. Frontmatter advanced to `completed_phases: 5 / percent: 100 / status: ready-to-complete`. **Documentation gap acknowledged:** `04-VERIFICATION.md` and `5.1-VERIFICATION.md` still carry the `[PASTE EVIDENCE]` placeholders (timestamps, screenshot refs, curl outputs). This is a known TODO — evidence paste deferred with user's explicit attestation as the interim closure signal. If a future audit needs the original logs, user + Vinicius Yan retain them; STATE.md records the attestation here as the auditable trail for now.
+- **2026-04-17 — DATA_PROVIDERS.md desk research completed.** Provisional selection: SERPRO CNPJ API Query (primary for Receita data, contingent on ≤ R$0.03/query quote + ≤ 10 business days access); Portal da Transparência API (primary for CEIS/CNEP sanctions, free, 90 rpm day / 300 rpm night, self-service email auth); CNJ DataJud Público (primary for processos judiciais, free); Jusbrasil secondary only if Schulz pilot exposes gap; idwall skipped for MVP v2.0 (cost/sales-cycle mismatch); BigDataCorp remains standby. Supplementary free sources catalogued (brasilapi, receitaws, OFAC SDN file sync). Decision rationale + rollback trigger recorded in `.planning/research/DATA_PROVIDERS.md`. Formal PROJECT.md Key Decision row will land after the SERPRO commercial contact either confirms price or triggers rollback.
 
 ### Verified Vercel state (2026-04-13, via CLI 48.9.0; refreshed 2026-04-14 via 51.1.0)
 
@@ -122,28 +129,34 @@ Phase: 04 + 5.1 — IN PROGRESS (verification pending)
 
 ## Milestone Progress
 
-**v1.0 Go-Live Foundation — 3/5 active phases complete; Phases 4 + 5.1 in progress (verification pending); Phase 5 deferred.**
+**Milestone v2.0 Supplier-First S2P MVP — 0/5 phases started. Planning.**
 
-| Phase | Requirements | Status |
-|-------|--------------|--------|
-| 1. Supabase Production Schema | SUPA-01, SUPA-02, SUPA-05 (3) | Complete |
-| 2. Local Env Baseline + Vercel Project + Preview Pipeline | ENV-01, ENV-02, ENV-03, ENV-05, DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-06 (8) | Complete |
-| 3. Custom Domain + Canonical Host + Resend DNS | AUTH-01, AUTH-06, DEPLOY-04, DEPLOY-05 (4) | Complete (retroactive, 2026-04-14) |
-| 4. Auth URLs + Email Templates + Resend SMTP + DB Webhook | AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-07, AUTH-08, ENV-04, SUPA-03, SUPA-04 (9) | In progress (verification pending) |
-| 5.1. Observability + Alerts (OBS-only) | OBS-01, OBS-02, OBS-03, OBS-04, OBS-05 (5) | In progress (verification pending) |
-| 5. Legal + Branding | LEGAL-01..05 (5) | **Deferred (Decision C2)** |
+| Phase | Focus | Status |
+|-------|-------|--------|
+| 1. Platform Integration Foundations | Auth+RBAC hardening, PR state machine (GLUE-A), event bus (GLUE-B), audit cross-join (GLUE-C), DataProvider pkg scaffolding | Not started (awaiting `/gsd-discuss-phase`) |
+| 2. Compliance Rules Engine v0 | 16 MOD 1 reqs + data provider wiring (Serpro + Portal da Transparência + CNJ DataJud per DATA_PROVIDERS.md) + HITL queue | Not started (depends on Phase 1) |
+| 3. Intake + Approval Workflow | 5 MOD 5 reqs + supplier CRUD (SUPP-01/02) + homologation workspace (ONBD-01) + compliance gate wiring | Not started (depends on Phase 2) |
+| 4. AP + NF-e 3-way Match | AP-01 (manual XML upload) + AP-02 (3-way match) + contract upload (CNTR-SLIM-01) | Not started (depends on Phase 3) |
+| 5. Schulz Pilot + Gate 2 Commercial Validation | Pilot deploy, 5 real PRs end-to-end, renewal / LOI | Not started (depends on Phase 4) |
 
-Coverage: 29/34 active + 5/34 deferred = 34/34 total.
+Coverage (v2.0 MVP v0): 27 distinct module reqs + 3 cross-cutting integration workstreams (GLUE-A/B/C) + inherited Platform (PLAT-01, PLAT-02, PLAT-04 from v1.0). Full details in `.planning/ROADMAP.md > Milestone v2.0`.
+
+**Previous milestone** — v1.0 Go-Live Foundation shipped 2026-04-17 (29/34 infrastructure reqs closed; LEGAL-01..05 deferred). Archive in `.planning/milestones/v1.0-ROADMAP.md`.
 
 ## Next Step
 
-Complete **Phase 4 + 5.1 VERIFICATION** (see `.planning/HANDOFF.md` para o runbook completo). Infra já está aplicada; o que falta são 4 ações humanas:
+**Milestone v1.0 fechado 2026-04-17. Milestone v2.0 Supplier-First S2P MVP agora ativo em `planning`.**
 
-1. **Phase 4 SC 3 — cross-browser PKCE signup test.** Sign up em browser A, abrir confirmation email em browser B; confirmar fluxo `token_hash` sem PKCE failure e remetente `noreply@wonow.company`.
-2. **Phase 4 SC 5 — webhook 2xx.** `DELETE FROM public.subscriptions WHERE id = 'test-fake-id';` via SQL console e verificar Vercel runtime log `/api/db/webhook` = 200. Em seguida: `curl -X POST https://wonow.company/api/db/webhook -H 'X-Supabase-Event-Signature: WRONG' -d '{...}'` → 401 esperado.
-3. **Phase 5.1 SC 3 — test error surface.** `curl -i https://wonow.company/api/test-error` → 500; verificar PostHog Activity → Errors em até 5min. (Rota estava como `_test-error` mas Next.js trata `_` como private folder; renomeada 2026-04-15. Aguarda deploy.)
-4. **Phase 5.1 SC 4 — build-failure alert.** Branch throwaway com syntax error → push → Vercel build falha → e-mail alert chega.
-5. **Phase 5.1 SC 5 — PostHog Insight + alert** filtrado em `$exception` com `url icontains /api/db/webhook`, threshold >0 em 30min.
-6. **AUTH-08 lockdown** — aplicar `disable_signup=true` via Management API + UI redirect em `/auth/sign-up` (ver runbook a definir dentro de `04-RUNBOOK.md`).
+### ▶ Next up: `/gsd-discuss-phase` para Milestone v2.0 Phase 1 (Platform Integration Foundations)
 
-Após evidência em `04-VERIFICATION.md` + `5.1-VERIFICATION.md`, gerar `04-PHASE_LOG.md` + `5.1-PHASE_LOG.md` e atualizar frontmatter desta STATE.md (`completed_phases 3 → 5`, `percent 60 → 100`). Phase 5 (LEGAL + branding) permanece deferred per Decision C2.
+Discuss mode obrigatório per `.planning/config.json`. O phase kickoff deve surfaceamento das assumptions (GLUE-A/B/C integration workstream design, DataProvider package layout, cross-context event model, audit_log cross-join shape, PR lifecycle state machine states). Depois: `/gsd-plan-phase` → `/gsd-execute-phase`.
+
+### Outstanding (not blocking)
+
+- **SERPRO commercial contact** — confirm pricing (≤ R$0.03/query target) and access credentials. Once received, promote SERPRO CNPJ API Query from provisional-primary to locked-primary; log as Key Decision row in PROJECT.md superseding the 2026-04-17 "BigDataCorp standby + provider research" row. Until then, Phase 2 (Compliance Rules Engine v0) runs on brasilapi.com.br as bridge CNPJ source + Portal da Transparência for sanctions + CNJ DataJud for processos.
+- **Evidence paste into `04-VERIFICATION.md` + `5.1-VERIFICATION.md`** — documented TODO; user-attested closure is the current audit signal. Not blocking v2.0 kickoff.
+- **Hardening milestone scoping** — at some point, define a milestone covering LEGAL-01..05 (Privacy + ToS + branding + placeholder cleanup), DMARC at apex, legacy POSTHOG env var cleanup, `04-VERIFICATION` + `5.1-VERIFICATION` evidence paste, DIVERGENCIA remediations. Not required before v2.0 Phase 1 starts; surface during or after Milestone v2.0 Phase 1 discuss.
+
+### Commit discipline
+
+Canon edits from 2026-04-17 (PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, new MILESTONES.md + milestones/v1.0-*.md + research/DATA_PROVIDERS.md) are **uncommitted** as of this write. Per `CLAUDE.md > Risky Actions`, commit/stage operations in `.planning/` need explicit user approval; user asked to pause at Step 4 before opening the v2.0 phase discussion.

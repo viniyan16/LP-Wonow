@@ -1,6 +1,6 @@
 # Architecture Patterns: B2B Procurement & Compliance Systems
 
-**Domain:** Brazilian B2B supplier and procurement platform organized in 3 layers
+**Domain:** Brazilian B2B supplier and procurement platform organized as a catalog of 5 Products + 3 Add-Ons + Platform with orthogonal NOW/NEXT/LATER priority tags
 **Researched:** 2026-04-06
 **Overall confidence:** HIGH (based on deep research docs: 170+ sources, competitive analysis, and established architecture document v5)
 
@@ -8,11 +8,11 @@
 
 ## Executive Summary
 
-B2B procurement platforms still follow a layered architecture, but Wonow's immediate implementation target is now explicit: a **supplier-first slice inside Layer 1**. That means the architecture must prioritize supplier records, compliance checks, homologation review, document validity tracking, and monitoring before deeper buyer-side intake/orchestration.
+B2B procurement platforms still follow a layered architecture in the software-systems sense (service tiers, data flows, bounded contexts), but Wonow's product catalog is flat (5 Products + 3 Add-Ons + Platform) and the implementation target is governed by priority tags. The **NOW-tagged slice** is the supplier-first wedge: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations. The architecture must prioritize supplier records, compliance checks, homologation review, document validity tracking, and monitoring before deeper buyer-side intake/orchestration.
 
-**Key validation:** the compliance engine remains a foundational dependency, but it should currently be attached first to supplier qualification and supplier status management. Buyer-side purchase workflows are still valid later inside Layer 1; they are just no longer the immediate build center.
+**Key validation:** the compliance engine remains a foundational dependency, but it should currently be attached first to supplier qualification and supplier status management. Buyer-side purchase workflows (Intake-to-Procure product) remain committed in the catalog with LATER tag; they are simply not the NOW scope.
 
-**Key additions over existing architecture doc:** this document adds formal state machines, detailed TOTVS Protheus integration patterns, and a priority-driven build sequence aligned to the current supplier-first Layer 1 scope.
+**Key additions over existing architecture doc:** this document adds formal state machines, detailed TOTVS Protheus integration patterns, and a priority-driven build sequence aligned to the current NOW-tagged supplier-first slice.
 
 **Precedence note (2026-04-12):** Sections 1-10 preserve the original architecture-v5 reasoning and patterns. For current-build execution topology, background infrastructure, and HITL runtime mechanics, Section 11 is authoritative and supersedes any earlier `Temporal/BullMQ/AWS` references in this document.
 
@@ -278,7 +278,7 @@ async function fetchDataSource(cnpj: string): Promise<SourceData> {
 
 **Proactive invalidation rule:** Transactions above R$500K force a cache refresh on CND for the supplier. This is a business rule encoded in the compliance check workflow.
 
-### 2.5 Data Flow for Later Layer 1 Expansion: Purchase Request + Approval
+### 2.5 Data Flow for LATER-Tagged Intake-to-Procure Product: Purchase Request + Approval
 
 ```
 Employee submits purchase request (intake form)
@@ -982,7 +982,7 @@ The system should be **primarily event-driven** with request-driven as the manua
 
 Build order should follow the current product priority, not a dated phase plan.
 
-### Current Build Priority: Supplier-First Layer 1
+### Current NOW Scope: Supplier-First Wedge (Suppliers & Risk + CLM slim + Platform)
 
 ```
 1. Database schema + RLS policies
@@ -1020,7 +1020,7 @@ Build order should follow the current product priority, not a dated phase plan.
     - review queue, supplier alerts, portfolio visibility
 ```
 
-### Next Expansion Inside Layer 1
+### Candidate NEXT/LATER — Intake-to-Procure Product
 
 ```
 11. ERPAdapter interface definition

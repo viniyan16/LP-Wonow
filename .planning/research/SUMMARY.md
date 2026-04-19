@@ -1,20 +1,20 @@
 # Project Research Summary
 
 **Project:** Wonow -- Brazilian B2B Supplier and Procurement Intelligence SaaS
-**Domain:** 3-layer product for Brazilian mid-market procurement
+**Domain:** Product catalog (5 Products + 3 Add-Ons + Platform) for Brazilian mid-market procurement
 **Researched:** 2026-04-06
-**Updated:** 2026-04-12
+**Updated:** 2026-04-17
 **Confidence:** MEDIUM-HIGH
 
 ## Executive Summary
 
-Wonow should now be read as a product with three layers:
+Wonow is organized as a catalog of five core products, three modular add-ons, and a shared platform, with an orthogonal priority axis (NOW / NEXT / LATER / OUT-OF-SCOPE):
 
-1. **Layer 1: I2P + Compliance**
-2. **Layer 2: P2P**
-3. **Layer 3: S2P**
+**Products (5):** Suppliers & Risk · Intake-to-Procure · Contract Lifecycle Management · Procure-to-Pay · Source-to-Pay
+**Add-Ons (3):** Spend Insights · AI Agents · Integrations Ecosystem
+**Platform (5 sub-areas):** Identity & Tenancy · Core Operations · Data Governance · Observability & Flags · AI Platform
 
-The immediate implementation target is a **supplier-first slice inside Layer 1**, not a full buyer-side intake rollout. For the first customer, the current value loop is:
+The immediate NOW scope is the **supplier-first wedge**: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations (PLAT-01..08). The remaining products and add-ons stay in the catalog with LATER tag until validated customer pull shifts them. For the first customer, the current value loop is:
 
 1. Import or create supplier
 2. Enrich supplier with BigDataCorp and official/public sources
@@ -25,7 +25,7 @@ The immediate implementation target is a **supplier-first slice inside Layer 1**
 7. Track linked supplier contract expiry and surface block visibility where relevant
 8. Monitor status and document expiry over time
 
-This keeps Wonow aligned with the actual customer pain while preserving the broader thesis that compliance should eventually live inside procurement workflows rather than as a standalone report.
+This keeps Wonow aligned with the actual customer pain while preserving the broader thesis that compliance should eventually live inside procurement workflows rather than as a standalone report. The catalog structure exposes that full range of procurement capability today; the NOW tag simply reflects which slice we are shipping first.
 
 The benchmark hierarchy is now clear:
 
@@ -41,9 +41,9 @@ The stack remains validated: Next.js + Makerkit + Supabase + Drizzle on a Vercel
 
 The canonical framing is no longer a dated roadmap. It is a layered product model with a current build priority:
 
-- **Current build priority:** supplier-first Layer 1
-- **Next expansion inside Layer 1:** buyer-side intake and approval
-- **Later expansion:** P2P execution and then broader S2P coverage
+- **NOW tag:** supplier-first wedge (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform)
+- **Candidate NEXT:** Intake-to-Procure product, shifts when validated customer pull confirms buyer-side workflow demand
+- **LATER (catalog-visible):** Procure-to-Pay, Source-to-Pay, full Contract Lifecycle Management, Spend Insights, AI Agents, Integrations Ecosystem
 
 This resolves the previous confusion where some research docs treated intake as the immediate wedge while customer context now clearly centers supplier management + compliance + homologation.
 
@@ -73,7 +73,7 @@ The benchmark posture is now role-based instead of product-name-based:
 | Pivot | Vendor IA, settings design, sync-status UI, later workflow-builder patterns |
 | Zip | Later intake/orchestration UX, onboarding task orchestration, audit visibility |
 
-The important correction is that Wonow should not use Zip or Pivot procurement workflows to redefine the current build scope. Those are later references inside Layer 1 and beyond.
+The important correction is that Wonow should not use Zip or Pivot procurement workflows to redefine the NOW scope. Those are benchmark references for LATER-tagged products (Intake-to-Procure, Procure-to-Pay, Source-to-Pay) in the same catalog.
 
 ### Stack Recommendation
 
@@ -102,8 +102,8 @@ The main risks remain:
 
 | Topic | Current aligned position |
 |------|------|
-| Product structure | Wonow is organized in 3 layers: Layer 1 I2P + Compliance, Layer 2 P2P, Layer 3 S2P |
-| Current implementation target | Supplier-first slice inside Layer 1 |
+| Product structure | Wonow is organized as a catalog of 5 Products (Suppliers & Risk, Intake-to-Procure, Contract Lifecycle Management, Procure-to-Pay, Source-to-Pay), 3 Add-Ons (Spend Insights, AI Agents, Integrations Ecosystem), and a Platform in 5 sub-areas (Identity & Tenancy, Core Operations, Data Governance, Observability & Flags, AI Platform), with an orthogonal NOW/NEXT/LATER/OUT-OF-SCOPE priority axis |
+| Current implementation target | Supplier-first wedge: Suppliers & Risk product (NOW) + Contract Lifecycle Management slim slice (NOW) + Platform foundations |
 | Benchmark priority | Linkana now leads the current-scope benchmark set |
 | Compliance engine | Deterministic rules remain the moat and architectural core |
 | HITL | Default policy should cover low-confidence decisions and REJECT decisions |
@@ -114,7 +114,7 @@ The main risks remain:
 
 | Topic | Prior tension | Current resolution |
 |------|------|------|
-| Intake as immediate wedge | Older research elevated intake/approval into MVP framing | Intake remains part of Layer 1, but the immediate build is supplier-first |
+| Intake as immediate wedge | Older research elevated intake/approval into MVP framing | Intake-to-Procure remains a committed product in the catalog (LATER tag); the NOW slice is the supplier-first wedge |
 | Supplier portal scope | Some docs deferred onboarding too aggressively; others pulled portal depth too early | Internal homologation is current; supplier self-service portal depth is later |
 | TOTVS scope | Canon and research mixed early parity language with conservative implementation notes | Treat early TOTVS motion as supplier-sync-first; reserve deeper bidirectional flows for later |
 | HITL scope | Some docs only paused on low confidence | Canon now supports pause on low confidence and REJECT decisions |
@@ -134,9 +134,9 @@ Build and document these first:
 6. Document collection, validity tracking, and expiry alerts
 7. Review queue, audit trail, and monitoring
 
-### Next Expansion Inside Layer 1
+### Candidate NEXT — Intake-to-Procure Product
 
-Expand only after the supplier-first slice is coherent:
+Expand only after the NOW-tagged supplier-first slice is coherent. Validated customer pull shifts the Intake-to-Procure product from LATER to NEXT/NOW:
 
 1. Limited buyer-side purchase intake
 2. Approval routing and approval groups
@@ -192,4 +192,4 @@ These remain valid but later:
 - existing stack validation notes and package-version verification
 
 ---
-*Summary synced to current canonical planning direction on 2026-04-12*
+*Summary synced to current canonical planning direction on 2026-04-17 — catalog + priority-tag model (Layers dropped).*

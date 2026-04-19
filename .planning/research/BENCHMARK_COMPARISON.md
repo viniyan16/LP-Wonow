@@ -15,7 +15,7 @@ This document is not the parity ledger. It is the **reuse guide** for planning a
 - Use **Pivot** as the primary reference for vendor information architecture and later workflow-builder patterns
 - Use **Zip** as a secondary reference for onboarding task orchestration and later buyer-side intake/orchestration
 
-If a pattern belongs to a later layer or later slice, this file now says so explicitly.
+If a pattern belongs to a LATER-tagged product or add-on, this file now says so explicitly and names the target catalog entry.
 
 ## Benchmark Roles
 
@@ -25,7 +25,7 @@ If a pattern belongs to a later layer or later slice, this file now says so expl
 | Pivot | Best benchmark for vendor record structure, settings separation, sync states, filters, and later workflow-builder UX |
 | Zip | Best benchmark for later intake/orchestration UX and strong supplier-onboarding task surfaces |
 
-## Current Build Priority: Supplier-First Layer 1
+## Current NOW Scope: Supplier-First Wedge (Suppliers & Risk product + CLM slim + Platform)
 
 ### 1. Supplier Management
 
@@ -68,35 +68,35 @@ If a pattern belongs to a later layer or later slice, this file now says so expl
 | Saveable filters | Pivot quick filters (`P-S2P 078-079`) | Add named supplier filters for compliance teams and procurement reviewers | now |
 | Role model | Pivot permissions pattern | Keep Wonow MVP roles at `Admin / Reviewer / Viewer`; leave granular permissions for later | now |
 
-## Later Inside Layer 1: Buyer-Side Intake and Approval
+## LATER — Intake-to-Procure Product (buyer-side intake and approval)
 
-These patterns are still useful, but they are no longer the immediate build priority.
+These patterns remain useful references, but they belong to the LATER-tagged Intake-to-Procure product.
 
 | Pattern | Best source | Wonow action | Scope |
 |------|------|------|------|
-| Request type cards | Pivot (`P-S2P 389`) | Start narrow when intake begins: `Compra regular`, `Servico`, `Contrato` | later inside Layer 1 |
-| Multi-step intake wizard | Pivot (`P-S2P 397-416`) | Reuse Pivot's page structure and auto-save behavior | later inside Layer 1 |
-| Visual approval DAG | Pivot (`P-S2P 427-432`, `P-S2P 306-380`) | Reuse card-based workflow canvas when approval orchestration becomes active | later inside Layer 1 |
-| Approval subtasks | Pivot (`P-S2P 427`, `P-S2P 433-434`) | Reuse embedded task model for approvals and procurement checks | later inside Layer 1 |
-| Onboarding task orchestration | Zip (`Z-I2P 015-017`) | Reuse where workflow steps need explicit task completion and auditability | later inside Layer 1 |
+| Request type cards | Pivot (`P-S2P 389`) | Start narrow when intake begins: `Compra regular`, `Servico`, `Contrato` | Intake-to-Procure — LATER |
+| Multi-step intake wizard | Pivot (`P-S2P 397-416`) | Reuse Pivot's page structure and auto-save behavior | Intake-to-Procure — LATER |
+| Visual approval DAG | Pivot (`P-S2P 427-432`, `P-S2P 306-380`) | Reuse card-based workflow canvas when approval orchestration becomes active | Intake-to-Procure — LATER |
+| Approval subtasks | Pivot (`P-S2P 427`, `P-S2P 433-434`) | Reuse embedded task model for approvals and procurement checks | Intake-to-Procure — LATER |
+| Onboarding task orchestration | Zip (`Z-I2P 015-017`) | Reuse where workflow steps need explicit task completion and auditability | Intake-to-Procure — LATER |
 
-## Later Layers
+## LATER — Other Products and Add-Ons
 
-### Layer 2: P2P
-
-| Pattern | Best source | Wonow action |
-|------|------|------|
-| Budget dashboard and over-budget warnings | Pivot (`P-S2P 205-240`, `P-S2P 423-426`) | Strong reference once intake is active and budget routing matters |
-| PO and ERP workflow nodes | Pivot (`P-S2P 298-305`) | Reuse visible ERP node pattern for later operational flows |
-| Receipt and invoice handling | Pivot (`P-S2P 512-584`) | Reuse line-level matching and receipt confirmation patterns when AP scope begins |
-| Contract map and repository | Pivot (`P-S2P 185-199`) | Reuse for later contract repository structure inside Layer 2 expansion |
-| Executive summary and spend visibility | Zip (`Z-I2P 043-044`) | Reuse high-level CFO dashboard framing for later Layer 2 spend visibility |
-
-### Layer 3: S2P
+### Procure-to-Pay Product (MODULE 8) + Contract Lifecycle Management full slice (MODULE 7-full) + Spend Insights Add-On (MODULE 4)
 
 | Pattern | Best source | Wonow action |
 |------|------|------|
-| Suite packaging | Pivot product packaging | Reuse modular suite storytelling when Wonow grows beyond the current wedge |
+| Budget dashboard and over-budget warnings | Pivot (`P-S2P 205-240`, `P-S2P 423-426`) | Strong reference once Intake-to-Procure is NOW and Spend Insights Add-On becomes active |
+| PO and ERP workflow nodes | Pivot (`P-S2P 298-305`) | Reuse visible ERP node pattern for Procure-to-Pay operational flows |
+| Receipt and invoice handling | Pivot (`P-S2P 512-584`) | Reuse line-level matching and receipt confirmation patterns when Procure-to-Pay AP scope begins |
+| Contract map and repository | Pivot (`P-S2P 185-199`) | Reuse for the full Contract Lifecycle Management slice (MODULE 7-full) |
+| Executive summary and spend visibility | Zip (`Z-I2P 043-044`) | Reuse high-level CFO dashboard framing for Spend Insights Add-On |
+
+### Source-to-Pay Product (MODULE 6) + cross-catalog suite packaging
+
+| Pattern | Best source | Wonow action |
+|------|------|------|
+| Suite packaging | Pivot product packaging | Reuse modular suite storytelling when multiple catalog entries shift from LATER to NOW |
 
 ## Adoption Matrix
 
@@ -109,11 +109,11 @@ These patterns are still useful, but they are no longer the immediate build prio
 | Audit trail UX | Zip | current | Pair with immutable storage |
 | Supplier sync status | Pivot | current | Important even before deep ERP parity |
 | External supplier portal | Zip + Pivot | next | After internal homologation flow is solid |
-| Intake wizard | Pivot | later inside Layer 1 | Not current build priority |
-| Approval DAG | Pivot | later inside Layer 1 | Use only when buyer-side workflow activates |
-| Budget routing | Pivot | Layer 2 | Depends on intake and ERP-linked structure |
-| Contract map | Pivot | Layer 2 | Useful once contract repository work becomes active |
-| AP matching | Pivot | Layer 2 | Relevant once PO and invoice surfaces exist |
+| Intake wizard | Pivot | Intake-to-Procure — LATER | Not current NOW priority |
+| Approval DAG | Pivot | Intake-to-Procure — LATER | Use only when Intake-to-Procure shifts to NOW |
+| Budget routing | Pivot | Spend Insights Add-On — LATER | Depends on intake and ERP-linked structure |
+| Contract map | Pivot | Contract Lifecycle Management (MODULE 7-full) — LATER | Useful once contract repository work becomes active |
+| AP matching | Pivot | Procure-to-Pay (MODULE 8) — LATER | Relevant once PO and invoice surfaces exist |
 
 ## What Wonow Still Adds That Benchmarks Do Not
 
@@ -150,4 +150,4 @@ These remain the clearest Wonow differentiators against the observed benchmark s
 - Full supplier self-service surface before internal homologation is stable
 
 ---
-*Derived planning interpretation synced to the current canonical direction on 2026-04-12*
+*Derived planning interpretation synced to the Product Catalog + priority-tag canon on 2026-04-17.*

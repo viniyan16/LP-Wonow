@@ -1,31 +1,39 @@
 # Feature Landscape
 
 **Domain:** Brazilian B2B supplier and procurement intelligence platform
-**Current canonical framing:** 3 layers with a supplier-first current build inside Layer 1
-**Updated:** 2026-04-12
+**Current canonical framing:** Product Catalog (5 Products + 3 Add-Ons + Platform) with an orthogonal NOW/NEXT/LATER priority axis
+**Updated:** 2026-04-17
 **Overall Confidence:** HIGH
+**Status note:** this file will be merged into upcoming `.planning/research/PRODUCT_SUITE.md` (CPTO decision 2026-04-17). Kept in sync with the new catalog structure in the meantime.
 
 ---
 
 ## Product Structure
 
-Wonow should now be read through these layers:
+Wonow is organized as a catalog:
 
-1. **Layer 1: I2P + Compliance**
-2. **Layer 2: P2P**
-3. **Layer 3: S2P**
+**Products (5 core families):**
 
-The **current build priority** is a supplier-first slice inside Layer 1:
+1. **Suppliers & Risk** — MODULE 1, MODULE 2, MODULE 3
+2. **Intake-to-Procure** — MODULE 5
+3. **Contract Lifecycle Management** — MODULE 7-slim (NOW) + MODULE 7-full (LATER)
+4. **Procure-to-Pay** — MODULE 8
+5. **Source-to-Pay** — MODULE 6
 
-- Supplier Management
-- Compliance Intelligence
+**Add-Ons (modular, sellable independently):** Spend Insights (MODULE 4) · AI Agents (MODULE 10) · Integrations Ecosystem (MODULE 9)
+
+**Platform (5 sub-areas):** Identity & Tenancy (PLAT-01..03) · Core Operations (PLAT-04..05) · Data Governance (PLAT-06) · Observability & Flags (PLAT-07..08) · AI Platform (shared kernel lens over MODULE 10 AI-01/02/06)
+
+The **current NOW scope** is the supplier-first wedge:
+
+- Suppliers & Risk product (Supplier Management, Compliance Intelligence, Supplier Onboarding & Homologation)
+- Contract Lifecycle Management slim slice (manual upload + expiry cron + status badge)
 - BigDataCorp-backed enrichment
-- Internal homologation workflow
 - Required-document collection and expiry control
-- Contract expiry control tied to supplier status
 - Monitoring, alerts, and review operations
+- Platform foundations (PLAT-01..08)
 
-Buyer-side intake and approval remain part of Layer 1, but they are **later inside the same layer**, not the current first-customer scope.
+Intake-to-Procure, Procure-to-Pay, Source-to-Pay, full Contract Lifecycle Management, and the three Add-Ons are in the catalog with **LATER tag** — they are committed products, just not the immediate NOW scope. Any can shift tag on validated customer pull.
 
 ## Current Build Priority
 
@@ -73,7 +81,7 @@ Buyer-side intake and approval remain part of Layer 1, but they are **later insi
 | SERPRO support | Required by some regulated clients | Later within current layer, but architect now | Use as secondary/official source path |
 | Cache layer | Prevents duplicated external checks | Operational necessity | TTL by source type |
 
-## Next Expansion Inside Layer 1
+## LATER — Intake-to-Procure Product
 
 These features remain strategically important, but they are not the current implementation target.
 
@@ -82,10 +90,10 @@ These features remain strategically important, but they are not the current impl
 | Purchase intake | Becomes valuable after supplier base and compliance logic are stable | Pivot + Zip | Start narrow |
 | Approval routing | Useful once requests become first-class objects | Pivot | Conditional routing and groups |
 | Risk-aware procurement blocking | Natural extension of supplier statuses into request flow | Wonow-specific | Supplier REJECT should block flow |
-| Budget-aware routing | Useful after intake exists | Pivot | Later inside Layer 1, not current |
+| Budget-aware routing | Useful after intake exists | Pivot | Inside Intake-to-Procure product, LATER tag |
 | Supplier self-service portal | Valuable after internal homologation flow is proven | Zip + Pivot | External portal depth is later |
 
-## Layer 2: P2P
+## LATER — Procure-to-Pay Product (plus Contract Lifecycle Management full slice + Spend Insights Add-On)
 
 | Feature | Why it is later | Benchmark reference | Notes |
 |------|------|------|------|
@@ -93,17 +101,17 @@ These features remain strategically important, but they are not the current impl
 | Receipt tracking | Depends on PO operational surface | Pivot | Important for later matching |
 | Invoice/AP workflows | Depends on P2P transaction flow | Pivot + Zip | Not current scope |
 | NF-e matching | Needs PO + receipt + fiscal surface | Brazil-native future differentiator | Keep schema awareness early, implementation later |
-| Contract repository and lifecycle control | Useful after supplier records and procurement flows mature, but still belongs with P2P execution | Pivot | Layer 2 expansion, not Layer 3 |
-| Spend visibility and analytics | Depends on transaction data flowing through Wonow | Zip + Pivot | Layer 2 visibility first, deeper intelligence later |
+| Contract repository and lifecycle control | Useful after supplier records and procurement flows mature | Pivot | Contract Lifecycle Management product, LATER tag for MODULE 7-full (MODULE 7-slim is already NOW) |
+| Spend visibility and analytics | Depends on transaction data flowing through Wonow | Zip + Pivot | Spend Insights Add-On, LATER tag; deeper AI-driven intelligence reuses AI Agents Add-On |
 | Budget dashboard and spend control | Most valuable when procurement flow is active | Pivot | Not a supplier-first starting point |
 
-## Layer 3: S2P
+## LATER — Source-to-Pay Product (plus AI Agents Add-On)
 
 | Feature | Why it is later | Benchmark reference | Notes |
 |------|------|------|------|
 | RFx / sourcing | Requires a broader procurement suite story | Zip + Pivot | Valid later module |
 | Pricing intelligence | Requires data gravity | Wonow differentiator later | Not current priority |
-| Supplier discovery / broader suite packaging | Requires broader category expansion | Pivot | Layer 3 ambition, not current scope |
+| Supplier discovery / broader suite packaging | Requires broader category expansion | Pivot | Source-to-Pay product, LATER tag; broader suite packaging is a go-to-market concern across the full catalog |
 
 ## Differentiators
 
@@ -122,7 +130,7 @@ These features remain strategically important, but they are not the current impl
 | Feature | Why it matters | Notes |
 |------|------|------|
 | Fiscal health scoring for Reforma Tributaria | Brazil-native differentiator | Strong later extension of compliance logic |
-| Embedded compliance inside purchase workflow | Layer 1 convergence point | Important, but later than supplier-first slice |
+| Embedded compliance inside purchase workflow | Convergence point between Suppliers & Risk and Intake-to-Procure products | Important, but activates once Intake-to-Procure shifts from LATER to NOW |
 | TOTVS-first integration posture | Strong market fit for Brazil mid-market | Start narrow, then deepen |
 | Spend and pricing intelligence | Long-term moat via data gravity | Requires operational data flow |
 
@@ -147,10 +155,10 @@ These should remain explicitly out of the current build:
 | Homologation and documents | Current build priority | Linkana |
 | Continuous supplier monitoring | Current build priority | Linkana |
 | Vendor record UX | Current build priority | Pivot |
-| Buyer-side intake / approval | Later inside Layer 1 | Pivot + Zip |
-| Budget and spend controls | Layer 2 later | Pivot |
-| AP automation | Layer 2 later | Pivot + Zip |
-| Suite packaging | Layer 3 later | Pivot |
+| Buyer-side intake / approval | Intake-to-Procure product, LATER tag | Pivot + Zip |
+| Budget and spend controls | Spend Insights Add-On, LATER tag | Pivot |
+| AP automation | Procure-to-Pay product (MODULE 8), LATER tag | Pivot + Zip |
+| Suite packaging | Cross-catalog packaging concern, LATER as GTM motion | Pivot |
 
 ## Priority Recommendation
 
@@ -198,4 +206,4 @@ These should remain explicitly out of the current build:
 - `docs/benchmarks/competitive-landscape.md`
 
 ---
-*Feature landscape realigned to the supplier-first Layer 1 canon on 2026-04-12*
+*Feature landscape realigned to the Product Catalog + priority-tag canon on 2026-04-17. Will be absorbed into `PRODUCT_SUITE.md` in a follow-up commit.*
