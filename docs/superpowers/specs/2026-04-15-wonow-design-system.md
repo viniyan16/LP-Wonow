@@ -449,6 +449,33 @@ Centered block, max-width 320px:
 
 Animated shimmer block with rounded corners matching the component being loaded (radius `--radius-md` for inputs/rows, `--radius-lg` for cards). Bg `--accent`, foreground gradient sweep.
 
+### 3.19 Queue review row (HITL Fila)
+
+**What**: Selectable row representing one supplier compliance decision awaiting human review (`COMP-WF-06`). Used in the Fila tab of the Compliance Workspace.
+
+**Structure**:
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ☐ │ [Av] Nome fantasia    │ REVIEW_REQUIRED │ R002 REJECT │ 62% │ 32h │ Aprovar Reprovar ⋯ │
+│   │      CNPJ · UF        │    badge        │  trigger    │conf │ SLA │                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Checkbox**: 16×16, radius `--radius-sm`, batch select.
+- **Supplier identity**: avatar 28×28 (§3.1 hash-color rule) + nome fantasia (`body/500`) + CNPJ (`mono-sm`) + UF chip (`xs`).
+- **Decision badge** (§3.6 `sm`): pending decision (`REJECTED` / `REVIEW_REQUIRED`).
+- **Trigger**: severity chip (§3.4) + `rule_id` + `rule_label` (`mono-sm`). When trigger is confidence-based (not rule-based), shows `Confiança < 0.7` instead of rule_id.
+- **Confidence**: `{n}%` (`mono-xs` `--muted-foreground`).
+- **SLA countdown**: `{hh}h` (`mono-sm`); color = `--success` when <24h, `--chart-1` when 24–40h, `--destructive` when >40h (approaching `COMP-WF-06` 48h escalation).
+- **Actions**: `Aprovar` (primary `sm`) + `Reprovar` (destructive `sm`) + `⋯` (icon dropdown: `Reatribuir`, `Ver supplier`).
+
+**Where**: `packages/features/compliance/src/components/queue-review-row.tsx`.
+
+**Tokens**: bg `var(--card)`, border `var(--border)`, radius `--radius-lg`, padding `12px 14px`, gap `10px`. SLA >40h: bg `var(--critical-bg)`, border `var(--critical-border)`. SLA 24–40h: bg `var(--warn-bg)`, border `var(--warn-border)`.
+
+**Zip variant**: renders inside §3.8 Card (padding inherited from card, shadow `--shadow-2xs`).
+**Pivot variant**: renders as a flat table row (no shadow, compact padding `8px 10px`).
+
 ## 4. Variant Patterns
 
 These are the patterns where Zip Style and Pivot Style genuinely differ. When designing a new surface, pick a row per variant.
@@ -507,22 +534,24 @@ These are the patterns where Zip Style and Pivot Style genuinely differ. When de
 
 To plan implementation: each upcoming surface in the Pass 2 queue consumes a subset of the components above. The list below scopes the work.
 
-### 5.1 Compliance Workspace (surface #3, MOD 1)
+### 5.1 Compliance Workspace (surface #2, MOD 1)
 
 - §2.1–2.3 Page frame + Sidebar + Topbar
 - §3.1–3.2 Account card + nav
-- §3.3 Buttons (primary, outline, ghost, icon)
+- §3.3 Buttons (primary, outline, ghost, icon, destructive)
 - §3.4 Severity chips + Lifecycle pills (rule status: enabled/disabled, version active/superseded)
 - §3.5 Source badges (rules + tenant config provenance)
-- §3.6 Decision badge (queue items)
+- §3.6 Decision badge (queue items in Fila)
 - §3.7 Search
-- §3.8 Card (Zip variant only — for rule preview cards)
-- §3.9 Tabs (`Regras` / `Tenant overrides` / `Audit log` / `Configuração`)
-- §3.10 Action bar/stack (Edit rule, Toggle, Reset to default)
-- §3.12 Severity section pattern (rule grouping)
-- §3.15 Timeline event row (rule version history)
-- §3.16 Modal/Drawer (rule editor, threshold tuner)
+- §3.8 Card (Zip variant only — for rule preview cards + queue item cards)
+- §3.9 Tabs (`Fila de revisão` / `Regras` / `Tenant overrides` / `Audit log` / `Configuração`)
+- §3.10 Action bar/stack (Edit rule, Toggle, Reset to default, Aprovar/Reprovar/Reatribuir)
+- §3.12 Severity section pattern (rule grouping in Regras tab)
+- §3.15 Timeline event row (audit log + rule version history)
+- §3.16 Modal/Drawer (rule editor, threshold tuner, batch scan trigger, reprovar confirm)
 - §3.17 Empty state
+- §3.18 Skeleton
+- §3.19 Queue review row (HITL Fila — selectable supplier decision row with SLA countdown)
 
 ### 5.2 Contract surface (surface #4, MOD 7 slim)
 
