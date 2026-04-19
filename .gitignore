@@ -61,3 +61,6 @@ docs/benchmarks/
 docs/customers/
 .gstack/
 .firecrawl/
+
+# nested obsidian vault (separate repo: viniyan16/obsidian-wonow)
+obsidian-wonow/
