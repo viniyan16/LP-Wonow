@@ -59,3 +59,5 @@ node-compile-cache/
 
 docs/benchmarks/
 docs/customers/
+.gstack/
+.firecrawl/
