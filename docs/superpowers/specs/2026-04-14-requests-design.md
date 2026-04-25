@@ -355,7 +355,7 @@ export default async function RequestsPage({ params, searchParams }) {
       requester:users!requester_id(id, name, email, avatar_url, squad),
       vendor:suppliers(id, legal_name, logo_url, category:categories(name))
     `, { count: 'exact' })
-    .eq('organization_id', params.account)
+    .eq('account_id', params.account)
     .eq('status', tabToStatus(tab));
 
   // apply filters
@@ -374,7 +374,7 @@ export default async function RequestsPage({ params, searchParams }) {
 
 | Tabela | Propósito |
 |---|---|
-| `requests` | id, organization_id, requester_id, vendor_id, type, amount_brl, amount_usd, currency, status, step, submission_date |
+| `requests` | id, account_id, requester_id, vendor_id, type, amount_brl, amount_usd, currency, status, step, submission_date |
 | `request_events` | audit trail |
 | `approval_workflows` | DAG config (Pass 2) |
 | `request_templates` | 9 templates iniciais |

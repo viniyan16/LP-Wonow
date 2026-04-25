@@ -41,6 +41,140 @@
   "contactError": "Ocorreu um erro ao enviar sua mensagem",
   "contactSuccessDescription": "Recebemos sua mensagem e retornaremos o mais rápido possível",
   "contactErrorDescription": "Ocorreu um erro ao enviar sua mensagem. Tente novamente mais tarde",
-  "footerDescription": "Aqui você pode adicionar uma descrição sobre sua empresa ou produto",
-  "copyright": "© Copyright {year} {product}. Todos os direitos reservados."
+  "footerDescription": "Decision Engine para compras enterprise. Compliance de fornecedor, risco de terceiros e fluxo de compras em uma decisão justificada, sob LGPD.",
+  "copyright": "© Copyright {year} {product}. Todos os direitos reservados.",
+
+  "landing": {
+    "pill": {
+      "label": "Novo",
+      "text": "Decision Engine · Alinhado à Reforma Tributária 2026–2033"
+    },
+    "hero": {
+      "headline": "O Decision Engine que unifica compliance, risco e compras dos seus fornecedores.",
+      "subhead": "Cadastro, homologação, risco e pagamento em uma decisão auditável. Uma plataforma no lugar de planilha, consultoria e sistema fragmentado.",
+      "ctaPrimary": "Quero conhecer a Wonow",
+      "ctaSecondary": "Falar com um especialista",
+      "trustMicroline": "15 anos em compliance enterprise · LGPD · Dados no Brasil · Trilha de auditoria por 7 anos"
+    },
+    "anchors": {
+      "eyebrow": "Construída para quem exige rastreabilidade",
+      "heading": "Compliance, risco e decisão — alinhados ao momento regulatório brasileiro",
+      "item1": "Alinhada à Reforma Tributária 2026–2033 (IBS/CBS · split payment)",
+      "item2": "LGPD · dados hospedados no Brasil",
+      "item3": "Construída por operador com 15 anos em compliance enterprise"
+    },
+    "problem": {
+      "eyebrow": "O problema",
+      "heading": "Toda empresa brasileira perde dinheiro em compras. Poucas sabem quanto.",
+      "body": "Cruzando nove categorias de perda em empresas de porte enterprise, o total típico passa de R$2 milhões por ano. Nenhum diretor consegue enxergar isso porque o dado está espalhado entre ERP, planilha, consultoria e caixa postal.",
+      "card1Title": "Compra fora de contrato",
+      "card1Amount": "R$624 mil/ano",
+      "card1Body": "Maverick spend entra pela porta dos fundos com fornecedor não-conforme. Você descobre no fechamento — tarde demais para reverter.",
+      "card2Title": "Pagamento em duplicidade",
+      "card2Amount": "R$518 mil/ano",
+      "card2Body": "NF-e paga contra contrato vencido, PO não conferido, fornecedor com CNPJ novo escondendo histórico ruim. Nada cruza os sistemas.",
+      "card3Title": "Erro fiscal + multa",
+      "card3Amount": "R$314 mil/ano",
+      "card3Body": "R$216K em erro contábil + R$98K em multas e juros. A Reforma Tributária 2026–2033 amplia a exposição — split payment não perdoa."
+    },
+    "solution": {
+      "eyebrow": "O que você faz com a Wonow",
+      "heading": "Tudo que seu time precisa para decidir o fornecedor certo — em um só lugar.",
+      "subhead": "Wonow substitui planilha, consultoria e sistema fragmentado por uma decisão justificada, auditável e pronta para Reforma Tributária.",
+      "pillar1Label": "Compliance de fornecedor",
+      "pillar1Title": "Decida com regra, não com memória do analista.",
+      "pillar1Body": "Cadastro novo aciona o motor. Em confiança baixa, o reviewer humano entra no loop — sem 'default silencioso'. Toda decisão leva trilha de auditoria.",
+      "pillar1Bullet1": "Checks automáticos em Receita, CEIS/CNEP, Justiça do Trabalho e sanções",
+      "pillar1Bullet2": "Cruzamento de sócios — detecta CNPJ novo escondendo histórico",
+      "pillar1Bullet3": "Decisão estruturada: aprovado, reprovado ou em revisão",
+      "pillar2Label": "Risco de terceiros (TPRM)",
+      "pillar2Title": "Homologação que não morre no primeiro 'OK'.",
+      "pillar2Body": "Fluxo de qualificação configurável. Certidões, licenças e seguros com controle de validade. Monitoramento contínuo depois que o fornecedor sobe.",
+      "pillar2Bullet1": "Workspace com status, findings, documentos e ações pendentes",
+      "pillar2Bullet2": "Checklist configurável por categoria e criticidade",
+      "pillar2Bullet3": "Alertas automáticos quando um documento ou status muda",
+      "pillar3Label": "Fluxo de compras (P2P)",
+      "pillar3Title": "Do pedido à nota fiscal — com o compliance no caminho.",
+      "pillar3Body": "Requisição, aprovações por alçada, gate de compliance embutido e match automático NF-e × PO × recebimento. A base de fornecedores e o controle de contratos fecham o loop.",
+      "pillar3Bullet1": "Contrato em um lugar, com alerta de vencimento automático",
+      "pillar3Bullet2": "Base de fornecedores unificada — CSV, filtros salvos e trilha por decisão",
+      "pillar3Bullet3": "Integração com TOTVS Protheus e SAP em etapas"
+    },
+    "howItWorks": {
+      "eyebrow": "Como funciona na prática",
+      "heading": "Três passos para uma decisão justificada.",
+      "step1Title": "Importe sua base de fornecedores",
+      "step1Body": "CSV ou integração direta com seu ERP. No dia 1, o motor de regras roda checks automáticos em fontes oficiais — sem esperar consultoria.",
+      "step2Title": "Decida com regra, não com memória",
+      "step2Body": "Aprovado, reprovado ou em revisão — cada decisão documentada. Fornecedor em dúvida sobe para reviewer humano, sem default silencioso.",
+      "step3Title": "Monitore e pague com segurança",
+      "step3Body": "Status muda, você sabe. Contrato vence, você sabe. Pagamento bate em fornecedor não-conforme, o fluxo bloqueia — antes do problema virar prejuízo."
+    },
+    "differentiation": {
+      "eyebrow": "Por que Wonow",
+      "heading": "Por que Wonow, e não a planilha ou a solução global?",
+      "tile1Label": "vs SRM pontual",
+      "tile1Body": "Wonow não para no cadastro. Integra compliance, homologação e o fluxo até a NF-e sob uma mesma trilha de auditoria. Um contrato, uma plataforma, uma decisão.",
+      "tile2Label": "vs suite S2P global",
+      "tile2Body": "Feita para a realidade brasileira: Reforma Tributária, fontes oficiais nacionais e dados hospedados no Brasil. Sem risco cambial, sem tradução de contexto regulatório.",
+      "tile3Label": "vs planilha + ERP direto",
+      "tile3Body": "Decisão determinística em vez de memória do analista. Reviewer humano quando a regra diz 'confira'. Trilha de auditoria INSERT-only — auditoria externa aceita."
+    },
+    "integrations": {
+      "eyebrow": "Integrações",
+      "heading": "Conecta com o seu ecossistema sem retrabalho.",
+      "body": "Wonow se encaixa entre o cadastro do seu ERP e o fluxo de compras do dia a dia — sincronização de fornecedores, match de contrato × PO × NF-e e trilha única de auditoria.",
+      "item1": "TOTVS Protheus",
+      "item2": "SAP",
+      "item3": "Oracle",
+      "item4": "Microsoft Dynamics 365"
+    },
+    "trust": {
+      "eyebrow": "Governança enterprise",
+      "heading": "Governança enterprise, por padrão.",
+      "item1Title": "Dados hospedados no Brasil",
+      "item1Body": "Infraestrutura nacional. Latência doméstica. Postura LGPD simplificada para o seu jurídico.",
+      "item2Title": "Retenção LGPD explícita",
+      "item2Body": "Payloads brutos por 30 dias. Decisões e findings por 7 anos. Política documentada.",
+      "item3Title": "Trilha INSERT-only",
+      "item3Body": "Auditoria imutável por 7 anos. Toda decisão reproduzível, toda regra versionada.",
+      "item4Title": "Reviewer humano no loop",
+      "item4Body": "Decisões REJECT ou de baixa confiança escalam para revisão humana, sem default silencioso."
+    },
+    "founder": {
+      "eyebrow": "Por quem",
+      "heading": "Construída por quem viveu 15 anos de compliance enterprise.",
+      "body": "Compliance de fornecedor não é página em checklist — é a diferença entre pagar o fornecedor certo e descobrir o problema no fechamento. Quem fundou a Wonow passou 15 anos conduzindo homologação, auditoria e TPRM em operações de grande porte no Brasil. O produto resolve as dores que a fundadora viu repetidas em cliente após cliente — e que planilha, consultoria terceirizada e ERP nunca fecharam.",
+      "bullet1": "15 anos em compliance enterprise — consultoria, homologação e TPRM em empresas de grande porte",
+      "bullet2": "Equipe fundadora lê cada pedido de demo pessoalmente nesta fase",
+      "bullet3": "Construída a partir da dor real, não de um whitepaper de mercado"
+    },
+    "pricingTeaser": {
+      "heading": "Preço desenhado por cliente — não por seat.",
+      "body": "A maior parte dos clientes enterprise já gasta entre R$300 mil e R$600 mil por ano em consultorias e ferramentas fragmentadas para o mesmo problema. Wonow substitui esse custo por uma proposta única, com preço em reais e sem exposição cambial. Fechamos escopo em uma conversa de 30 minutos.",
+      "cta": "Solicitar proposta"
+    },
+    "faq": {
+      "heading": "Perguntas que recebemos com frequência",
+      "q1Question": "Como vocês garantem LGPD?",
+      "q1Answer": "Dados hospedados em infraestrutura brasileira (São Paulo). Payloads brutos de fornecedores externos ficam 30 dias; decisões e findings, 7 anos. RIPD e DPO definidos. Sem coleta de dados pessoais além do necessário para homologação e compliance.",
+      "q2Question": "Quais fontes de dados vocês consultam?",
+      "q2Answer": "Fontes oficiais brasileiras: Receita Federal (situação cadastral), CEIS/CNEP (Portal da Transparência), Justiça do Trabalho e sanções internacionais. Cada fonte tem verificação de disponibilidade — se a fonte estiver fora do ar, marcamos como indisponível e seguramos a decisão até reconsulta. Nunca fingimos que passou.",
+      "q3Question": "Em quanto tempo meu time homologa o primeiro fornecedor?",
+      "q3Answer": "Importação por CSV no dia 1. Primeira rodada de compliance automática em minutos. Reviewer humano destrava fornecedores em dúvida. Tempo total varia conforme volume e criticidade da base — validamos o tempo real no piloto, antes de prometer número.",
+      "q4Question": "Integra com o meu TOTVS Protheus?",
+      "q4Answer": "Sim, em etapas. Primeira versão: sincronização de fornecedores (read-only ou CSV-backed) com o cadastro do Protheus. P2P bidirecional entra depois que a base e o fluxo estiverem estáveis. SAP B1 segue roadmap similar.",
+      "q5Question": "Qual o modelo de preço?",
+      "q5Answer": "Proposta comercial por cliente — sem tiers públicos. O custo atual (consultoria + ferramentas fragmentadas) costuma ficar entre R$300K e R$600K/ano em empresas enterprise. Wonow substitui por um único ACV, com setup único. Fechamos o escopo com você em uma reunião de 30 minutos.",
+      "q6Question": "E se minha empresa ainda não implementou a Reforma Tributária?",
+      "q6Answer": "Exatamente por isso a base de compliance de fornecedor precisa entrar agora. A transição IBS/CBS (2026–2033) exige verificar saúde fiscal do fornecedor antes do split payment. Começar o compliance agora é chegar pronto quando o regime virar obrigatório."
+    },
+    "finalCta": {
+      "eyebrow": "Fale com um especialista",
+      "heading": "Pronto para decidir com regra, não com memória?",
+      "body": "Uma conversa de 30 minutos com a equipe fundadora. Rhauane, nossa CEO, lê cada pedido pessoalmente nesta fase.",
+      "ctaPrimary": "Quero conhecer a Wonow",
+      "ctaSecondary": "Falar com um especialista"
+    }
+  }
 }

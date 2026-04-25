@@ -64,3 +64,4 @@ docs/customers/
 
 # nested obsidian vault (separate repo: viniyan16/obsidian-wonow)
 obsidian-wonow/
+.firecrawl/

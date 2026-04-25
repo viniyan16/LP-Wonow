@@ -3,8 +3,10 @@
 **Project:** Wonow -- Brazilian B2B Supplier and Procurement Intelligence SaaS
 **Domain:** Product catalog (5 Products + 3 Add-Ons + Platform) for Brazilian mid-market procurement
 **Researched:** 2026-04-06
-**Updated:** 2026-04-17
+**Updated:** 2026-04-17; scope realigned 2026-04-20 to reflect v2.0 NOW promotion
 **Confidence:** MEDIUM-HIGH
+
+> **Scope update (2026-04-20):** The "current NOW scope" framing below reflects the v2.0 promotion on 2026-04-17, which extended NOW downstream from the supplier-first wedge into the minimal S2P loop. Canonical detail in `.planning/PROJECT.md` and `.planning/REQUIREMENTS.md`. If this file and canonical planning disagree, canonical wins.
 
 ## Executive Summary
 
@@ -14,7 +16,7 @@ Wonow is organized as a catalog of five core products, three modular add-ons, an
 **Add-Ons (3):** Spend Insights · AI Agents · Integrations Ecosystem
 **Platform (5 sub-areas):** Identity & Tenancy · Core Operations · Data Governance · Observability & Flags · AI Platform
 
-The immediate NOW scope is the **supplier-first wedge**: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations (PLAT-01..08). The remaining products and add-ons stay in the catalog with LATER tag until validated customer pull shifts them. For the first customer, the current value loop is:
+The immediate NOW scope (Milestone v2.0, promoted 2026-04-17) is the **supplier-first wedge extended downstream to close the minimal S2P loop**: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Intake-to-Procure partial slice (MODULE 5 — INTK-01/02/03/04/06) + Procure-to-Pay partial slice (MODULE 8 — AP-01/02) + Platform foundations (PLAT-01..08). Source-to-Pay (MODULE 6), full MODULE 7, the remaining INTK-05 and AP-03/04/05 requirements, and the three Add-Ons stay in the catalog with LATER tag until validated customer pull shifts them. For the first customer, the current value loop extends from supplier intelligence into intake and NF-e match:
 
 1. Import or create supplier
 2. Enrich supplier with BigDataCorp and official/public sources
@@ -41,9 +43,9 @@ The stack remains validated: Next.js + Makerkit + Supabase + Drizzle on a Vercel
 
 The canonical framing is no longer a dated roadmap. It is a layered product model with a current build priority:
 
-- **NOW tag:** supplier-first wedge (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform)
-- **Candidate NEXT:** Intake-to-Procure product, shifts when validated customer pull confirms buyer-side workflow demand
-- **LATER (catalog-visible):** Procure-to-Pay, Source-to-Pay, full Contract Lifecycle Management, Spend Insights, AI Agents, Integrations Ecosystem
+- **NOW tag (Milestone v2.0, promoted 2026-04-17):** Suppliers & Risk product + Contract Lifecycle Management slim slice + Intake-to-Procure partial slice (INTK-01/02/03/04/06) + Procure-to-Pay partial slice (AP-01/02) + Platform
+- **Candidate NEXT:** full Intake-to-Procure (INTK-05), full Procure-to-Pay (AP-03/04/05), Source-to-Pay — shift when validated customer pull confirms
+- **LATER (catalog-visible):** Spend Insights, AI Agents, Integrations Ecosystem, full Contract Lifecycle Management (MODULE 7-full)
 
 This resolves the previous confusion where some research docs treated intake as the immediate wedge while customer context now clearly centers supplier management + compliance + homologation.
 
@@ -114,7 +116,7 @@ The main risks remain:
 
 | Topic | Prior tension | Current resolution |
 |------|------|------|
-| Intake as immediate wedge | Older research elevated intake/approval into MVP framing | Intake-to-Procure remains a committed product in the catalog (LATER tag); the NOW slice is the supplier-first wedge |
+| Intake as immediate wedge | Older research elevated intake/approval into MVP framing | Resolved via Milestone v2.0 (promoted 2026-04-17): supplier-first wedge remains the GTM entry, but v2.0 NOW now includes an Intake-to-Procure partial slice (INTK-01/02/03/04/06) to close the minimal S2P loop. INTK-05 stays LATER. |
 | Supplier portal scope | Some docs deferred onboarding too aggressively; others pulled portal depth too early | Internal homologation is current; supplier self-service portal depth is later |
 | TOTVS scope | Canon and research mixed early parity language with conservative implementation notes | Treat early TOTVS motion as supplier-sync-first; reserve deeper bidirectional flows for later |
 | HITL scope | Some docs only paused on low confidence | Canon now supports pause on low confidence and REJECT decisions |
@@ -134,15 +136,15 @@ Build and document these first:
 6. Document collection, validity tracking, and expiry alerts
 7. Review queue, audit trail, and monitoring
 
-### Candidate NEXT — Intake-to-Procure Product
+### Candidate NEXT — remaining Intake-to-Procure + Procure-to-Pay depth
 
-Expand only after the NOW-tagged supplier-first slice is coherent. Validated customer pull shifts the Intake-to-Procure product from LATER to NEXT/NOW:
+Milestone v2.0 (promoted 2026-04-17) already pulled INTK-01/02/03/04/06 and AP-01/02 into NOW. The remaining NEXT candidates expand once v2.0 ships and validated pull materializes:
 
-1. Limited buyer-side purchase intake
-2. Approval routing and approval groups
-3. Risk-aware blocking inside purchase flow
-4. Budget-aware routing
-5. Workflow-builder patterns informed by Pivot and Zip
+1. INTK-05 — budget control per cost center with overspend alerts
+2. AP-03 — tax calculation verification (ICMS, ISS, PIS, COFINS, IPI, IBS/CBS)
+3. AP-04 — full payment approval workflow (beyond the v2.0 minimal state)
+4. AP-05 — PIX/Boleto payment integration or ERP payment handoff
+5. Deeper workflow-builder patterns informed by Pivot and Zip
 
 ### Later Expansion
 

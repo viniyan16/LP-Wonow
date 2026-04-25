@@ -56,13 +56,13 @@ Read the nearest relevant instruction layer before working:
 
 ## Current Product Priority
 
-**Current build = NOW tag on the supplier-first wedge: Suppliers & Risk product (MODULE 1/2/3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations.**
+**Current build = Milestone v2.0 NOW scope (rescoped 2026-04-20, Key Decision C3): Supplier-First Wedge MVP — Suppliers & Risk (MODULE 1/2/3) + MODULE 7-slim + Platform foundations. Intake-to-Procure (MODULE 5) and Procure-to-Pay (MODULE 8) reverted NOW → LATER on 2026-04-20 after first-party customer evidence (Schulz meeting — `.planning/research/MEETING_SCHULZ_2026-04-20.md`) confirmed supplier-first wedge and no appetite for Intake/AP replacement. Canonical scope detail in `.planning/REQUIREMENTS.md` and `.planning/ROADMAP.md > Milestone v2.0`.**
 
 Priority scope:
 
 | Module | Catalog entry | Tag | Current-build surface |
 |--------|---------------|-----|-----------------------|
-| `MODULE 1: Compliance Intelligence` | Suppliers & Risk (Product) | NOW | Rules engine, BigDataCorp + CEIS/CNEP + Receita, batch scan, HITL, audit, Risk Report |
+| `MODULE 1: Compliance Intelligence` | Suppliers & Risk (Product) | NOW | Rules engine, CEIS/CNEP + Receita + provider-agnostic data layer, batch scan, HITL, audit, Risk Report |
 | `MODULE 2: Supplier Management` | Suppliers & Risk (Product) | NOW | Supplier CRUD, CSV import, timeline, filters, alerts, source badges, ZIP download |
 | `MODULE 3: Supplier Onboarding & Homologation` | Suppliers & Risk (Product) | NOW | Internal workspace, expiring documents, qualification workflow, continuous monitoring |
 | `MODULE 7 (slim): Contract Expiry Control` | Contract Lifecycle Management (Product) | NOW (added 2026-04-12) | Manual contract upload, expiry cron, status badge |
@@ -70,15 +70,15 @@ Priority scope:
 
 Out of current priority (LATER tag — catalog-visible, not NOW):
 
-- `MODULE 5: Intake & Approval` — Intake-to-Procure (Product) — LATER
+- `MODULE 5: Intake & Approval` — all reqs INTK-01..06 — Intake-to-Procure (Product) — LATER (INTK-01/02/03/04/06 reverted NOW → LATER on 2026-04-20, Key Decision C3; first-return candidates on 2nd/3rd customer pull)
+- `MODULE 8: AP Automation` — all reqs AP-01..05 — Procure-to-Pay (Product) — LATER (AP-01/02 reverted NOW → LATER on 2026-04-20, Key Decision C3; first-return candidates on 2nd/3rd customer pull)
 - `MODULE 7 (full): Contract Management` — Contract Lifecycle Management (Product) — LATER
-- `MODULE 8: AP Automation` — Procure-to-Pay (Product) — LATER
 - `MODULE 6: Sourcing` — Source-to-Pay (Product) — LATER
 - `MODULE 4: Spend Insights` — Add-On — LATER
 - `MODULE 10: AI Agents` — Add-On (dual: Platform > AI Platform lens) — LATER
-- `MODULE 9: Integration Ecosystem` — Add-On — LATER (TOTVS supplier sync INTG-02 may shift to NEXT after Milestone v1.0)
+- `MODULE 9: Integration Ecosystem` — Add-On — LATER (TOTVS supplier sync INTG-02 may shift to NEXT after first paid customer pilot)
 
-**Hard rule:** do not reframe the current build toward buyer-side intake. The current build is supplier-first.
+**Hard rule:** v2.0 is the supplier-first wedge — both the GTM entry and the delivery surface. Promoting any LATER-tagged module or Add-On to NOW requires an explicit decision logged in `.planning/PROJECT.md > Key Decisions` and a matching update in `.planning/REQUIREMENTS.md`. Priority-tag shifts driven by first-party customer evidence may use the lightweight rescope path (`docs/engineering/gsd-lightweight-rescope.md`); all other changes (stack, architecture, Platform reqs, positioning thesis) remain on the full GSD rail.
 
 ---
 
@@ -154,7 +154,7 @@ Browser tooling reference: `docs/reference/browser-tooling.md`.
 |---------|------------------|--------|
 | Server Component Read | All reads happen in Server Components via `getSupabaseServerClient`; RLS enforced by session | `docs/engineering/architecture-patterns.md#server-component-read` |
 | authActionClient Mutation | All mutations via `authActionClient` from `@kit/next/safe-action` with Zod validation | `docs/engineering/architecture-patterns.md#authactionclient-mutation` |
-| RLS-first Data Access | Query with tenant context; app-layer `organization_id` check is defense-in-depth, not primary enforcement | `docs/engineering/architecture-patterns.md#rls-first-data-access` |
+| RLS-first Data Access | Query with tenant context; app-layer `account_id` check is defense-in-depth, not primary enforcement | `docs/engineering/architecture-patterns.md#rls-first-data-access` |
 | DataProvider Interface | External data sources implement `DataProvider<TRequest, TResponse>` with fetch/healthCheck/errorMap | `docs/engineering/architecture-patterns.md#dataprovider-interface` |
 | HITL State Machine | Human review queue persisted in Supabase with durable resumption + 48h auto-escalation | `docs/engineering/architecture-patterns.md#hitl-state-machine` |
 | Feature Flag Hybrid | PostHog is source of truth; `feature_flags_cache` in Supabase with 10-min sync as fallback | `docs/engineering/architecture-patterns.md#feature-flag-hybrid` |
@@ -191,6 +191,22 @@ See `docs/engineering/architecture-patterns.md` for the canonical set. Summary:
 - Verification baseline: `pnpm typecheck`, `pnpm lint:fix`, `pnpm format:fix`
 
 Agent workflow enforcement: `docs/engineering/agent-workflow.md`.
+
+---
+
+## Diagrams & State Machines
+
+New design docs, ADRs, RFCs, and engineering docs use **Mermaid** for diagrams. Existing ASCII diagrams in canon (e.g., `.planning/research/ARCHITECTURE.md` §1–§3, `docs/standards/system-design-template.md`) remain valid — do not retrofit historically accurate diagrams; use Mermaid for every new one. This supersedes the "Prefer ASCII" guidance in `docs/standards/system-design-template.md > ASCII vs external tooling` for new work.
+
+Every substantial design doc (new bounded context, scalability pass, ADR, RFC) includes at minimum:
+
+- **One high-level architecture diagram** — Mermaid `graph TD` or `graph LR`. Show service boundaries, data stores, external providers, and the request/event edges that cross them.
+- **One data flow diagram per primary operation** — Mermaid `sequenceDiagram` for per-request flows, or `graph LR` for batch/event flows. Must show the happy path end-to-end and at least one failure branch.
+- **One state machine per non-trivial entity lifecycle or workflow** — Mermaid `stateDiagram-v2`. Any entity with ≥ 3 states, any workflow with human-in-the-loop or timeout escalation, any cron-driven lifecycle (expiry, retention, archival).
+
+Rationale: Mermaid renders natively in GitHub, Markdown previews, and most IDE extensions; it stays diffable in git (plain text), survives version control cleanly, and removes the manual-art cost of ASCII on non-trivial topologies.
+
+Canonical Mermaid fences in Markdown: triple-backtick ` ```mermaid ` on the opening line.
 
 ---
 
@@ -241,42 +257,20 @@ Keep technical literals exactly as they appear in the source material:
 
 ---
 
-## Monorepo Structure
+## Next.js: read docs before coding
 
-| Directory           | Purpose                       | Details                           |
-| ------------------- | ----------------------------- | --------------------------------- |
-| `apps/web`          | Main Next.js app              | See `apps/web/AGENTS.md`          |
-| `apps/web/supabase` | Database schemas & migrations | See `apps/web/supabase/AGENTS.md` |
-| `apps/e2e`          | Playwright E2E tests          | See `apps/e2e/AGENTS.md`          |
-| `packages/ui`       | UI components (@kit/ui)       | See `packages/ui/AGENTS.md`       |
-| `packages/supabase` | Supabase clients              | See `packages/supabase/AGENTS.md` |
-| `packages/next`     | Next.js utilities             | See `packages/next/AGENTS.md`     |
-| `packages/features` | Feature packages              | See `packages/features/AGENTS.md` |
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## Next.js: ALWAYS read docs before coding
-
-Before any Next.js work, find and read the relevant doc in `apps/web/node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
-
-<!-- END:nextjs-agent-rules -->
-
-## Multi-Tenant Architecture
-
-- **Personal Accounts**: `auth.users.id = accounts.id`
-- **Team Accounts**: Shared workspaces with members, roles, permissions
-- Data links to accounts via `account_id` foreign key
+Before any Next.js work, find and read the relevant doc in `apps/web/node_modules/next/dist/docs/`. Training data is outdated — docs are source of truth.
 
 ## Essential Commands
 
 ```bash
-pnpm dev                          # Start development
-pnpm supabase:web:start           # Start local Supabase
-pnpm supabase:web:reset           # Reset database
-pnpm supabase:web:typegen         # Generate TypeScript types
+pnpm dev                          # Start dev
+pnpm supabase:web:start           # Local Supabase
+pnpm supabase:web:reset           # Reset DB
+pnpm supabase:web:typegen         # Generate TS types
 pnpm typecheck                    # Type check
-pnpm lint:fix                     # Fix linting
-pnpm format:fix                   # Format code
+pnpm lint:fix                     # Lint
+pnpm format:fix                   # Format
 ```
 
 ## Before You Start
@@ -284,5 +278,5 @@ pnpm format:fix                   # Format code
 1. Read this file and `CLAUDE.md`.
 2. If the task touches canonical planning, read `.planning/AGENTS.md` plus the specific canonical files involved.
 3. If the task touches application code, read `apps/web/AGENTS.md` or the nearest subtree instruction file first.
-4. Confirm the current build remains the NOW-tagged supplier-first wedge (Suppliers & Risk + CLM slim + Platform) unless the user explicitly shifts a priority tag.
+4. Confirm the current build remains Milestone v2.0 NOW scope (Supplier-First Wedge: Suppliers & Risk + CLM slim + Platform) unless the user explicitly shifts a priority tag via the lightweight rescope path (`docs/engineering/gsd-lightweight-rescope.md`) or a full GSD decision cycle. See `## Current Product Priority` for the exact req-level breakdown.
 5. Check `.planning/research/PITFALLS.md` before making product or architecture decisions.

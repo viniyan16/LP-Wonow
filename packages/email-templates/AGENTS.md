@@ -32,7 +32,7 @@ Primary modules: same as `@kit/mailers` (compliance, supplier, onboarding, contr
 - **TSX templates** under `src/emails/*.email.tsx`.
 - **PT-BR default**; EN fallback only for enterprise multi-language path (later).
 - **Preview** via `pnpm email:dev` (React Email preview app).
-- **i18n keys** align with app locale files at `apps/web/public/locales/pt-BR/emails/`.
+- **i18n keys** align with app message files at `apps/web/i18n/messages/pt-BR/emails.json` (mirrored in `apps/web/i18n/messages/en/emails.json` as fallback).
 
 ## Anti-patterns
 

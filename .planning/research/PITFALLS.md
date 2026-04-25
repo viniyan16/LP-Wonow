@@ -1,9 +1,11 @@
 # Domain Pitfalls
 
 **Domain:** Brazilian B2B supplier and procurement platform organized as a catalog of 5 Products + 3 Add-Ons + Platform
-**Current NOW scope:** supplier-first wedge (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform)
-**Updated:** 2026-04-17
+**Current NOW scope (Milestone v2.0, promoted 2026-04-17):** supplier-first wedge extended downstream — Suppliers & Risk product + Contract Lifecycle Management slim slice + Intake-to-Procure partial slice (INTK-01/02/03/04/06) + Procure-to-Pay partial slice (AP-01/02) + Platform
+**Updated:** 2026-04-17; scope realigned 2026-04-20 to reflect v2.0 NOW promotion
 **Overall Confidence:** MEDIUM-HIGH
+
+> **Scope update (2026-04-20):** the "current NOW scope" above now reflects the v2.0 promotion on 2026-04-17. Canonical detail in `.planning/PROJECT.md` and `.planning/REQUIREMENTS.md`. If this file and canonical planning disagree, canonical wins.
 
 ---
 
@@ -173,4 +175,4 @@ Vercel + worker infrastructure is still viable, but env/config discipline matter
 - `docs/benchmarks/Pivot/PIVOT-S2P-WORKFLOW-ANALYSIS.md`
 
 ---
-*Pitfalls realigned to the Product Catalog + priority-tag canon on 2026-04-17 (NOW-tagged supplier-first wedge).*
+*Pitfalls realigned to the Product Catalog + priority-tag canon on 2026-04-17 (initial supplier-first wedge NOW); scope realigned 2026-04-20 after v2.0 promotion extended NOW downstream into MODULE 5 partial (INTK-01/02/03/04/06) and MODULE 8 partial (AP-01/02).*

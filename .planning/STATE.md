@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Supplier-First S2P MVP
 status: planning
-last_updated: "2026-04-17T23:00:00.000Z"
-last_activity: 2026-04-17
+last_updated: "2026-04-19T00:00:00.000Z"
+last_activity: 2026-04-19
 progress:
   total_phases: 5
   completed_phases: 0
@@ -15,15 +15,17 @@ progress:
 
 # Wonow — Planning State
 
-**Last activity:** 2026-04-17 — **Milestone v1.0 Go-Live Foundation closed.** Archive landed at `.planning/milestones/v1.0-ROADMAP.md` + `.planning/milestones/v1.0-REQUIREMENTS.md`; shipped entry in `.planning/MILESTONES.md`. ROADMAP.md collapsed v1.0 into `<details>` summary linking to archive; REQUIREMENTS.md removed the v1.0 infrastructure section (product-module reqs stay active). Phase 4 + 5.1 user-attested complete (evidence paste into VERIFICATION.md deferred as acknowledged gap). Canon switched to **Milestone v2.0 Supplier-First S2P MVP — status `planning`**. Earlier the same day: RegTech+API positioning locked; MODULE 5 (5 reqs) + MODULE 8 (2 reqs) promoted LATER → NOW; BigDataCorp standby + DATA_PROVIDERS.md research (desk pass complete — SERPRO CNPJ API + Portal da Transparência as provisional primary; idwall skipped; Jusbrasil secondary only if DataJud gap appears); Full Vercel-native with CPTO-judgment migration trigger; ICP dual framing; Milestone v2.1 Public API Layer added as teaser.
+**Last activity:** 2026-04-19 — **Milestone v1.0 Go-Live Foundation formally archived + v2.0 phases renumbered.** Phase directories `01..04 + 5.1` moved to `.planning/milestones/v1.0-phases/`; git tag `v1.0` created (local). Tenancy primitive fully normalized to `account_id` across canon, subtree AGENTS, and design specs (guardrails preserved). v2.0 phases renumbered `1..5 → 6..10` per GSD convention (never restart at 01). Milestone v2.0 Phase 6 discuss-phase unblocked.
+
+**Previous activity:** 2026-04-17 — **Milestone v1.0 Go-Live Foundation content-archived.** Archive landed at `.planning/milestones/v1.0-ROADMAP.md` + `.planning/milestones/v1.0-REQUIREMENTS.md`; shipped entry in `.planning/MILESTONES.md`. ROADMAP.md collapsed v1.0 into `<details>` summary linking to archive; REQUIREMENTS.md removed the v1.0 infrastructure section (product-module reqs stay active). Phase 4 + 5.1 user-attested complete (evidence paste into VERIFICATION.md deferred as acknowledged gap). Canon switched to **Milestone v2.0 Supplier-First S2P MVP — status `planning`**. Earlier the same day: RegTech+API positioning locked; MODULE 5 (5 reqs) + MODULE 8 (2 reqs) promoted LATER → NOW; BigDataCorp standby + DATA_PROVIDERS.md research (desk pass complete — SERPRO CNPJ API + Portal da Transparência as provisional primary; idwall skipped; Jusbrasil secondary only if DataJud gap appears); Full Vercel-native with CPTO-judgment migration trigger; ICP dual framing; Milestone v2.1 Public API Layer added as teaser.
 
 ## Current Position
 
 Milestone: **v2.0 Supplier-First S2P MVP — PLANNING**
 
 - **Milestone:** v2.0 Supplier-First S2P MVP
-- **Phases (draft):** 5 coarse phases — (1) Platform Integration Foundations, (2) Compliance Rules Engine v0, (3) Intake + Approval Workflow, (4) AP + NF-e 3-way Match, (5) Schulz Pilot Onboarding + Commercial Validation Gate.
-- **Plan:** none yet — `/gsd-discuss-phase` for Phase 1 is the next step.
+- **Phases (draft):** 5 coarse phases (numbered continuing from v1.0 close per GSD convention) — (6) Platform Integration Foundations, (7) Compliance Rules Engine v0, (8) Intake + Approval Workflow, (9) AP + NF-e 3-way Match, (10) Schulz Pilot Onboarding + Commercial Validation Gate.
+- **Plan:** none yet — `/gsd-discuss-phase 6` is the next step.
 - **Status:** Canon edits landed; pre-MVP research (`DATA_PROVIDERS.md`) desk pass complete; provider lock pending SERPRO commercial quote.
 - **Resume file:** `.planning/ROADMAP.md > Milestone v2.0` + this STATE.md.
 - **Discuss mode:** `discuss` (per `.planning/config.json`) — each phase must start with `/gsd-discuss-phase` before planning.
@@ -76,6 +78,9 @@ _(empty — all 4 Phase 4 + 5.1 verification actions user-attested complete on 2
 - **2026-04-17 — ICP dual framing.** Platform/API layer (v2.1+): horizontal, any vertical. UI-S2P product (v2.0): vertical lock is evidence-driven, decided at end of Phase 2 based on Rhauane's top 3-5 warm-network contacts. ICP size ceiling flexes to include enterprise design partners (e.g., Schulz) case-by-case; enterprise-only features only enter via mid-market customer-pull (2026-04-12 Schulz governance rule preserved).
 - **2026-04-17 — Phase 4 + 5.1 close option (a) chosen.** The 4 pending human verification actions (cross-browser PKCE, webhook 2xx curl, Vercel build-failure alert, PostHog webhook-failure insight) **must close before Milestone v2.0 Phase 1 opens** — not deferred. User + Vinicius Yan own closure this week. Once VERIFICATION evidence lands in `04-VERIFICATION.md` + `5.1-VERIFICATION.md`, run `/gsd-complete-milestone` for v1.0, then `/gsd-discuss-phase` for v2.0 Phase 1.
 - **2026-04-17 (late) — Phase 4 + 5.1 verification: user-attested complete.** All four human actions (cross-browser PKCE, webhook 2xx, Vercel build-failure alert, PostHog webhook-failure insight) marked done per user statement. Frontmatter advanced to `completed_phases: 5 / percent: 100 / status: ready-to-complete`. **Documentation gap acknowledged:** `04-VERIFICATION.md` and `5.1-VERIFICATION.md` still carry the `[PASTE EVIDENCE]` placeholders (timestamps, screenshot refs, curl outputs). This is a known TODO — evidence paste deferred with user's explicit attestation as the interim closure signal. If a future audit needs the original logs, user + Vinicius Yan retain them; STATE.md records the attestation here as the auditable trail for now.
+- **2026-04-19 — Milestone v1.0 formally closed.** Phase directories `01..04 + 5.1` moved from `.planning/phases/` to `.planning/milestones/v1.0-phases/` (unblocks v2.0 phase numbering in `gsd-tools`). Git tag `v1.0` created locally (push pending user sign-off). No further audit or retro document generated — user-attested Phase 4 + 5.1 closure (2026-04-17) remains the audit signal; a future hardening milestone may produce the RETROSPECTIVE.md + evidence paste at leisure. Supersedes the "Canon edits uncommitted" note in prior version of STATE.md; all v1.0 canon is now committed (commits `fe561b8f`, `8bbed400`, plus the archival commit that follows this update).
+- **2026-04-19 — Tenancy primitive normalization (full sweep).** The planning token `organization_id` replaced with `account_id` across: PLAT-01 + PLAT-07 canon (PROJECT.md, REQUIREMENTS.md); `.planning/research/ARCHITECTURE.md` (~18 occurrences in SQL/TS/feature-flag/log-schema examples); root `AGENTS.md` pattern table (line 157); 5 design specs in `docs/superpowers/specs/` (2026-04-13-foundation-refinement, 2026-04-14-supplier-list/requests/risk-report/workspace-dashboard — the latter 4 being the Pass 1 pre-convergence specs). Makerkit `account_id` is the implementation primitive. Anti-pattern guardrails preserved as meta-references: `docs/engineering/rls-security-patterns.md:28,91`, `apps/web/supabase/AGENTS.md:94`, `packages/supabase/AGENTS.md:59`, root `AGENTS.md:104`. Archived v1.0 history + Makerkit's own migration doc untouched.
+- **2026-04-19 — v2.0 phases renumbered 1..5 → 6..10** per GSD convention (`milestones/milestone-archive.md:123`: "Continue phase numbering in next milestone (never restart at 01)"). Resolves `gsd-tools init phase-op N` collision between v1.0 archived phases and v2.0 active phases. ROADMAP.md + STATE.md updated. Historical 2026-04-17 Resolved user input entries left with original Phase 1/2/3/4/5 numbering (immutable log); forward-looking references renumbered. Mapping: Platform Integration Foundations = Phase 6; Compliance Rules Engine v0 = Phase 7; Intake + Approval Workflow = Phase 8; AP + NF-e 3-way Match = Phase 9; Schulz Pilot + Gate 2 = Phase 10.
 - **2026-04-17 — DATA_PROVIDERS.md desk research completed.** Provisional selection: SERPRO CNPJ API Query (primary for Receita data, contingent on ≤ R$0.03/query quote + ≤ 10 business days access); Portal da Transparência API (primary for CEIS/CNEP sanctions, free, 90 rpm day / 300 rpm night, self-service email auth); CNJ DataJud Público (primary for processos judiciais, free); Jusbrasil secondary only if Schulz pilot exposes gap; idwall skipped for MVP v2.0 (cost/sales-cycle mismatch); BigDataCorp remains standby. Supplementary free sources catalogued (brasilapi, receitaws, OFAC SDN file sync). Decision rationale + rollback trigger recorded in `.planning/research/DATA_PROVIDERS.md`. Formal PROJECT.md Key Decision row will land after the SERPRO commercial contact either confirms price or triggers rollback.
 
 ### Verified Vercel state (2026-04-13, via CLI 48.9.0; refreshed 2026-04-14 via 51.1.0)
@@ -133,11 +138,11 @@ _(empty — all 4 Phase 4 + 5.1 verification actions user-attested complete on 2
 
 | Phase | Focus | Status |
 |-------|-------|--------|
-| 1. Platform Integration Foundations | Auth+RBAC hardening, PR state machine (GLUE-A), event bus (GLUE-B), audit cross-join (GLUE-C), DataProvider pkg scaffolding | Not started (awaiting `/gsd-discuss-phase`) |
-| 2. Compliance Rules Engine v0 | 16 MOD 1 reqs + data provider wiring (Serpro + Portal da Transparência + CNJ DataJud per DATA_PROVIDERS.md) + HITL queue | Not started (depends on Phase 1) |
-| 3. Intake + Approval Workflow | 5 MOD 5 reqs + supplier CRUD (SUPP-01/02) + homologation workspace (ONBD-01) + compliance gate wiring | Not started (depends on Phase 2) |
-| 4. AP + NF-e 3-way Match | AP-01 (manual XML upload) + AP-02 (3-way match) + contract upload (CNTR-SLIM-01) | Not started (depends on Phase 3) |
-| 5. Schulz Pilot + Gate 2 Commercial Validation | Pilot deploy, 5 real PRs end-to-end, renewal / LOI | Not started (depends on Phase 4) |
+| 6. Platform Integration Foundations | Auth+RBAC hardening, PR state machine (GLUE-A), event bus (GLUE-B), audit cross-join (GLUE-C), DataProvider pkg scaffolding | Not started (awaiting `/gsd-discuss-phase 6`) |
+| 7. Compliance Rules Engine v0 | 16 MOD 1 reqs + data provider wiring (Serpro + Portal da Transparência + CNJ DataJud per DATA_PROVIDERS.md) + HITL queue | Not started (depends on Phase 6) |
+| 8. Intake + Approval Workflow | 5 MOD 5 reqs + supplier CRUD (SUPP-01/02) + homologation workspace (ONBD-01) + compliance gate wiring | Not started (depends on Phase 7) |
+| 9. AP + NF-e 3-way Match | AP-01 (manual XML upload) + AP-02 (3-way match) + contract upload (CNTR-SLIM-01) | Not started (depends on Phase 8) |
+| 10. Schulz Pilot + Gate 2 Commercial Validation | Pilot deploy, 5 real PRs end-to-end, renewal / LOI | Not started (depends on Phase 9) |
 
 Coverage (v2.0 MVP v0): 27 distinct module reqs + 3 cross-cutting integration workstreams (GLUE-A/B/C) + inherited Platform (PLAT-01, PLAT-02, PLAT-04 from v1.0). Full details in `.planning/ROADMAP.md > Milestone v2.0`.
 
@@ -147,16 +152,16 @@ Coverage (v2.0 MVP v0): 27 distinct module reqs + 3 cross-cutting integration wo
 
 **Milestone v1.0 fechado 2026-04-17. Milestone v2.0 Supplier-First S2P MVP agora ativo em `planning`.**
 
-### ▶ Next up: `/gsd-discuss-phase` para Milestone v2.0 Phase 1 (Platform Integration Foundations)
+### ▶ Next up: `/gsd-discuss-phase 6` para Milestone v2.0 Phase 6 (Platform Integration Foundations)
 
 Discuss mode obrigatório per `.planning/config.json`. O phase kickoff deve surfaceamento das assumptions (GLUE-A/B/C integration workstream design, DataProvider package layout, cross-context event model, audit_log cross-join shape, PR lifecycle state machine states). Depois: `/gsd-plan-phase` → `/gsd-execute-phase`.
 
 ### Outstanding (not blocking)
 
-- **SERPRO commercial contact** — confirm pricing (≤ R$0.03/query target) and access credentials. Once received, promote SERPRO CNPJ API Query from provisional-primary to locked-primary; log as Key Decision row in PROJECT.md superseding the 2026-04-17 "BigDataCorp standby + provider research" row. Until then, Phase 2 (Compliance Rules Engine v0) runs on brasilapi.com.br as bridge CNPJ source + Portal da Transparência for sanctions + CNJ DataJud for processos.
+- **SERPRO commercial contact** — confirm pricing (≤ R$0.03/query target) and access credentials. Once received, promote SERPRO CNPJ API Query from provisional-primary to locked-primary; log as Key Decision row in PROJECT.md superseding the 2026-04-17 "BigDataCorp standby + provider research" row. Until then, Phase 7 (Compliance Rules Engine v0) runs on brasilapi.com.br as bridge CNPJ source + Portal da Transparência for sanctions + CNJ DataJud for processos.
 - **Evidence paste into `04-VERIFICATION.md` + `5.1-VERIFICATION.md`** — documented TODO; user-attested closure is the current audit signal. Not blocking v2.0 kickoff.
-- **Hardening milestone scoping** — at some point, define a milestone covering LEGAL-01..05 (Privacy + ToS + branding + placeholder cleanup), DMARC at apex, legacy POSTHOG env var cleanup, `04-VERIFICATION` + `5.1-VERIFICATION` evidence paste, DIVERGENCIA remediations. Not required before v2.0 Phase 1 starts; surface during or after Milestone v2.0 Phase 1 discuss.
+- **Hardening milestone scoping** — at some point, define a milestone covering LEGAL-01..05 (Privacy + ToS + branding + placeholder cleanup), DMARC at apex, legacy POSTHOG env var cleanup, `04-VERIFICATION` + `5.1-VERIFICATION` evidence paste, DIVERGENCIA remediations. Not required before v2.0 Phase 6 starts; surface during or after Milestone v2.0 Phase 6 discuss.
 
 ### Commit discipline
 
-Canon edits from 2026-04-17 (PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, new MILESTONES.md + milestones/v1.0-*.md + research/DATA_PROVIDERS.md) are **uncommitted** as of this write. Per `CLAUDE.md > Risky Actions`, commit/stage operations in `.planning/` need explicit user approval; user asked to pause at Step 4 before opening the v2.0 phase discussion.
+Canon edits from 2026-04-17 + 2026-04-19 are **committed**. Sequence: `fe561b8f` (manual v1.0 content archival + v2.0 opening), `8bbed400` (tenancy primitive normalization), plus the formal-closure archival commit that lands with this STATE update. v1.0 git tag created locally; push to remote pending explicit user sign-off (tags to origin are visible to others). Per `CLAUDE.md > Risky Actions`, future commit/stage operations in `.planning/` still need explicit user approval.

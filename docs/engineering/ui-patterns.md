@@ -31,7 +31,7 @@ shadcn/ui + Base UI (via Makerkit) + Tailwind v4 + Next.js 16 App Router + React
 
 ## `Trans` mandatory
 
-Every user-facing string goes through `Trans` from `@kit/ui/trans` (or `useTranslations` / `getTranslations` for programmatic use). PT-BR is the default locale; keys live under `apps/web/public/locales/pt-BR/`. A string hard-coded in JSX is an anti-pattern.
+Every user-facing string goes through `Trans` from `@kit/ui/trans` (or `useTranslations` / `getTranslations` for programmatic use). PT-BR is the default locale; namespace JSON files live under `apps/web/i18n/messages/pt-BR/` (EN fallback in `apps/web/i18n/messages/en/`) and are loaded by `apps/web/i18n/request.ts` via `next-intl`. A string hard-coded in JSX is an anti-pattern.
 
 ## Forms
 

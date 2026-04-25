@@ -29,8 +29,12 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  /* Wonow brand orange — 🧡 — placeholder tokens pending design-system spec (2026-04-21) */
+  --primary: oklch(0.67 0.18 42);
   --primary-foreground: oklch(0.985 0 0);
+  --brand: oklch(0.67 0.18 42);
+  --brand-foreground: oklch(0.985 0 0);
+  --brand-muted: oklch(0.94 0.04 60);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -64,8 +68,11 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.16 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0 0);
-  --primary-foreground: oklch(0.16 0 0);
+  --primary: oklch(0.72 0.17 42);
+  --primary-foreground: oklch(0.145 0 0);
+  --brand: oklch(0.72 0.17 42);
+  --brand-foreground: oklch(0.145 0 0);
+  --brand-muted: oklch(0.32 0.08 40);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);

@@ -13,28 +13,9 @@ import { Trans } from '@kit/ui/trans';
 
 import { SiteNavigationItem } from './site-navigation-item';
 
-const links = {
-  Blog: {
-    label: 'marketing.blog',
-    path: '/blog',
-  },
-  Changelog: {
-    label: 'marketing.changelog',
-    path: '/changelog',
-  },
-  Docs: {
-    label: 'marketing.documentation',
-    path: '/docs',
-  },
-  Pricing: {
-    label: 'marketing.pricing',
-    path: '/pricing',
-  },
-  FAQ: {
-    label: 'marketing.faq',
-    path: '/faq',
-  },
-};
+// Funnel-focused landing (Decision C5, 2026-04-21): nav trimmed to demo-booking path only.
+// Hidden for now: Blog, Changelog, Docs, Pricing, FAQ. Restore when those surfaces are ready.
+const links: Record<string, { label: string; path: string }> = {};
 
 export function SiteNavigation() {
   const NavItems = Object.values(links).map((item) => {

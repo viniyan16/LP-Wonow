@@ -2,9 +2,11 @@
 
 **Domain:** Brazilian B2B supplier and procurement intelligence platform
 **Current canonical framing:** Product Catalog (5 Products + 3 Add-Ons + Platform) with an orthogonal NOW/NEXT/LATER priority axis
-**Updated:** 2026-04-17
+**Updated:** 2026-04-17; scope realigned 2026-04-20 to reflect v2.0 NOW promotion
 **Overall Confidence:** HIGH
 **Status note:** this file will be merged into upcoming `.planning/research/PRODUCT_SUITE.md` (CPTO decision 2026-04-17). Kept in sync with the new catalog structure in the meantime.
+
+> **Scope update (2026-04-20):** the "current NOW scope" framing below now reflects the v2.0 promotion on 2026-04-17, which extended NOW downstream from the supplier-first wedge into a minimal S2P loop. Canonical detail in `.planning/PROJECT.md` and `.planning/REQUIREMENTS.md`. If this file and canonical planning disagree, canonical wins.
 
 ---
 
@@ -24,16 +26,18 @@ Wonow is organized as a catalog:
 
 **Platform (5 sub-areas):** Identity & Tenancy (PLAT-01..03) · Core Operations (PLAT-04..05) · Data Governance (PLAT-06) · Observability & Flags (PLAT-07..08) · AI Platform (shared kernel lens over MODULE 10 AI-01/02/06)
 
-The **current NOW scope** is the supplier-first wedge:
+The **current NOW scope (Milestone v2.0, promoted 2026-04-17)** is the supplier-first wedge extended downstream to close the minimal S2P loop:
 
 - Suppliers & Risk product (Supplier Management, Compliance Intelligence, Supplier Onboarding & Homologation)
 - Contract Lifecycle Management slim slice (manual upload + expiry cron + status badge)
+- Intake-to-Procure partial slice (MODULE 5 — INTK-01/02/03/04/06: requisition form, approval workflow, intake-first routing, embedded compliance check, block non-compliant purchases)
+- Procure-to-Pay partial slice (MODULE 8 — AP-01/02: NF-e XML ingestion and 3-way PO/NF-e/goods-receipt match)
 - BigDataCorp-backed enrichment
 - Required-document collection and expiry control
 - Monitoring, alerts, and review operations
 - Platform foundations (PLAT-01..08)
 
-Intake-to-Procure, Procure-to-Pay, Source-to-Pay, full Contract Lifecycle Management, and the three Add-Ons are in the catalog with **LATER tag** — they are committed products, just not the immediate NOW scope. Any can shift tag on validated customer pull.
+Source-to-Pay, the remaining MODULE 5 requirement (INTK-05 budget control), the remaining MODULE 8 requirements (AP-03 tax, AP-04 payment approval, AP-05 PIX/Boleto), full Contract Lifecycle Management (MODULE 7-full), and the three Add-Ons are in the catalog with **LATER tag** — they are committed products, just not the immediate NOW scope. Any can shift tag on validated customer pull.
 
 ## Current Build Priority
 

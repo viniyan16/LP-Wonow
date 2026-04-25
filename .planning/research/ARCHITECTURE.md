@@ -8,11 +8,13 @@
 
 ## Executive Summary
 
-B2B procurement platforms still follow a layered architecture in the software-systems sense (service tiers, data flows, bounded contexts), but Wonow's product catalog is flat (5 Products + 3 Add-Ons + Platform) and the implementation target is governed by priority tags. The **NOW-tagged slice** is the supplier-first wedge: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations. The architecture must prioritize supplier records, compliance checks, homologation review, document validity tracking, and monitoring before deeper buyer-side intake/orchestration.
+B2B procurement platforms still follow a layered architecture in the software-systems sense (service tiers, data flows, bounded contexts), but Wonow's product catalog is flat (5 Products + 3 Add-Ons + Platform) and the implementation target is governed by priority tags. The **NOW-tagged slice (Milestone v2.0, promoted 2026-04-17)** is the supplier-first wedge extended downstream to close the minimal S2P loop: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Intake-to-Procure partial slice (MODULE 5 — INTK-01/02/03/04/06) + Procure-to-Pay partial slice (MODULE 8 — AP-01/02) + Platform foundations. The architecture still prioritizes supplier records, compliance checks, homologation review, document validity tracking, and monitoring as the foundation; v2.0 then layers on a minimal buyer-side intake + approval + NF-e match surface on top of that foundation.
 
-**Key validation:** the compliance engine remains a foundational dependency, but it should currently be attached first to supplier qualification and supplier status management. Buyer-side purchase workflows (Intake-to-Procure product) remain committed in the catalog with LATER tag; they are simply not the NOW scope.
+**Key validation:** the compliance engine remains a foundational dependency. v2.0 attaches it to both supplier qualification (original framing) and the intake-approval gate (INTK-04 embeds the compliance check in the approval flow). Source-to-Pay (MODULE 6), full MODULE 7, INTK-05 (budget control), and AP-03/04/05 (tax, payment approval, PIX/Boleto) remain committed in the catalog with LATER tag; they are simply not the NOW scope.
 
-**Key additions over existing architecture doc:** this document adds formal state machines, detailed TOTVS Protheus integration patterns, and a priority-driven build sequence aligned to the current NOW-tagged supplier-first slice.
+**Key additions over existing architecture doc:** this document adds formal state machines, detailed TOTVS Protheus integration patterns, and a priority-driven build sequence aligned to the current NOW-tagged v2.0 slice.
+
+> **Scope update (2026-04-20):** the NOW framing above was updated to reflect v2.0's downstream extension (MODULE 5 partial + MODULE 8 partial). Canonical detail in `.planning/PROJECT.md` and `.planning/REQUIREMENTS.md`. If this file and canonical planning disagree, canonical wins.
 
 **Precedence note (2026-04-12):** Sections 1-10 preserve the original architecture-v5 reasoning and patterns. For current-build execution topology, background infrastructure, and HITL runtime mechanics, Section 11 is authoritative and supersedes any earlier `Temporal/BullMQ/AWS` references in this document.
 
@@ -142,12 +144,12 @@ API Route: POST /api/compliance/batch
     | Returns { batchId, workflowId } immediately
     |
     v
-Temporal: startWorkflow("batchSupplierScan", { cnpjs, orgId, batchId })
+Temporal: startWorkflow("batchSupplierScan", { cnpjs, account_id, batchId })
     |
     v
 Parent Workflow: batchSupplierScan
     | For each CNPJ (fan-out):
-    |   startChildWorkflow("checkSupplierCompliance", { cnpj, orgId })
+    |   startChildWorkflow("checkSupplierCompliance", { cnpj, account_id })
     |       |
     |       v
     |   Child Workflow: checkSupplierCompliance
@@ -195,14 +197,14 @@ Parent Workflow: all children complete (allSettled)
     | Calculate portfolio risk distribution
     |
     v
-BullMQ Job: generateRiskReport({ batchId, orgId })
+BullMQ Job: generateRiskReport({ batchId, account_id })
     | Fetch aggregated data from Supabase
     | Render PDF/HTML (@react-pdf/renderer or Puppeteer)
     | Upload to Supabase Storage
     | Update risk_reports table (status: READY, pdf_url)
     |
     v
-BullMQ Job: sendNotification({ type: "report_ready", orgId, userId })
+BullMQ Job: sendNotification({ type: "report_ready", account_id, userId })
     | Email to requesting user
     Done
 ```
@@ -227,7 +229,7 @@ Same as the child workflow in batch mode, but triggered directly. Sources:
 Temporal Cron Workflow: every 24h at 02:00 BRT
     |
     v
-Activity: getSuppliersDueForRecheck(orgId)
+Activity: getSuppliersDueForRecheck(account_id)
     | Query: suppliers WHERE last_check_at < NOW() - recheck_interval
     | recheck_interval based on risk_score:
     |   LOW    (0-30):  every 30 days
@@ -252,14 +254,14 @@ Every external data source call follows this pattern:
 async function fetchDataSource(cnpj: string): Promise<SourceData> {
   const cacheKey = `${source}:${cnpj}`;
   const cached = await redis.get(cacheKey);
-  
+
   if (cached) {
     return { ...JSON.parse(cached), cached: true };
   }
-  
+
   const data = await sourceApi.fetch(cnpj);
   await redis.setex(cacheKey, TTL_BY_SOURCE[source], JSON.stringify(data));
-  
+
   return { ...data, cached: false };
 }
 ```
@@ -289,7 +291,7 @@ API Route: POST /api/requests
     | audit_log entry
     |
     v
-Temporal: startWorkflow("purchaseApproval", { requestId, orgId })
+Temporal: startWorkflow("purchaseApproval", { requestId, account_id })
     |
     +-- Activity: checkSupplierCompliance(supplierId)
     |   Runs cached compliance check (same engine)
@@ -448,7 +450,7 @@ function validateTransition(from: SupplierStatus, to: SupplierStatus): boolean {
     +----------+
     | FAILED   |  External API failure after Temporal retries exhausted
     +----------+  (admin can manually re-trigger)
-    
+
     +-----------+
     | CANCELLED |  Admin cancels pending check
     +-----------+
@@ -546,7 +548,7 @@ function validateTransition(from: SupplierStatus, to: SupplierStatus): boolean {
 ```typescript
 interface ApprovalRule {
   id: string;
-  organization_id: string;
+  account_id: string;
   priority: number;        // Evaluation order
   condition: {
     amount_gte?: number;      // R$ threshold
@@ -607,17 +609,17 @@ async function checkSupplierCompliance(cnpj: string): Promise<ComplianceDecision
   const cnep = await activities.checkCNEP(cnpj);
   const receita = await activities.checkReceitaFederal(cnpj);
   const tst = await activities.checkTST(cnpj);
-  
+
   const findings = aggregateFindings([bigdata, ceis, cnep, receita, tst]);
   const decision = await activities.applyRulesEngine(findings);
-  
+
   if (decision.confidence < 0.7 || decision.decision === 'REJECTED') {
     const humanDecision = await workflow.condition(
       () => reviewSignalReceived,
       '48h'
     );
   }
-  
+
   await activities.persistDecision(decision);
   return decision;
 }
@@ -674,19 +676,19 @@ function evaluateCompliance(data: SupplierProfile, rules: TenantRules): Complian
       };
     }
   }
-  
+
   // Phase 2: FLAG rules (accumulate all)
   const findings: Finding[] = [];
   for (const rule of FLAG_RULES) {
     const result = rule.evaluate(data, rules);
     if (result.triggered) findings.push(result.finding);
   }
-  
+
   // Phase 3: Scoring
   const risk_score = calculateWeightedScore(findings);
   const decision = risk_score <= 60 ? 'APPROVED' : 'REVIEW_REQUIRED';
   const confidence = findings.length === 0 ? 1.0 : calculateConfidence(findings);
-  
+
   return { decision, confidence, risk_score, findings, reasoning: generateReasoning(findings) };
 }
 ```
@@ -702,7 +704,7 @@ function evaluateCompliance(data: SupplierProfile, rules: TenantRules): Complian
 ```sql
 CREATE TABLE audit_log (
   id UUID DEFAULT gen_random_uuid(),
-  organization_id UUID NOT NULL,
+  account_id UUID NOT NULL,
   entity_type TEXT NOT NULL,
   entity_id UUID NOT NULL,
   action TEXT NOT NULL,
@@ -728,14 +730,14 @@ REVOKE UPDATE, DELETE ON audit_log FROM authenticated;
 ```typescript
 interface ERPAdapter {
   readonly name: string;
-  
+
   // Initial read operations for supplier sync
-  fetchSuppliers(orgId: string, since?: Date): Promise<WonowSupplier[]>;
-  
+  fetchSuppliers(account_id: string, since?: Date): Promise<WonowSupplier[]>;
+
   // Later write operations for deeper procurement flows
   pushComplianceStatus(supplierId: string, status: ComplianceStatus): Promise<void>;
   createPurchaseOrder?(request: ApprovedRequest): Promise<string>;
-  
+
   // Event operations when the ERP supports them
   onSupplierChange?(callback: (event: SupplierChangeEvent) => void): void;
 }
@@ -841,7 +843,7 @@ interface ThreeWayMatch {
   po: PurchaseOrder;
   receipt: GoodsReceipt;
   nfe: ParsedNFeXML;
-  
+
   discrepancies: Array<{
     field: 'quantity' | 'unit_price' | 'total' | 'tax';
     po_value: number;
@@ -850,7 +852,7 @@ interface ThreeWayMatch {
     tolerance_pct: number;  // Configurable per tenant
     within_tolerance: boolean;
   }>;
-  
+
   status: 'MATCHED' | 'PARTIAL_MATCH' | 'MISMATCH' | 'PENDING_RECEIPT';
 }
 ```
@@ -1167,7 +1169,7 @@ Following the CEO review (2026-04-12) and the eng review immediately after (same
 ```
 contracts
   id                 uuid PK
-  organization_id    uuid FK (RLS)
+  account_id    uuid FK (RLS)
   supplier_id        uuid FK -> suppliers
   pdf_url            text   (Supabase Storage signed URL)
   vigencia_start     date
@@ -1182,7 +1184,7 @@ contracts
   archived_at        timestamptz NULL
 ```
 
-Indexes: `(organization_id, vigencia_end)` for cron scan; `(supplier_id, status)` for supplier detail aggregation.
+Indexes: `(account_id, vigencia_end)` for cron scan; `(supplier_id, status)` for supplier detail aggregation.
 
 **Pipeline — `contractExpiryChecker` Vercel Cron (daily 05:00 UTC = 02:00 BRT)**
 
@@ -1206,22 +1208,22 @@ Pseudocode:
 ```typescript
 // apps/web/app/api/compliance/cross-reference-qsa/route.ts
 export async function POST(req: Request) {
-  const { supplier_id, organization_id, qsa } = await req.json();
-  const pepper = await vault.get(`qsa_pepper:${organization_id}`);
-  
+  const { supplier_id, account_id, qsa } = await req.json();
+  const pepper = await vault.get(`qsa_pepper:${account_id}`);
+
   const hashed = qsa.map(m => ({
     cpf_hash: sha256(m.cpf + pepper),
     name_normalized: normalizePtBR(m.name),
     role: m.role,
   }));
-  
+
   const matches = await db.query(/* join qsa_members + suppliers ... */);
-  
+
   const strongMatches = matches.filter(m => hashed.some(h => h.cpf_hash === m.cpf_hash));
   const weakMatches = matches.filter(/* name + role overlap */);
-  
+
   if (strongMatches.length === 0 && weakMatches.length === 0) return NextResponse.json(null);
-  
+
   await emitFinding({
     finding_type: 'qsa_overlap_with_existing_supplier',
     severity: strongMatches.length > 0 ? 'flag' : 'info',
@@ -1235,7 +1237,7 @@ export async function POST(req: Request) {
 
 **Rule interaction:** COMP-DATA-12 emits the `qsa_overlap_with_existing_supplier` finding and feeds reviewer context plus tenant-configurable scoring inputs without changing the canonical 4 REJECT + 7 FLAG rule count in `REQUIREMENTS.md`.
 
-**New table:** `qsa_members` (organization_id, supplier_id, cpf_hash, name_normalized, role, entry_date, exit_date). Indexed on `(organization_id, cpf_hash)` and `(organization_id, name_normalized, role)`.
+**New table:** `qsa_members` (account_id, supplier_id, cpf_hash, name_normalized, role, entry_date, exit_date). Indexed on `(account_id, cpf_hash)` and `(account_id, name_normalized, role)`.
 
 ### 11.3 Source Transparency (SUPP-07)
 
@@ -1321,7 +1323,7 @@ DataSourceError (base)
 - Session replay scoped to review workspace only (privacy: excluded on supplier upload forms)
 
 **Infra layer — Vercel Observability:**
-- Runtime logs: pino structured, tagged with `organization_id`, `workflow_id`, `cnpj`, `actor`, `trace_id`
+- Runtime logs: pino structured, tagged with `account_id`, `workflow_id`, `cnpj`, `actor`, `trace_id`
 - Function metrics: duration, invocations, errors, cold starts (Vercel native)
 - Cron history: Vercel dashboard shows success/failure timestamps per scheduled job
 
@@ -1350,13 +1352,13 @@ DataSourceError (base)
 
 ```sql
 feature_flags_cache (
-  organization_id uuid NULL,   -- NULL = global
+  account_id uuid NULL,   -- NULL = global
   flag_key text,
   enabled boolean,
   config jsonb,
   synced_at timestamptz,
   source text default 'posthog',
-  PRIMARY KEY (COALESCE(organization_id::text, 'global'), flag_key)
+  PRIMARY KEY (COALESCE(account_id::text, 'global'), flag_key)
 )
 ```
 
@@ -1371,9 +1373,9 @@ feature_flags_cache (
 ```typescript
 async function getFeatureFlag(org_id: string, key: string): Promise<boolean> {
   const cached = await db.query(
-    `SELECT enabled FROM feature_flags_cache 
-     WHERE flag_key = $1 AND (organization_id = $2 OR organization_id IS NULL) 
-     ORDER BY organization_id NULLS LAST LIMIT 1`,
+    `SELECT enabled FROM feature_flags_cache
+     WHERE flag_key = $1 AND (account_id = $2 OR account_id IS NULL)
+     ORDER BY account_id NULLS LAST LIMIT 1`,
     [key, org_id]
   );
   if (cached && isRecent(cached.synced_at)) return cached.enabled;
@@ -1404,7 +1406,7 @@ Current build sequence replaces Section 10's priority list:
      qsa_members, onboarding_reviews, supplier_documents, contracts,
      risk_reports, audit_log, feature_flags_cache, tenant_api_costs,
      dsr_requests
-   - CI test: every table with organization_id has RLS policy asserted
+   - CI test: every table with account_id has RLS policy asserted
 
 3. Makerkit configuration
    - Auth, multi-tenancy, RBAC (admin/reviewer/viewer), org context

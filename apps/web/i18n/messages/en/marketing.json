@@ -41,6 +41,140 @@
   "contactError": "An error occurred while sending your message",
   "contactSuccessDescription": "We have received your message and will get back to you as soon as possible",
   "contactErrorDescription": "An error occurred while sending your message. Please try again later",
-  "footerDescription": "Here you can add a description about your company or product",
-  "copyright": "© Copyright {year} {product}. All Rights Reserved."
+  "footerDescription": "Decision Engine for enterprise procurement. Supplier compliance, third-party risk, and procurement flow unified into a justified decision under LGPD.",
+  "copyright": "© Copyright {year} {product}. All Rights Reserved.",
+
+  "landing": {
+    "pill": {
+      "label": "New",
+      "text": "Decision Engine · Built for Brazil's tax reform 2026–2033"
+    },
+    "hero": {
+      "headline": "The Decision Engine that unifies supplier compliance, risk, and procurement.",
+      "subhead": "Onboarding, homologation, risk, and payment — one auditable decision. A single platform in place of spreadsheets, consultancies, and fragmented systems.",
+      "ctaPrimary": "See Wonow in action",
+      "ctaSecondary": "Talk to a specialist",
+      "trustMicroline": "15 years in enterprise compliance · LGPD · Data hosted in Brazil · 7-year audit trail"
+    },
+    "anchors": {
+      "eyebrow": "Built for teams that demand traceability",
+      "heading": "Compliance, risk, and decisions — aligned with Brazil's regulatory moment",
+      "item1": "Aligned with Brazil's tax reform 2026–2033 (IBS/CBS · split payment)",
+      "item2": "LGPD · data hosted in Brazil",
+      "item3": "Built by an operator with 15 years in enterprise compliance"
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "heading": "Every Brazilian company bleeds cash on procurement. Few can prove how much.",
+      "body": "Across nine categories of procurement loss in enterprise-scale Brazilian companies, the typical total passes R$2 million a year. No director sees it because the data is scattered across ERP, spreadsheets, consultancies, and inboxes.",
+      "card1Title": "Off-contract buying",
+      "card1Amount": "R$624K / year",
+      "card1Body": "Maverick spend sneaks in through non-compliant suppliers. You discover it at close — too late to reverse.",
+      "card2Title": "Duplicate payments",
+      "card2Amount": "R$518K / year",
+      "card2Body": "Invoices paid against expired contracts, unchecked POs, suppliers hiding bad history behind new CNPJs. No system cross-checks.",
+      "card3Title": "Fiscal errors + fines",
+      "card3Amount": "R$314K / year",
+      "card3Body": "R$216K in accounting errors + R$98K in fines and interest. Brazil's 2026–2033 tax reform raises the exposure — split payment is unforgiving."
+    },
+    "solution": {
+      "eyebrow": "What you do with Wonow",
+      "heading": "Everything your team needs to pick the right supplier — in one place.",
+      "subhead": "Wonow replaces spreadsheets, consultancies, and fragmented systems with a justified, auditable decision — ready for Brazil's tax reform.",
+      "pillar1Label": "Supplier compliance",
+      "pillar1Title": "Decide with rules, not analyst memory.",
+      "pillar1Body": "New supplier triggers the engine. In low confidence, a human reviewer steps in — no silent default. Every decision leaves an audit trail.",
+      "pillar1Bullet1": "Automated checks on Receita, CEIS/CNEP, labor courts, and sanctions",
+      "pillar1Bullet2": "Shareholder cross-reference — detects new CNPJs hiding bad history",
+      "pillar1Bullet3": "Structured decision: approved, rejected, or under review",
+      "pillar2Label": "Third-party risk (TPRM)",
+      "pillar2Title": "Homologation that doesn't die at the first 'OK'.",
+      "pillar2Body": "Qualification workflow configurable per category. Certifications, licenses, and insurances with expiry control. Continuous monitoring after the supplier is live.",
+      "pillar2Bullet1": "Workspace with status, findings, documents, and pending actions",
+      "pillar2Bullet2": "Checklist configurable by category and criticality",
+      "pillar2Bullet3": "Automated alerts when a document or status changes",
+      "pillar3Label": "Procurement flow (P2P)",
+      "pillar3Title": "From request to invoice — with compliance in the loop.",
+      "pillar3Body": "Requisition, tiered approvals, embedded compliance gate, and automated NF-e × PO × receipt matching. The supplier base and contract controls close the loop.",
+      "pillar3Bullet1": "Contracts in one place, with automatic expiry alerts",
+      "pillar3Bullet2": "Unified supplier base — CSV, saved filters, and audit-by-decision",
+      "pillar3Bullet3": "TOTVS Protheus and SAP integration, delivered in stages"
+    },
+    "howItWorks": {
+      "eyebrow": "How it works in practice",
+      "heading": "Three steps to a justified decision.",
+      "step1Title": "Import your supplier base",
+      "step1Body": "CSV or direct ERP sync. On day 1 the rules engine runs automated checks on official sources — no consultancy required.",
+      "step2Title": "Decide with rules, not memory",
+      "step2Body": "Approved, rejected, or under review — every decision documented. An ambiguous supplier escalates to a human reviewer, no silent default.",
+      "step3Title": "Monitor and pay with safety",
+      "step3Body": "Status changes, you know. Contract expires, you know. An invoice hits a non-compliant supplier — the flow blocks before the problem turns into loss."
+    },
+    "differentiation": {
+      "eyebrow": "Why Wonow",
+      "heading": "Why Wonow instead of a spreadsheet or a global suite?",
+      "tile1Label": "vs point-SRM",
+      "tile1Body": "Wonow doesn't stop at onboarding. Compliance, homologation, and flow-to-invoice share one audit trail. One contract, one platform, one decision.",
+      "tile2Label": "vs global S2P suite",
+      "tile2Body": "Built for Brazilian reality: tax reform, official national sources, data hosted in Brazil. No currency risk, no lost regulatory context in translation.",
+      "tile3Label": "vs spreadsheet + ERP",
+      "tile3Body": "Deterministic decisions instead of analyst memory. Human reviewer when the rule says 'check'. INSERT-only audit trail — external audit actually accepts it."
+    },
+    "integrations": {
+      "eyebrow": "Integrations",
+      "heading": "Connects to your ecosystem without rework.",
+      "body": "Wonow fits between your ERP master data and your day-to-day procurement flow — supplier sync, contract × PO × invoice match, and a single audit trail.",
+      "item1": "TOTVS Protheus",
+      "item2": "SAP",
+      "item3": "Oracle",
+      "item4": "Microsoft Dynamics 365"
+    },
+    "trust": {
+      "eyebrow": "Enterprise governance",
+      "heading": "Enterprise governance, by default.",
+      "item1Title": "Data hosted in Brazil",
+      "item1Body": "National infrastructure. Domestic latency. Simpler LGPD posture for your legal team.",
+      "item2Title": "Explicit LGPD retention",
+      "item2Body": "Raw payloads for 30 days. Decisions and findings for 7 years. Documented policy.",
+      "item3Title": "INSERT-only audit trail",
+      "item3Body": "Immutable for 7 years. Every decision reproducible, every rule versioned.",
+      "item4Title": "Human reviewer in the loop",
+      "item4Body": "REJECT or low-confidence decisions escalate to human review — no silent default."
+    },
+    "founder": {
+      "eyebrow": "Who builds this",
+      "heading": "Built by operators with 15 years in enterprise compliance.",
+      "body": "Supplier compliance isn't a checkbox — it's the difference between paying the right supplier and discovering the problem at close. Wonow's founder spent 15 years running homologation, audit, and TPRM across large Brazilian enterprises. The product solves the pains she saw repeat across client after client — the ones that spreadsheets, outsourced consultancies, and ERPs never closed.",
+      "bullet1": "15 years in enterprise compliance — consultancy, homologation, and TPRM at large companies",
+      "bullet2": "Founding team reads every demo request personally at this stage",
+      "bullet3": "Built from real operator pain, not a market whitepaper"
+    },
+    "pricingTeaser": {
+      "heading": "Pricing designed per client — not per seat.",
+      "body": "Most enterprise customers already spend between R$300K and R$600K per year on fragmented consultancies and tools for the same problem. Wonow replaces that with a single proposal, priced in BRL, no currency exposure. We close scope in a 30-minute conversation.",
+      "cta": "Request a proposal"
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "q1Question": "How do you handle LGPD?",
+      "q1Answer": "Data hosted on Brazilian infrastructure (São Paulo). Raw supplier payloads are retained 30 days; decisions and findings, 7 years. RIPD and DPO defined. No personal-data collection beyond what homologation and compliance require.",
+      "q2Question": "Which data sources do you query?",
+      "q2Answer": "Official Brazilian sources: Receita Federal (registration status), CEIS/CNEP (Portal da Transparência), labor courts, international sanctions. Each source has an availability check — if a source is down, we mark it unavailable and hold the decision until we can re-query. We never fake a pass.",
+      "q3Question": "How long until my team homologates the first supplier?",
+      "q3Answer": "CSV import on day 1. First automated compliance pass in minutes. Human reviewer unblocks ambiguous suppliers. Total time varies with volume and criticality — we validate the real number during pilot, before promising it.",
+      "q4Question": "Does it integrate with TOTVS Protheus?",
+      "q4Answer": "Yes, in stages. First version: supplier sync (read-only or CSV-backed) with the Protheus master. Bidirectional P2P lands after the supplier base and flow stabilize. SAP B1 follows the same roadmap.",
+      "q5Question": "What's the pricing model?",
+      "q5Answer": "Commercial proposal per customer — no public tiers. Current spend (consultancies + fragmented tools) usually lands between R$300K and R$600K/yr in enterprise companies. Wonow replaces that with a single ACV + one-time setup. We define scope in a 30-minute meeting.",
+      "q6Question": "What if we haven't implemented the tax reform yet?",
+      "q6Answer": "That is exactly why supplier-compliance needs to start now. The IBS/CBS transition (2026–2033) requires verifying supplier fiscal health before split payment. Starting now means being ready when the new regime becomes mandatory."
+    },
+    "finalCta": {
+      "eyebrow": "Talk to a specialist",
+      "heading": "Ready to decide with rules, not memory?",
+      "body": "A 30-minute conversation with the founding team. Rhauane, our CEO, reads every request personally at this stage.",
+      "ctaPrimary": "See Wonow in action",
+      "ctaSecondary": "Talk to a specialist"
+    }
+  }
 }

@@ -140,6 +140,18 @@ Style:
 
 Before using `agent-browser`, always run `agent-browser skills get <name>` for the target skill. See `docs/reference/browser-tooling.md` for the decision matrix.
 
+## Diagrams
+
+New design docs, ADRs, RFCs, and engineering docs use **Mermaid** — `graph TD/LR` for architecture, `sequenceDiagram` or `graph LR` for data flow, `stateDiagram-v2` for state machines. Existing ASCII diagrams in canon stay as-is.
+
+Minimum per substantial design doc:
+
+- one high-level architecture diagram
+- one data flow diagram per primary operation
+- one state machine per non-trivial entity lifecycle or workflow (≥ 3 states, HITL, timeout escalation, or cron lifecycle qualifies)
+
+Supersedes the "Prefer ASCII" guidance in `docs/standards/system-design-template.md > ASCII vs external tooling` for new work. Full rule in root `AGENTS.md > Diagrams & State Machines`.
+
 ## Skills Canon
 
 Skills by work type (Superpowers, gstack, and stack-specific). The three-layer mapping in `## Workflow Discipline` is the primary router; this table covers tooling choices that don't fit cleanly there.
@@ -165,7 +177,7 @@ Skills by work type (Superpowers, gstack, and stack-specific). The three-layer m
 
 1. Am I using the right instruction layer for this path?
 2. Did I verify canonical references literally?
-3. Am I preserving the NOW-tagged supplier-first wedge (Suppliers & Risk + Contract Lifecycle Management slim + Platform)?
+3. Am I preserving the NOW-tagged Milestone v2.0 scope (Supplier-First Wedge: Suppliers & Risk + CLM slim + Platform — rescoped 2026-04-20 per Key Decision C3)? Full breakdown in root `AGENTS.md > Current Product Priority`.
 4. Am I avoiding silent normalization of planning vs implementation terminology?
 5. If I am about to claim success, what command proves it?
 6. If I changed tests or migrated a pattern, what evidence proves the diff is legitimate and complete?

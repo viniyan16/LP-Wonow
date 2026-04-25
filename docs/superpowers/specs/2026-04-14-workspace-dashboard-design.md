@@ -559,7 +559,7 @@ export default async function WorkspacePage({ params }) {
 }
 ```
 
-RLS enforcement: `organization_id = account.id` em toda query (padrão `RLS-first Data Access`).
+RLS enforcement: `account_id` em toda query via `public.has_role_on_account(account_id)` (padrão `RLS-first Data Access`; ver `docs/engineering/rls-security-patterns.md#tenant-mapping-critical`).
 
 ### Tabelas envolvidas (precisarão existir; ainda não implementadas)
 

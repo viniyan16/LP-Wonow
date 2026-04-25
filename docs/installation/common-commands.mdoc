@@ -98,15 +98,26 @@ Or run all three:
 pnpm typecheck && pnpm lint:fix && pnpm format:fix
 ```
 
+{% alert type="note" title="`pnpm typecheck` scope" %}
+The root `pnpm typecheck` runs `turbo typecheck --affected`, which only type-checks workspaces changed since the last commit. On a clean tree it reports success without executing any package's typecheck. To force a full-workspace typecheck locally, run `pnpm --filter web typecheck` (and add other workspace filters as needed) or clear the Turbo cache.
+{% /alert %}
+
 ## Testing
 
 ```bash
+# First-time setup: install Playwright browsers (required before any E2E run)
+pnpm --filter e2e exec playwright install --with-deps
+
 # Run all tests
 pnpm test
 
-# Run E2E tests (requires app running)
+# Run E2E tests (requires app running and Playwright browsers installed)
 pnpm --filter e2e test
 ```
+
+{% alert type="warning" title="Playwright bootstrap required" %}
+`pnpm test` / `pnpm --filter e2e test` will fail with a missing-browser error unless `playwright install` has run at least once on this machine. CI already runs this step; local developers need to run it manually after a fresh clone or after upgrading `@playwright/test`.
+{% /alert %}
 
 ## Environment Variables
 

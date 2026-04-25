@@ -298,7 +298,7 @@ Every doc starts with: `Purpose`, `When to read`, `Canonical anchors`, `Anti-pat
 
 ### 3.7 `rls-security-patterns.md` (new) — LGPD + multi-tenant
 
-- RLS baseline: all tables have `organization_id` + RLS policy checked
+- RLS baseline: all tables have `account_id` + RLS policy checked
 - Explicit Makerkit `account` ↔ planning `organization` mapping reference
 - `authActionClient` for all mutations; never direct service-role mutation from app code
 - Service role allowed only in: cron jobs, migrations, backfill scripts — listed in `packages/supabase/service-role-usage.md`
@@ -334,7 +334,7 @@ Every doc starts with: `Purpose`, `When to read`, `Canonical anchors`, `Anti-pat
 
 - **Server Component Read** — queries via Supabase SSR client in Server Components; implicit RLS via session
 - **authActionClient Mutation** — all mutations in Server Actions with Zod validation + RLS; returns `ActionResult<T>`
-- **RLS-first Data Access** — query always with tenant context; `organization_id` check redundant at app layer as defense in depth
+- **RLS-first Data Access** — query always with tenant context; `account_id` check redundant at app layer as defense in depth
 - **DataProvider Interface** — canonical name for external data access, detail in `data-provider-patterns.md`
 - **HITL State Machine** — canonical name for human review workflow, detail in `background-jobs-patterns.md`
 - **Feature Flag Hybrid** — PostHog source of truth + Supabase 10min cache; cache-first read with PostHog live fallback (ref PLAT-08)

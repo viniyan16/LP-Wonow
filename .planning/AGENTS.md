@@ -42,8 +42,11 @@ When citing or aligning with planning content:
 
 ## Scope Rules
 
-- Current build (NOW tag) stays the supplier-first wedge: Suppliers & Risk product (MODULE 1, 2, 3) + Contract Lifecycle Management slim slice (MODULE 7-slim) + Platform foundations.
-- Intake-to-Procure, Procure-to-Pay, Source-to-Pay, full Contract Lifecycle Management, and the three Add-Ons remain visible in the catalog with LATER tag and must not redefine the NOW scope on their own.
+- Current build (NOW tag, Milestone v2.0) is the Supplier-First Wedge MVP (rescoped 2026-04-20, Key Decision C3):
+  - Suppliers & Risk product (MODULE 1, 2, 3)
+  - Contract Lifecycle Management slim slice (MODULE 7-slim)
+  - Platform foundations (PLAT-01..08)
+- Intake-to-Procure (MODULE 5 — all reqs including INTK-01/02/03/04/06 reverted NOW→LATER on 2026-04-20), Procure-to-Pay (MODULE 8 — all reqs including AP-01/02 reverted NOW→LATER on 2026-04-20), Source-to-Pay (MODULE 6), full Contract Lifecycle Management (MODULE 7-full), Spend Insights (MODULE 4), AI Agents (MODULE 10), and Integrations Ecosystem (MODULE 9) remain visible in the catalog with LATER tag and must not redefine the NOW scope on their own. INTK-01/02/03/04/06 and AP-01/02 are first-return candidates on 2nd/3rd customer pull. Priority shifts driven by first-party customer evidence may use the lightweight rescope path (`docs/engineering/gsd-lightweight-rescope.md` — single commit, cited evidence artifact, CPTO sign-off). All other shifts (stack, architecture, Platform reqs, positioning thesis, pricing model) require an explicit decision logged in `PROJECT.md > Key Decisions` via the full GSD cycle, not ad-hoc in prose.
 - Priority tags (NOW / NEXT / LATER / OUT-OF-SCOPE) move with validated customer pull; catalog structure is stable.
 - Stack decisions recorded in canon remain fixed until explicitly changed in `Key Decisions`.
 

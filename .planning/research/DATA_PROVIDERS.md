@@ -1,7 +1,7 @@
 # Data Providers — Research Stub (Pre-MVP v2.0)
 
 **Created:** 2026-04-17 (as a pre-MVP research task gating Milestone v2.0 execution).
-**Status:** TO FILL. This file blocks Milestone v2.0 Phase 2 (Compliance Rules Engine v0).
+**Status:** TO FILL. This file blocks Milestone v2.0 Phase 7 (Compliance Rules Engine v0).
 **Owner:** Rhauane (compliance SME) + Luiz (technical validation).
 **Target turnaround:** 2-3 days.
 
@@ -129,7 +129,7 @@ For each candidate, fill the table below. No decision lands until the table is c
 
 ## Results — Desk Research Pass (2026-04-17)
 
-**Method note:** this pass is **desk research only** (Firecrawl-assisted scrape of public docs/sales pages). It is sufficient for a provisional selection but does **not** replace the hands-on validation described in the rubric — actual latency, measured cost at volume, schema stability in practice, and SLA numbers require either (a) signup and 50-100 real calls or (b) a direct sales response. Every row marked `DESK-ONLY` needs hands-on confirmation before Milestone v2.0 Phase 2 can commit.
+**Method note:** this pass is **desk research only** (Firecrawl-assisted scrape of public docs/sales pages). It is sufficient for a provisional selection but does **not** replace the hands-on validation described in the rubric — actual latency, measured cost at volume, schema stability in practice, and SLA numbers require either (a) signup and 50-100 real calls or (b) a direct sales response. Every row marked `DESK-ONLY` needs hands-on confirmation before Milestone v2.0 Phase 7 can commit.
 
 ### SERPRO — CNPJ API Query (primary candidate for CNPJ + Receita)
 
@@ -190,7 +190,7 @@ Canonical URL: https://idwall.co/pt-BR/ (marketing) — no public developer port
 | Commercial terms | Enterprise contract required; re-sale / embedding terms are contract-specific (common in the space but not confirmed here). | TBD |
 | LGPD posture | Brazilian company; data processed in Brazil; LGPD-native. | PASS |
 
-**Provisional standing:** **SKIP for MVP v2.0.** Cost and access cadence do not match pre-seed constraints. Revisit post Series A or if a specific capability (e.g., complex KYB beyond what SERPRO + Portal da Transparência cover) becomes a blocker. Do not block Phase 2 on this one.
+**Provisional standing:** **SKIP for MVP v2.0.** Cost and access cadence do not match pre-seed constraints. Revisit post Series A or if a specific capability (e.g., complex KYB beyond what SERPRO + Portal da Transparência cover) becomes a blocker. Do not block Phase 7 on this one.
 
 ### Jusbrasil — Jusbrasil Soluções (niche secondary for processos judiciais)
 
@@ -239,10 +239,10 @@ Canonical URL: https://insight.jusbrasil.com.br/
 > - `brasilapi.com.br` / `receitaws.com.br` for CNPJ during dev/testing; swap to SERPRO once credentials land.
 > - Existing CEIS/CNEP scraper (COMP-DATA-02) as availability fallback for Portal da Transparência API.
 >
-> **Rationale:** this combination keeps Milestone v2.0 Phase 2 unblocked without waiting on a single sales cycle to complete. Portal da Transparência + CNJ DataJud + free CNPJ fallback = a fully functional (if slower/rate-limited) data layer that can ship Day 1. SERPRO CNPJ API is the upgrade path once contracted. Cost exposure is near-zero pre-SERPRO and capped-by-contract after. Competitive risk (losing to a provider Wonow did not evaluate) is mitigated by the DataProvider Interface canon pattern — any provider can be swapped in later without refactor.
+> **Rationale:** this combination keeps Milestone v2.0 Phase 7 unblocked without waiting on a single sales cycle to complete. Portal da Transparência + CNJ DataJud + free CNPJ fallback = a fully functional (if slower/rate-limited) data layer that can ship Day 1. SERPRO CNPJ API is the upgrade path once contracted. Cost exposure is near-zero pre-SERPRO and capped-by-contract after. Competitive risk (losing to a provider Wonow did not evaluate) is mitigated by the DataProvider Interface canon pattern — any provider can be swapped in later without refactor.
 >
 > **Risks accepted:**
-> 1. SERPRO commercial terms may not arrive within research window. **Mitigation:** start Phase 2 on brasilapi.com.br for CNPJ + Portal da Transparência for sanctions; swap to SERPRO when contract signs.
+> 1. SERPRO commercial terms may not arrive within research window. **Mitigation:** start Phase 7 on brasilapi.com.br for CNPJ + Portal da Transparência for sanctions; swap to SERPRO when contract signs.
 > 2. Portal da Transparência is best-effort SLA; downtime will happen. **Mitigation:** cache-aside in Upstash (COMP-DATA-09) + scraper fallback (COMP-DATA-02).
 > 3. Free CNPJ mirrors (brasilapi, receitaws) are rate-limited and not authoritative; using them in production beyond a short bridge window risks "discovered at prod" data quality bugs. **Mitigation:** hard cutover to SERPRO at contract signing; do not ship to first paying customer on free CNPJ mirror.
 >

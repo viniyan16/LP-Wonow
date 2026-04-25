@@ -60,7 +60,8 @@ import { useTeamAccountWorkspace } from '@kit/team-accounts/hooks/use-team-accou
 | Paths | `config/paths.config.ts` |
 | Personal nav | `config/personal-account-navigation.config.tsx` |
 | Team nav | `config/team-account-navigation.config.tsx` |
-| i18n | `lib/i18n/i18n.settings.ts` |
+| i18n runtime | `i18n/request.ts` |
+| i18n messages | `i18n/messages/{locale}/*.json` |
 
 ## Internationalization
 
@@ -82,12 +83,13 @@ import { Trans } from '@kit/ui/trans';
 
 ## Wonow additions
 
-Primary modules: all UI-facing — MOD 1, 2, 3, 7-slim + Platform.
+Primary modules (Milestone v2.0 NOW scope): all UI-facing — MOD 1, 2, 3, 7-slim, MOD 5 partial (INTK-01/02/03/04/06), MOD 8 partial (AP-01/02), + Platform.
 
-- **Route groups per bounded context**: `/compliance`, `/suppliers`, `/onboarding`, `/contracts` under `app/home/[account]/`. Each group owns its `_components/` and `_lib/`.
-- **PT-BR i18n mandatory**: locales live in `apps/web/public/locales/pt-BR/`; EN fallback only for enterprise multi-language path (later).
+- **Route groups per bounded context (planned, not yet implemented)**: `/compliance`, `/suppliers`, `/onboarding`, `/contracts`, `/intake`, `/ap` will live under `app/home/[account]/`, each owning its `_components/` and `_lib/`. As of 2026-04-20 the `[account]/` shell only ships `billing/`, `members/`, `settings/` and a dashboard placeholder (`_components/dashboard-demo.tsx`); the bounded-context routes are scheduled for Milestone v2.0 implementation and tracked in `.planning/ROADMAP.md > Milestone v2.0`.
+- **PT-BR i18n mandatory**: messages live in `apps/web/i18n/messages/pt-BR/` (and `apps/web/i18n/messages/en/` as EN fallback), loaded by `apps/web/i18n/request.ts` via `next-intl`. EN fallback is used for the developer default; customer-facing locale is PT-BR.
 - **`Trans` enforcement**: every user-facing string. No hard-coded JSX strings. See `docs/engineering/ui-patterns.md`.
-- **Feature flag hybrid**: runtime reads check `feature_flags_cache` (Supabase) first, PostHog live as fallback. Critical flags have safe code defaults. See ADR 0004 and `docs/engineering/architecture-patterns.md#feature-flag-hybrid`.
+- **Feature flag hybrid**: runtime reads check `feature_flags_cache` (Supabase) first, PostHog live as fallback. Critical flags have safe code defaults. See ADR 0004 and `docs/engineering/architecture-patterns.md#feature-flag-hybrid`. **Note:** `feature_flags_cache` table is not yet materialized in the Supabase schema; landing this table is part of the Platform delta work scheduled for Milestone v2.0.
+- **Teams-only posture**: `NEXT_PUBLIC_ENABLE_TEAM_ACCOUNTS_ONLY=true` must be set per environment to collapse the personal-account surface. `apps/web/config/feature-flags.config.ts` defaults `enableTeamsOnly` to `false` when the env var is missing, so a misconfigured deployment exposes the personal-account surface even though Wonow is teams-only by product posture. Treat unset env as a configuration bug.
 - **6 named patterns apply here first**: Server Component Read, authActionClient Mutation, RLS-first Data Access, DataProvider Interface, HITL State Machine, Feature Flag Hybrid. See `docs/engineering/architecture-patterns.md`.
 
 ## Anti-patterns

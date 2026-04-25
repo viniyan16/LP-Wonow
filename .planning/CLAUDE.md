@@ -25,7 +25,7 @@ Before changing planning content, read in this order when relevant:
 Before stating that something is aligned:
 
 1. verify the heading or ID literally
-2. verify the scope still matches the NOW-tagged supplier-first wedge (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform)
+2. verify the scope still matches the NOW-tagged Milestone v2.0 scope (Supplier-First Wedge: Suppliers & Risk + CLM slim + Platform — rescoped 2026-04-20 per Key Decision C3; canonical detail in `REQUIREMENTS.md` and `ROADMAP.md > Milestone v2.0`)
 3. verify benchmark IDs against `BENCHMARK_PARITY.md`
 4. if there is a terminology mismatch, make it explicit rather than smoothing it over
 

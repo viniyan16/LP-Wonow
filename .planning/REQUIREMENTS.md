@@ -35,14 +35,12 @@ Wonow is organized as a catalog of five core products + modular add-ons + shared
 
 **Priority axis (orthogonal, volatile):** every MODULE, Add-On, and Platform area carries exactly one priority tag — **NOW** / **NEXT** / **LATER** / **OUT-OF-SCOPE** — that moves with validated customer pull without changing catalog structure.
 
-**Current NOW scope:**
+**Current NOW scope (rescoped 2026-04-20, Key Decision C3):**
 - Suppliers & Risk (MODULE 1, MODULE 2, MODULE 3)
-- Intake-to-Procure partial slice (MODULE 5: INTK-01, INTK-02, INTK-03, INTK-04, INTK-06 — promoted 2026-04-17 for Milestone v2.0)
 - Contract Lifecycle Management slim slice (MODULE 7-slim)
-- Procure-to-Pay partial slice (MODULE 8: AP-01, AP-02 — promoted 2026-04-17 for Milestone v2.0)
 - Platform foundations (PLAT-01..08)
 
-**Current LATER scope:** INTK-05 (budget control), MODULE 7-full, AP-03/04/05 (tax verification, payment approval, PIX/Boleto), Source-to-Pay (MODULE 6), Spend Insights (MODULE 4), AI Agents (MODULE 10), Integrations Ecosystem (MODULE 9). Each can shift to NOW/NEXT on validated customer pull without rewriting the catalog.
+**Current LATER scope:** Intake-to-Procure (MODULE 5 — all reqs, including INTK-01/02/03/04/06 reverted NOW→LATER on 2026-04-20 per Key Decision C3), Procure-to-Pay (MODULE 8 — all reqs, including AP-01/02 reverted NOW→LATER on 2026-04-20 per Key Decision C3), MODULE 7-full, Source-to-Pay (MODULE 6), Spend Insights (MODULE 4), AI Agents (MODULE 10), Integrations Ecosystem (MODULE 9). Each can shift to NOW/NEXT on validated customer pull without rewriting the catalog; INTK-01/02/03/04/06 and AP-01/02 tracked as first-return candidates once 2nd/3rd customer evidence arrives.
 
 ---
 
@@ -144,16 +142,18 @@ _"Onde estamos gastando e quanto podemos economizar?"_
 
 ---
 
-## MODULE 5: Intake & Approval — Family: Intake-to-Procure (Product) — Tag: NOW (INTK-01/02/03/04/06 — promoted 2026-04-17 for Milestone v2.0) / LATER (INTK-05) — Bounded Context: `Procurement`
+## MODULE 5: Intake & Approval — Family: Intake-to-Procure (Product) — Tag: LATER (all reqs — INTK-01/02/03/04/06 reverted NOW→LATER on 2026-04-20 per Key Decision C3; INTK-05 stays LATER) — Bounded Context: `Procurement`
 
 _"Como estruturar e aprovar uma compra?"_
 
-- [ ] **INTK-01** _(NOW, promoted 2026-04-17)_: Purchase requisition creation with configurable intake form (fields, categories, mandatory fields per tenant)
-- [ ] **INTK-02** _(NOW, promoted 2026-04-17)_: Approval workflow engine: multi-level, configurable per tenant (by amount, category, department, supplier risk)
-- [ ] **INTK-03** _(NOW, promoted 2026-04-17)_: Intake-first flow (a la Zip): any employee submits request, system routes to right approvers
-- [ ] **INTK-04** _(NOW, promoted 2026-04-17)_: Compliance check embedded in approval flow: supplier auto-checked when named in requisition, approver sees risk score
-- [ ] **INTK-05** _(LATER)_: Budget control per cost center with alerts on overspend — stays LATER (scoped out of Milestone v2.0)
-- [ ] **INTK-06** _(NOW, promoted 2026-04-17)_: Block purchases from non-compliant suppliers automatically (REJECTED status = purchase blocked)
+**Priority-tag note (2026-04-20):** MODULE 5 was temporarily promoted partial (INTK-01/02/03/04/06) NOW on 2026-04-17 for a broader "Supplier-First S2P MVP" framing. After the Schulz meeting 2026-04-20 (`.planning/research/MEETING_SCHULZ_2026-04-20.md`) surfaced zero customer appetite for Intake replacement (3-year-entrenched ABC procurement system at the design-partner account) and internal team sync converged on supplier-first-only focus, Key Decision C3 reverted the whole module to LATER. INTK-01/02/03/04/06 are first-return candidates to NOW on validated 2nd/3rd customer pull.
+
+- [ ] **INTK-01** _(LATER — reverted 2026-04-20 C3)_: Purchase requisition creation with configurable intake form (fields, categories, mandatory fields per tenant)
+- [ ] **INTK-02** _(LATER — reverted 2026-04-20 C3)_: Approval workflow engine: multi-level, configurable per tenant (by amount, category, department, supplier risk)
+- [ ] **INTK-03** _(LATER — reverted 2026-04-20 C3)_: Intake-first flow (a la Zip): any employee submits request, system routes to right approvers
+- [ ] **INTK-04** _(LATER — reverted 2026-04-20 C3)_: Compliance check embedded in approval flow: supplier auto-checked when named in requisition, approver sees risk score
+- [ ] **INTK-05** _(LATER)_: Budget control per cost center with alerts on overspend
+- [ ] **INTK-06** _(LATER — reverted 2026-04-20 C3)_: Block purchases from non-compliant suppliers automatically (REJECTED status = purchase blocked)
 
 ---
 
@@ -191,15 +191,17 @@ _"O que foi acordado esta sendo cumprido?"_
 
 ---
 
-## MODULE 8: AP Automation — Family: Procure-to-Pay (Product) — Tag: NOW (AP-01, AP-02 — promoted 2026-04-17 for Milestone v2.0) / LATER (AP-03, AP-04, AP-05) — Bounded Context: `AccountsPayable`
+## MODULE 8: AP Automation — Family: Procure-to-Pay (Product) — Tag: LATER (all reqs — AP-01/02 reverted NOW→LATER on 2026-04-20 per Key Decision C3; AP-03/04/05 stay LATER) — Bounded Context: `AccountsPayable`
 
 _"A nota bate com o pedido e o recebimento?"_
 
-- [ ] **AP-01** _(NOW, promoted 2026-04-17)_: NF-e XML ingestion and parsing (national standard, per-state tax variations). MVP v2.0 path: customer-uploaded XML via drag-drop UI or email-to-parse inbox. Automated pull from Sefaz/ERP depends on INTG-02 (LATER) and is explicitly out of MVP v2.0.
-- [ ] **AP-02** _(NOW, promoted 2026-04-17)_: 3-way match: PO vs NF-e XML vs goods receipt (quantities, prices, taxes, CNPJ)
-- [ ] **AP-03** _(LATER)_: Tax calculation verification: ICMS, ISS, PIS, COFINS, IPI, and IBS/CBS (Reforma Tributaria) — stays LATER (scoped out of Milestone v2.0)
-- [ ] **AP-04** _(LATER)_: Payment approval workflow integrated with compliance status — stays LATER. Milestone v2.0 delivers a minimal payment-approval state reachable via AP-02 match outcome; full approval workflow deferred.
-- [ ] **AP-05** _(LATER)_: PIX/Boleto payment integration or handoff to ERP payment module — stays LATER
+**Priority-tag note (2026-04-20):** MODULE 8 was temporarily promoted partial (AP-01, AP-02) NOW on 2026-04-17 for a broader "Supplier-First S2P MVP" framing. After the Schulz meeting 2026-04-20 (`.planning/research/MEETING_SCHULZ_2026-04-20.md`) confirmed that the design-partner account has already mitigated duplicate-payment and late-payment pains via ERP-level approval alçadas (Ricardo Reis: *"Hoje em dia é muito difícil, muito difícil mesmo"*), Key Decision C3 reverted AP-01/02 to LATER. AP-01/02 are first-return candidates to NOW on validated 2nd/3rd customer pull where AP pain is active.
+
+- [ ] **AP-01** _(LATER — reverted 2026-04-20 C3)_: NF-e XML ingestion and parsing (national standard, per-state tax variations). Customer-uploaded XML via drag-drop UI or email-to-parse inbox envisioned. Automated pull from Sefaz/ERP depends on INTG-02 (LATER).
+- [ ] **AP-02** _(LATER — reverted 2026-04-20 C3)_: 3-way match: PO vs NF-e XML vs goods receipt (quantities, prices, taxes, CNPJ)
+- [ ] **AP-03** _(LATER)_: Tax calculation verification: ICMS, ISS, PIS, COFINS, IPI, and IBS/CBS (Reforma Tributaria)
+- [ ] **AP-04** _(LATER)_: Payment approval workflow integrated with compliance status
+- [ ] **AP-05** _(LATER)_: PIX/Boleto payment integration or handoff to ERP payment module
 
 ---
 
@@ -238,7 +240,7 @@ Grouped in five sub-areas. Every PLAT-* requirement ID remains canonical.
 
 ### Identity & Tenancy
 
-- [ ] **PLAT-01**: Multi-tenant with RLS (organization_id on every table, Supabase policies enforce isolation)
+- [ ] **PLAT-01**: Multi-tenant with RLS (`account_id` on every table — Makerkit primitive; see `docs/engineering/rls-security-patterns.md#tenant-mapping-critical`; Supabase policies enforce isolation)
 - [ ] **PLAT-02**: Auth + RBAC: admin (configure rules, manage users, view all data), reviewer (operate homologation/compliance queues), and viewer (read reports, view suppliers)
 - [ ] **PLAT-03**: Organization onboarding wizard: company info -> invite team -> upload CSV -> first batch scan -> first risk report
 
@@ -253,7 +255,7 @@ Grouped in five sub-areas. Every PLAT-* requirement ID remains canonical.
 
 ### Observability & Flags
 
-- [ ] **PLAT-07**: Observability baseline from day 1 — **split across PostHog (product layer) + Vercel Observability (infra layer)**. PostHog: product analytics funnels, feature flags (source of truth), error tracking via `captureException`, session replay on review workspace; Vercel Observability: runtime logs (pino-structured) tagged with organization_id + workflow_id + cnpj + actor, function metrics (duration, invocations, errors), cron job history. Metrics emitted: cache hit ratio per source, BigDataCorp call count + cost per tenant, REJECT/FLAG/APPROVE decision distribution, HITL queue depth, scraper success rate. Alerts wired through both: BigDataCorp 402/payment_required triggers paging, scraper consecutive failures >5, HITL queue backlog >24h, retention job failure. Runbook required per alert.
+- [ ] **PLAT-07**: Observability baseline from day 1 — **split across PostHog (product layer) + Vercel Observability (infra layer)**. PostHog: product analytics funnels, feature flags (source of truth), error tracking via `captureException`, session replay on review workspace; Vercel Observability: runtime logs (pino-structured) tagged with account_id + workflow_id + cnpj + actor, function metrics (duration, invocations, errors), cron job history. Metrics emitted: cache hit ratio per source, BigDataCorp call count + cost per tenant, REJECT/FLAG/APPROVE decision distribution, HITL queue depth, scraper success rate. Alerts wired through both: BigDataCorp 402/payment_required triggers paging, scraper consecutive failures >5, HITL queue backlog >24h, retention job failure. Runbook required per alert.
 - [ ] **PLAT-08**: Feature flags hybrid — PostHog is source of truth for flag definitions and targeting; `feature_flags_cache` table in Supabase is synced every 10 minutes via Vercel Cron and serves as fallback when PostHog is unavailable. Runtime reads hit the cache first for latency and resilience. Critical flags (rule_version_override, provider_enable_disable) must never silently default to off because of a PostHog outage.
 
 ### AI Platform _(shared kernel lens over MODULE 10)_
@@ -302,14 +304,14 @@ Platform (shared kernel, not sellable, 5 sub-areas):
 ```
 
 ```
-Priority tags (orthogonal, move with validated pull):
-  NOW:   MODULE 1, 2, 3, 7-slim, 5-partial (INTK-01/02/03/04/06), 8-partial (AP-01/02) + Platform PLAT-01..08
+Priority tags (orthogonal, move with validated pull — rescoped 2026-04-20, Key Decision C3):
+  NOW:   MODULE 1, 2, 3, 7-slim + Platform PLAT-01..08
   NEXT:  (empty until next milestone names validated pull)
-  LATER: MODULE 4, 5-partial (INTK-05), 6, 7-full, 8-partial (AP-03/04/05), 9, 10
+  LATER: MODULE 4, 5 (all, INTK-01..06), 6, 7-full, 8 (all, AP-01..05), 9, 10
   OUT:   Global Payments, Vendor Cards, Mobile, Multi-country, Custom ML, Virtual Cards
 ```
 
-Catalog is modular: customer scope can adopt any single product or add-on independently. Catalog structure is stable; priority tags shift as validated customer pull decides what ships next. The current NOW scope preserves the supplier-first wedge as the GTM entry without closing doors on the rest of the catalog.
+Catalog is modular: customer scope can adopt any single product or add-on independently. Catalog structure is stable; priority tags shift as validated customer pull decides what ships next. The current NOW scope **is** the supplier-first wedge — both the GTM entry and the v2.0 delivery surface. INTK-01/02/03/04/06 and AP-01/02 are first-return candidates on 2nd/3rd customer pull; the catalog keeps their IDs visible.
 
 ---
 
@@ -319,35 +321,35 @@ Milestone v1.0 Go-Live Foundation requirements are archived — full traceabilit
 
 ### Product Module Requirements (to be mapped in Milestone v2.0 planning)
 
-Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is produced during Milestone v2.0 phase planning. Milestone v2.0 scopes 27 distinct module reqs for MVP v0 (see `ROADMAP.md > Milestone v2.0 > Coverage`).
+Mapping of product module requirements (`MODULE 1-10`, Platform) to phases is produced during Milestone v2.0 phase planning. Milestone v2.0 scopes **20 distinct module reqs** for MVP v0 (rescoped 2026-04-20, Key Decision C3 — see `ROADMAP.md > Milestone v2.0 > Coverage`).
 
-**Coverage:**
-- Product requirements total: 90 (unchanged — only priority tags moved on 2026-04-17)
-- NOW (Suppliers & Risk product + Contract Lifecycle Management slim slice + Intake-to-Procure partial + Procure-to-Pay partial + Platform):
+**Coverage (rescoped 2026-04-20, Key Decision C3):**
+- Product requirements total: 90 (unchanged — only priority tags moved)
+- NOW (Suppliers & Risk product + Contract Lifecycle Management slim slice + Platform):
   - MODULE 1 (30: 28 + COMP-DATA-12 + COMP-ERR-01)
   - MODULE 2 (8: 6 + SUPP-07 + SUPP-08)
   - MODULE 3 current scope (4: ONBD-01..04)
   - MODULE 7-slim (3: CNTR-SLIM-01..03)
-  - MODULE 5 partial promoted 2026-04-17 (5: INTK-01, INTK-02, INTK-03, INTK-04, INTK-06)
-  - MODULE 8 partial promoted 2026-04-17 (2: AP-01, AP-02)
   - Platform (8: PLAT-01..08)
-  - **NOW subtotal = 60** (was 53 pre-2026-04-17)
+  - **NOW subtotal = 53** (was 60 on 2026-04-17 → 53 on 2026-04-20 Key Decision C3 — returns to pre-2026-04-17 state)
 - LATER — catalog-visible, volume by product/add-on:
   - Suppliers & Risk later (MODULE 3 later scope, 1: ONBD-05) = 1
-  - Intake-to-Procure later (MODULE 5, 1: INTK-05) = 1 (was 6 pre-2026-04-17)
+  - Intake-to-Procure (MODULE 5, all reqs: INTK-01..06) = 6 (was 1 pre-2026-04-20 → 6 on 2026-04-20 C3)
   - Contract Lifecycle Management (MODULE 7-full, 4) = 4
-  - Procure-to-Pay later (MODULE 8, 3: AP-03, AP-04, AP-05) = 3 (was 5 pre-2026-04-17)
+  - Procure-to-Pay (MODULE 8, all reqs: AP-01..05) = 5 (was 3 pre-2026-04-20 → 5 on 2026-04-20 C3)
   - Source-to-Pay (MODULE 6, 4) = 4
   - Spend Insights Add-On (MODULE 4, 4) = 4
   - AI Agents Add-On (MODULE 10, 6) = 6
   - Integrations Ecosystem Add-On (MODULE 9, 7) = 7
-  - **LATER subtotal = 30** (was 37 pre-2026-04-17)
-- Cross-check: 60 (NOW) + 30 (LATER) = 90 ✓
+  - **LATER subtotal = 37** (was 30 on 2026-04-17 → 37 on 2026-04-20 Key Decision C3 — returns to pre-2026-04-17 state)
+- Cross-check: 53 (NOW) + 37 (LATER) = 90 ✓
 - Milestone v1.0 Go-Live Foundation (platform readiness, orthogonal to product modules): 34 (SUPA 5 + AUTH 8 + ENV 5 + DEPLOY 6 + LEGAL 5 + OBS 5)
-- Milestone v2.0 Supplier-First S2P MVP (product scope, drawn from the 60 NOW set): **27 distinct module reqs** scoped into MVP v0 (16 MOD 1 + 2 MOD 2 + 1 MOD 3 + 1 MOD 7-slim + 5 MOD 5 + 2 MOD 8) + 3 cross-cutting integration workstreams (GLUE-A PR lifecycle state machine, GLUE-B cross-context event model, GLUE-C audit trail cross-join) + inherited Platform (PLAT-01, PLAT-02, PLAT-04 from v1.0). The remaining 33 NOW reqs stay NOW but defer to later product milestones. See `.planning/ROADMAP.md > Milestone v2.0` for phase mapping.
-- Mapped to implementation priority: 34 (Milestone v1.0, all mapped) + 27 (Milestone v2.0, draft phase mapping in ROADMAP.md pending `/gsd-plan-phase`)
-- Unmapped: 33 NOW product reqs past MVP v2.0 (deferred to later milestones) + 30 LATER product reqs
+- Milestone v2.0 Supplier-First Wedge MVP (product scope, drawn from the 53 NOW set): **20 distinct module reqs** scoped into MVP v0 (16 MOD 1 + 2 MOD 2 + 1 MOD 3 + 1 MOD 7-slim) + 2 cross-cutting integration workstreams (GLUE-B cross-context event model, GLUE-C audit trail cross-join — GLUE-A PR lifecycle deferred with INTK/AP) + inherited Platform (PLAT-01, PLAT-02, PLAT-04 from v1.0). The remaining 33 NOW reqs stay NOW but defer to later product milestones. See `.planning/ROADMAP.md > Milestone v2.0` for phase mapping.
+- Mapped to implementation priority: 34 (Milestone v1.0, all mapped) + 20 (Milestone v2.0, draft phase mapping in ROADMAP.md pending `/gsd-plan-phase`)
+- Unmapped: 33 NOW product reqs past MVP v2.0 (deferred to later milestones) + 37 LATER product reqs
 
 ---
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-17 (PM) — Milestone v2.0 Supplier-First S2P MVP opened. MODULE 5 promotes 5 reqs (INTK-01/02/03/04/06) LATER → NOW; MODULE 8 promotes 2 reqs (AP-01, AP-02) LATER → NOW. INTK-05 stays LATER. AP-03/04/05 stay LATER. NOW subtotal 53 → 60; LATER subtotal 37 → 30. Total product reqs unchanged at 90. MVP v2.0 scope = 27 distinct module reqs + 3 cross-cutting integration workstreams (GLUE-A/B/C) + inherited Platform. Previous canonical rewrite preserved: Product Layers dropped in favor of Product Catalog + orthogonal priority axis; Contract Lifecycle Management family (MODULE 7-slim NOW + MODULE 7-full LATER); AI dual-placed (Add-On + Platform lens on MODULE 10 AI-01/02/06); Platform grouped into 5 sub-areas. Previous updates preserved: Phase 1/2/3 reqs Done (15/34 Milestone v1.0 complete); AUTH-08 added 2026-04-14; Phase 4 + 5.1 in verification (4 human actions pending). ENV-01 carries `DIVERGENCIA-REFERENCIA`.*
+*Last updated: 2026-04-20 — **Key Decision C3 rescope.** MODULE 5 Intake-to-Procure (INTK-01/02/03/04/06) and MODULE 8 AP Automation partial (AP-01, AP-02) reverted NOW → LATER after first-party customer evidence from the Schulz meeting (`.planning/research/MEETING_SCHULZ_2026-04-20.md`) confirmed zero appetite for Intake/AP replacement at the design-partner account and internal team sync converged on supplier-first-only focus. NOW 60 → 53; LATER 30 → 37 (returns to pre-2026-04-17 state). Total unchanged at 90. Milestone v2.0 MVP v0 count 27 → 20 distinct module reqs; cross-cutting workstreams reduced GLUE-A/B/C → GLUE-B/C (GLUE-A PR lifecycle state machine deferred with INTK/AP). Milestone renamed "Supplier-First S2P MVP" → "Supplier-First Wedge MVP". Key Decision C4 introduced same day (GSD lightweight rescope path formalized).*
+
+*Previous update: 2026-04-17 (PM) — Milestone v2.0 Supplier-First S2P MVP opened. MODULE 5 promotes 5 reqs (INTK-01/02/03/04/06) LATER → NOW; MODULE 8 promotes 2 reqs (AP-01, AP-02) LATER → NOW. INTK-05 stays LATER. AP-03/04/05 stay LATER. NOW subtotal 53 → 60; LATER subtotal 37 → 30. Total product reqs unchanged at 90. MVP v2.0 scope = 27 distinct module reqs + 3 cross-cutting integration workstreams (GLUE-A/B/C) + inherited Platform. Superseded 2026-04-20 by Key Decision C3. Previous canonical rewrite preserved: Product Layers dropped in favor of Product Catalog + orthogonal priority axis; Contract Lifecycle Management family (MODULE 7-slim NOW + MODULE 7-full LATER); AI dual-placed (Add-On + Platform lens on MODULE 10 AI-01/02/06); Platform grouped into 5 sub-areas. Previous updates preserved: Phase 1/2/3 reqs Done (15/34 Milestone v1.0 complete); AUTH-08 added 2026-04-14; Phase 4 + 5.1 in verification (4 human actions pending). ENV-01 carries `DIVERGENCIA-REFERENCIA`.*

@@ -394,7 +394,7 @@ Esta tela é o lugar para tangenciar explicitamente os 6 diferenciadores Wonow (
 
 | Tabela | Propósito |
 |---|---|
-| `risk_reports` | id, organization_id, supplier_id, version, generated_at, generated_by, risk_score, risk_level, recommendation (enum), recommendation_reason, immutable_snapshot jsonb |
+| `risk_reports` | id, account_id, supplier_id, version, generated_at, generated_by, risk_score, risk_level, recommendation (enum), recommendation_reason, immutable_snapshot jsonb |
 | `compliance_findings` | id, report_id, severity (enum), category, source (enum), title, description, evidence_url, detected_at, status (enum: open/approved_with_caveat/rejected/escalated/ignored), rationale |
 | `risk_signals` | id, report_id, category, source, status (ok/warning/error), fetched_at, raw_response_encrypted, evidence_url |
 | `risk_decisions` | id, report_id, decided_by, decision (enum), rationale, notify_requester (bool), attached_to_request_id, decided_at |

@@ -61,6 +61,8 @@ export function SiteHeaderAccountSection({
 }
 
 function AuthButtons() {
+  // Funnel-focused landing (Decision C5, 2026-04-21): single demo-booking CTA;
+  // Sign In / Sign Up removed while the product is invite-only and outbound-led.
   return (
     <div
       className={'animate-in fade-in flex items-center gap-x-2 duration-500'}
@@ -77,31 +79,17 @@ function AuthButtons() {
         </If>
       </div>
 
-      <div className={'flex items-center gap-x-2'}>
-        <Button
-          nativeButton={false}
-          className={'hidden md:flex md:text-sm'}
-          render={
-            <Link href={pathsConfig.auth.signIn}>
-              <Trans i18nKey={'auth.signIn'} />
-            </Link>
-          }
-          variant={'outline'}
-          size={'sm'}
-        />
-
-        <Button
-          nativeButton={false}
-          render={
-            <Link href={pathsConfig.auth.signUp}>
-              <Trans i18nKey={'auth.signUp'} />
-            </Link>
-          }
-          className="text-xs md:text-sm"
-          variant={'default'}
-          size={'sm'}
-        />
-      </div>
+      <Button
+        nativeButton={false}
+        render={
+          <Link href={'/contact'}>
+            <Trans i18nKey={'marketing.landing.hero.ctaPrimary'} />
+          </Link>
+        }
+        className="text-xs md:text-sm"
+        variant={'default'}
+        size={'sm'}
+      />
     </div>
   );
 }

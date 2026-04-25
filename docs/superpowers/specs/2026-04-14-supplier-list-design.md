@@ -348,7 +348,7 @@ export default async function SuppliersPage({ params, searchParams }) {
       characteristics:supplier_characteristics(flag_key),
       assigned_to_user:users!created_by(email, avatar_url)
     `, { count: 'exact' })
-    .eq('organization_id', params.account)
+    .eq('account_id', params.account)
     .match(filters.match)
     .in('stage', filters.stages ?? [])
     .order(sort.column, { ascending: sort.asc })
@@ -360,15 +360,15 @@ export default async function SuppliersPage({ params, searchParams }) {
 
 ### RLS
 
-- `suppliers` table tem `organization_id` com RLS: `organization_id = auth.jwt() -> 'app_metadata' -> 'organization_id'`.
-- Defense-in-depth: query filtra `.eq('organization_id', ...)` explicitamente.
+- `suppliers` table tem `account_id` com RLS via `public.has_role_on_account(account_id)` (primitivo Makerkit; ver `docs/engineering/rls-security-patterns.md#tenant-mapping-critical`).
+- Defense-in-depth: query filtra `.eq('account_id', ...)` explicitamente.
 
 ### Tabelas necessárias (Pass 1 usa fixtures mockadas)
 
 | Tabela | Propósito |
 |---|---|
-| `suppliers` | core: id, organization_id, legal_name, cnpj, category_id, stage, risk_level, risk_score, sync_status, last_scan_at, created_by, created_at |
-| `categories` | id, name, letter, criticality_class, organization_id |
+| `suppliers` | core: id, account_id, legal_name, cnpj, category_id, stage, risk_level, risk_score, sync_status, last_scan_at, created_by, created_at |
+| `categories` | id, name, letter, criticality_class, account_id |
 | `supplier_characteristics` | supplier_id, flag_key (strategic/preferred/attention/etc) |
 | `supplier_documents` | id, supplier_id, category (CND/Alvará/Seguro/etc), status, valid_until, file_url |
 | `supplier_events` | id, supplier_id, type, actor_user_id, payload jsonb, created_at — timeline |

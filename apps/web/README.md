@@ -49,7 +49,8 @@ Wonow bounded contexts live under `app/home/[account]/` as `/compliance`, `/supp
 | Paths | [`config/paths.config.ts`](./config/paths.config.ts) |
 | Personal nav | [`config/personal-account-navigation.config.tsx`](./config/personal-account-navigation.config.tsx) |
 | Team nav | [`config/team-account-navigation.config.tsx`](./config/team-account-navigation.config.tsx) |
-| i18n | [`lib/i18n/i18n.settings.ts`](./lib/i18n/i18n.settings.ts) |
+| i18n runtime | [`i18n/request.ts`](./i18n/request.ts) |
+| i18n messages | [`i18n/messages/`](./i18n/messages/) |
 
 ## Implementation Rules
 
