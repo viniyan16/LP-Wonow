@@ -129,12 +129,12 @@ function RegulatoryAnchors() {
       source: 'Reforma Tributária · IBS/CBS · split payment',
       icon: <Gavel className="text-brand h-5 w-5" />,
     },
-    {
-      key: 'marketing.landing.anchors.item2',
-      label: 'Residência de dados',
-      source: 'LGPD · Dados no Brasil',
-      icon: <FileLock2 className="text-brand h-5 w-5" />,
-    },
+    // {
+    //   key: 'marketing.landing.anchors.item2',
+    //   label: 'Residência de dados',
+    //   source: 'LGPD · Dados no Brasil',
+    //   icon: <FileLock2 className="text-brand h-5 w-5" />,
+    // },
     {
       key: 'marketing.landing.anchors.item3',
       label: 'Expertise fundadora',
@@ -227,6 +227,10 @@ function ProblemSection() {
           </Card>
         ))}
       </div>
+
+      <p className="text-muted-foreground mt-6 text-center text-xs">
+        <Trans i18nKey="marketing.landing.problem.sources" />
+      </p>
     </section>
   );
 }

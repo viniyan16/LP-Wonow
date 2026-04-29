@@ -75,7 +75,8 @@
       "card2Body": "Invoices paid against expired contracts, unchecked POs, suppliers hiding bad history behind new CNPJs. No system cross-checks.",
       "card3Title": "Fiscal errors + fines",
       "card3Amount": "R$314K / year",
-      "card3Body": "R$216K in accounting errors + R$98K in fines and interest. Brazil's 2026–2033 tax reform raises the exposure — split payment is unforgiving."
+      "card3Body": "R$216K in accounting errors + R$98K in fines and interest. Brazil's 2026–2033 tax reform raises the exposure — split payment is unforgiving.",
+      "sources": "Data sourced from: IOFM – Institute of Finance & Management · Ardent Partners – State of Accounts Payable Report · ACFE – Association of Certified Fraud Examiners – Report to the Nations · APQC – Open Standards Benchmarking · Hackett Group – Procurement Performance Benchmarks · AFP – Association for Financial Professionals · Deloitte – Global Third-Party Risk Management Survey."
     },
     "solution": {
       "eyebrow": "What you do with Wonow",

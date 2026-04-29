@@ -51,7 +51,7 @@
     },
     "hero": {
       "headline": "O Decision Engine que unifica compliance, risco e compras dos seus fornecedores.",
-      "subhead": "Cadastro, homologação, risco e pagamento em uma decisão auditável. Uma plataforma no lugar de planilha, consultoria e sistema fragmentado.",
+      "subhead": "Cadastro, homologação, e risco em uma decisão auditável. Uma plataforma no lugar de planilha, consultoria e sistema fragmentado.",
       "ctaPrimary": "Quero conhecer a Wonow",
       "ctaSecondary": "Falar com um especialista",
       "trustMicroline": "15 anos em compliance enterprise · LGPD · Dados no Brasil · Trilha de auditoria por 7 anos"
@@ -60,8 +60,8 @@
       "eyebrow": "Construída para quem exige rastreabilidade",
       "heading": "Compliance, risco e decisão — alinhados ao momento regulatório brasileiro",
       "item1": "Alinhada à Reforma Tributária 2026–2033 (IBS/CBS · split payment)",
-      "item2": "LGPD · dados hospedados no Brasil",
-      "item3": "Construída por operador com 15 anos em compliance enterprise"
+      // "item2": "LGPD · dados hospedados no Brasil",
+      "item3": "Construída por um time com 15 anos em compliance enterprise"
     },
     "problem": {
       "eyebrow": "O problema",
@@ -75,7 +75,8 @@
       "card2Body": "NF-e paga contra contrato vencido, PO não conferido, fornecedor com CNPJ novo escondendo histórico ruim. Nada cruza os sistemas.",
       "card3Title": "Erro fiscal + multa",
       "card3Amount": "R$314 mil/ano",
-      "card3Body": "R$216K em erro contábil + R$98K em multas e juros. A Reforma Tributária 2026–2033 amplia a exposição — split payment não perdoa."
+      "card3Body": "R$216K em erro contábil + R$98K em multas e juros. A Reforma Tributária 2026–2033 amplia a exposição — split payment não perdoa.",
+      "sources": "Dados obtidos através de: IOFM – Institute of Finance & Management · Ardent Partners – State of Accounts Payable Report · ACFE – Association of Certified Fraud Examiners – Report to the Nations · APQC – Open Standards Benchmarking · Hackett Group – Procurement Performance Benchmarks · AFP – Association for Financial Professionals · Deloitte – Global Third-Party Risk Management Survey."
     },
     "solution": {
       "eyebrow": "O que você faz com a Wonow",
